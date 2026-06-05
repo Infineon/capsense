@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_centroid.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the source code for the centroid calculation methods
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -67,7 +67,10 @@
 #define CY_CAPSENSE_CENTROID_ROUND_VALUE                (0x7Fu)
 #define CY_CAPSENSE_NO_LOCAL_MAX                        (0xFFFFu)
 
-#define CY_CAPSENSE_TOUCHPAD_MIN_SNS_NUMBER             (2u) 
+#define CY_CAPSENSE_TOUCHPAD_MIN_SNS_NUMBER             (2u)
+
+#define CY_CAPSENSE_INPUT_ARRAY_SIZE                    (5u)
+#define CY_CAPSENSE_INPUT_ARRAY_SIZE_HALF               (CY_CAPSENSE_INPUT_ARRAY_SIZE / 2)
 
 /*******************************************************************************
 * Function Prototypes
@@ -114,6 +117,24 @@
 #if (CY_CAPSENSE_DISABLE != CY_CAPSENSE_CSX_TOUCHPAD_EN)
     __STATIC_INLINE uint8_t Cy_CapSense_GetLowestId(uint8_t idMask);
 #endif
+
+#if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
+    static void Cy_Capsense_SliderPeakDetect(
+                    cy_capsense_advanced_slider_t * ptrAdvSlider,
+                    const cy_stc_capsense_widget_config_t * ptrWdConfig);
+    static void Cy_Capsense_SliderDetectTouchZone(
+                    cy_capsense_advanced_slider_t * ptrAdvSlider,
+                    const cy_stc_capsense_widget_config_t * ptrWdConfig);
+    static uint16_t Cy_Capsense_SliderCalculatePositionNormalFinger(
+                    uint8_t idxPeak,
+                    cy_capsense_advanced_slider_t * ptrAdvSlider,
+                    const cy_stc_capsense_widget_config_t * ptrWdConfig);
+    static uint16_t Cy_Capsense_SliderCalculatePositionFatFinger(
+                    uint8_t idxPeak,
+                    cy_capsense_advanced_slider_t * ptrAdvSlider,
+                    const cy_stc_capsense_widget_config_t * ptrWdConfig);
+#endif
+
 /** \} \endcond */
 
 
@@ -238,12 +259,19 @@ void Cy_CapSense_DpCentroidDiplex(
 * Function Name: Cy_CapSense_DpCentroidLinear
 ****************************************************************************//**
 *
-* Finds touch position of a Linear slider widget.
+* Finds the touch position of a Linear slider widget and classifies the touch
+* object type (a normal finger, fat finger, or large object).
 *
-* In scope of position searching this function finds the local maximum with the
-* highest raw count. If such maximums are more than one, then the maximum with 
-* bigger sum of neighboring sensors is taken for further processing. Then the position
-* is calculated using centroid algorithm with three sensors.
+* The function performs the following steps:
+* 1. Detects peak sensors whose diff exceeds the finger threshold.
+* 2. Determines the touch zone around each peak by expanding left and right
+*    while neighboring sensor signals satisfy the signal ratio condition.
+* 3. Compares the touch zone width against fat finger and large object
+*    size thresholds (adjusted by hysteresis based on the previous finger
+*    type) to classify the touch as a normal finger, fat finger, or large
+*    object.
+* 4. Calculates the touch position using a three-sensor centroid for a normal
+*    finger or a weighted centroid across the entire touch zone for a fat finger.
 *
 * This function does not detect two or more touches.
 * 
@@ -258,92 +286,211 @@ void Cy_CapSense_DpCentroidLinear(
                 cy_stc_capsense_touch_t * newTouch,
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
-    uint32_t snsIndex = 0u;
-    uint32_t snsCount = ptrWdConfig->numSns;
+    #if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
+        /* Improved slider centroid algorithm variables. */
+        cy_capsense_advanced_slider_t advSlider = {0};
+        uint16_t touchZoneWidth;
+        uint8_t idxPeak;
+        uint16_t pos = 0u;
+        uint16_t fatFingerTh;
+        uint16_t largeObjTh;
+        uint32_t lastFingerType = (ptrWdConfig->ptrWdContext->status & CY_CAPSENSE_WD_FINGER_TYPE_MASK) >> CY_CAPSENSE_WD_FINGER_TYPE_POS;
 
-    uint32_t diffM;
-    uint32_t diffP;
-    uint32_t sum = 0u;
-    uint32_t maxSum = 0u;
-    uint32_t maxDiff = 0u;
-    uint32_t maxIndex = CY_CAPSENSE_NO_LOCAL_MAX;
-    const cy_stc_capsense_sensor_context_t * ptrSnsCxt;
-    int32_t numerator = 0;
-    int32_t denominator = 0;
-    uint32_t multiplier;
-    uint32_t offset;
+    #else
+        /* Legacy three-sensor centroid algorithm variables. */
+        uint32_t snsIndex = 0u;
+        uint32_t snsCount = ptrWdConfig->numSns;
 
-    if (snsCount < CY_CAPSENSE_LINEAR_SLIDER_MIN_SNS_COUNT)
-    {
-        snsCount = CY_CAPSENSE_LINEAR_SLIDER_MIN_SNS_COUNT;
-    }
+        uint32_t diffM;
+        uint32_t diffP;
+        uint32_t sum = 0u;
+        uint32_t maxSum = 0u;
+        uint32_t maxDiff = 0u;
+        uint32_t maxIndex = CY_CAPSENSE_NO_LOCAL_MAX;
+        const cy_stc_capsense_sensor_context_t * ptrSnsCxt;
+        int32_t numerator = 0;
+        int32_t denominator = 0;
+        uint32_t multiplier;
+        uint32_t offset;
+    #endif
 
-    if (1u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_NUMBER_MASK))
-    {
-        /* Find maximum signal */
-        ptrSnsCxt = ptrWdConfig->ptrSnsContext;
-        for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
+    #if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
+        /* Improved slider centroid algorithm. */
+        if (0u != (ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_5X5_MASK))
         {
-            if (ptrSnsCxt->diff > maxDiff)
+            Cy_Capsense_SliderPeakDetect(&advSlider, ptrWdConfig);
+            Cy_Capsense_SliderDetectTouchZone(&advSlider, ptrWdConfig);
+
+            /* Copy thresholds to local variables to avoid accumulating subtraction */
+            fatFingerTh = ptrWdConfig->ptrWdContext->minFatFingerSize;
+            largeObjTh  = ptrWdConfig->ptrWdContext->minLargeObjectSize;
+
+            /* Apply hysteresis only when previous finger type is known (not first touch) */
+            if (lastFingerType != CY_CAPSENSE_FINGER_TYPE_NONE)
             {
-                maxDiff = ptrSnsCxt->diff;
-            }
-            ptrSnsCxt++;
-        }
-        
-        /* Find index of sensor with maximum signal */
-        ptrSnsCxt = ptrWdConfig->ptrSnsContext;
-        for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
-        {
-            /* Potential maximum */
-            if (maxDiff == ptrSnsCxt->diff)
-            {
-                /* Get sum of differences around maximum */
-                diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : 0u;
-                diffP = (snsIndex < (snsCount - 1u)) ? (ptrSnsCxt + 1u)->diff : 0u;
-                sum = ptrSnsCxt->diff + diffM + diffP;
-                if (maxSum < sum)
+                /* Fat finger threshold: lower only if previously fat (stay fat), raise if normal */
+                if (lastFingerType == CY_CAPSENSE_FINGER_TYPE_FAT)
                 {
-                    /* New maximum */
-                    maxIndex = snsIndex;
-                    maxSum = sum;
-                    numerator = (int32_t)diffP - (int32_t)diffM;
+                    fatFingerTh -= ptrWdConfig->minFatFingerSizeHyst;
+                }
+                else if (lastFingerType == CY_CAPSENSE_FINGER_TYPE_NORMAL)
+                {
+                    fatFingerTh += ptrWdConfig->minFatFingerSizeHyst;
+                }
+                else
+                {
+                    /* Fat threshold stays at base (neutral transition down) */
+                }
+
+                /* Large object threshold: lower if previously large (stay), raise otherwise */
+                if (lastFingerType == CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT)
+                {
+                    largeObjTh -= ptrWdConfig->minLargeObjSizeHyst;
+                }
+                else
+                {
+                    largeObjTh += ptrWdConfig->minLargeObjSizeHyst;
                 }
             }
-            ptrSnsCxt++;
-        }
-        
-        if ((maxIndex != CY_CAPSENSE_NO_LOCAL_MAX) && (maxSum > 0u))
-        {   
-            /* Calculate position */
-            multiplier = (uint32_t)ptrWdConfig->xResolution << 8u;
-            if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_CALC_METHOD_MASK))
+
+            /* Clear finger type bits before determining touch object type. */
+            ptrWdConfig->ptrWdContext->status &= (uint32_t)(~(uint32_t)CY_CAPSENSE_WD_FINGER_TYPE_MASK);
+
+            /* Clear position */
+            newTouch->numPosition = CY_CAPSENSE_POSITION_NONE;
+
+            /* Once large object is detected, latch it until no-touch clears the status */
+            if (lastFingerType == CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT)
             {
-                multiplier /= (snsCount - 1u);
-                offset = 0u;
+                ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT << CY_CAPSENSE_WD_FINGER_TYPE_POS);
             }
             else
             {
-                multiplier /= snsCount;
-                offset = multiplier >> 1u;
-            }
-            
-            denominator = (int32_t)maxSum;
-            denominator = ((numerator * (int32_t)multiplier) / denominator) + (((int32_t)maxIndex * (int32_t)multiplier) + (int32_t)offset);     
+                /* Determine touch object type. */
+                for (idxPeak = advSlider.peakNum; idxPeak-- != 0u;)
+                {
+                    touchZoneWidth = advSlider.lastZoneIdx[idxPeak] - advSlider.firstZoneIdx[idxPeak] + 1u;
+                    
+                    /* Check if touch is large object. */
+                    if (touchZoneWidth >= largeObjTh)
+                    {
+                        if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK))
+                        {
+                            /* Feature is disabled, report finger type normal and calculate position as fat finger */
+                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                            pos = Cy_Capsense_SliderCalculatePositionFatFinger(idxPeak, &advSlider, ptrWdConfig);
+                        }
+                        else
+                        {
+                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                        }
+                    }
+                    /* Check if touch is fat finger. */
+                    else if (touchZoneWidth >= fatFingerTh)
+                    {
+                        pos = Cy_Capsense_SliderCalculatePositionFatFinger(idxPeak, &advSlider, ptrWdConfig);
+                        
+                        if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK))
+                        {
+                            /* Feature is disabled, report finger type normal */
+                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                        }
+                        else
+                        {
+                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_FAT << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                        }
+                        newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
+                    }
+                    /* Touch is normal finger. */
+                    else
+                    {
+                        ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                        pos = Cy_Capsense_SliderCalculatePositionNormalFinger(idxPeak, &advSlider, ptrWdConfig);
+                        newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
+                    }
 
-            /* Round result and shift 8 bits left */
-            newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
-            newTouch->ptrPosition[0u].x = (uint16_t)(((uint32_t)denominator + CY_CAPSENSE_CENTROID_ROUND_VALUE) >> 8u);
+                    newTouch->ptrPosition[0u].x = pos;
+                }
+            }
         }
-        else
+    #else
+        /* Legacy three-sensor centroid algorithm. */
+        if (0u != (ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_3X3_MASK))
         {
-            newTouch->numPosition = CY_CAPSENSE_POSITION_NONE;
+            if (snsCount < CY_CAPSENSE_LINEAR_SLIDER_MIN_SNS_COUNT)
+            {
+                snsCount = CY_CAPSENSE_LINEAR_SLIDER_MIN_SNS_COUNT;
+            }
+
+            if (1u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_NUMBER_MASK))
+            {
+                /* Find maximum signal */
+                ptrSnsCxt = ptrWdConfig->ptrSnsContext;
+                for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
+                {
+                    if (ptrSnsCxt->diff > maxDiff)
+                    {
+                        maxDiff = ptrSnsCxt->diff;
+                    }
+                    ptrSnsCxt++;
+                }
+                
+                /* Find index of sensor with maximum signal */
+                ptrSnsCxt = ptrWdConfig->ptrSnsContext;
+                for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
+                {
+                    /* Potential maximum */
+                    if (maxDiff == ptrSnsCxt->diff)
+                    {
+                        /* Get sum of differences around maximum */
+                        diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : 0u;
+                        diffP = (snsIndex < (snsCount - 1u)) ? (ptrSnsCxt + 1u)->diff : 0u;
+                        sum = ptrSnsCxt->diff + diffM + diffP;
+                        if (maxSum < sum)
+                        {
+                            /* New maximum */
+                            maxIndex = snsIndex;
+                            maxSum = sum;
+                            numerator = (int32_t)diffP - (int32_t)diffM;
+                        }
+                    }
+                    ptrSnsCxt++;
+                }
+                
+                if ((maxIndex != CY_CAPSENSE_NO_LOCAL_MAX) && (maxSum > 0u))
+                {   
+                    /* Calculate position */
+                    multiplier = (uint32_t)ptrWdConfig->xResolution << 8u;
+                    if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_CALC_METHOD_MASK))
+                    {
+                        multiplier /= (snsCount - 1u);
+                        offset = 0u;
+                    }
+                    else
+                    {
+                        multiplier /= snsCount;
+                        offset = multiplier >> 1u;
+                    }
+                    
+                    denominator = (int32_t)maxSum;
+                    denominator = ((numerator * (int32_t)multiplier) / denominator) + (((int32_t)maxIndex * (int32_t)multiplier) + (int32_t)offset);     
+
+                    /* Round result and shift 8 bits left */
+                    newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
+                    newTouch->ptrPosition[0u].x = (uint16_t)(((uint32_t)denominator + CY_CAPSENSE_CENTROID_ROUND_VALUE) >> 8u);
+                }
+                else
+                {
+                    newTouch->numPosition = CY_CAPSENSE_POSITION_NONE;
+                }
+            }
+            else
+            {
+                /* This is a place holder for local maximum searching when number of centroids could be more than one */
+            }
         }
-    }
-    else
-    {
-        /* This is a place holder for local maximum searching when number of centroids could be more than one */
-    }
+    
+    #endif
 }
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_LINEAR_SLIDER_EN) */
 
@@ -1836,11 +1983,11 @@ void Cy_CapSense_DpFilterTouchRecord(
     ptrWdConfig->ptrWdContext->wdTouch.numPosition = (uint8_t)reportedTouchNum;
     if (0u == reportedTouchNum)
     {
-        ptrWdConfig->ptrWdContext->status &= (uint8_t)~CY_CAPSENSE_WD_ACTIVE_MASK;
+        ptrWdConfig->ptrWdContext->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
     else
     {
-        ptrWdConfig->ptrWdContext->status |= CY_CAPSENSE_WD_ACTIVE_MASK;
+        ptrWdConfig->ptrWdContext->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
 }
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_CSX_TOUCHPAD_EN) */
@@ -2349,8 +2496,469 @@ void Cy_CapSense_ProcessPositionFilters(
     /* Finally, copy number of positions */
     ptrWdConfig->ptrPosFilterHistory->numPosition = (uint8_t)numPos;
 }
-
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_POSITION_FILTER_EN) */
+
+
+#if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
+/*******************************************************************************
+* Function Name: Cy_Capsense_SliderPeakDetect
+****************************************************************************//**
+*
+* This function searches the diff counts array input to detect peaks based on provided thresholds.
+*
+* \param ptrAdvSlider 
+* The pointer to the advanced slider structure.
+*
+* \param ptrWdConfig 
+* The pointer to the widget configuration structure
+* \ref cy_stc_capsense_widget_config_t.
+*
+*******************************************************************************/
+static void Cy_Capsense_SliderPeakDetect(
+                cy_capsense_advanced_slider_t * ptrAdvSlider,
+                const cy_stc_capsense_widget_config_t * ptrWdConfig)
+{
+    uint16_t snsIndex;
+    uint16_t snsCount = ptrWdConfig->numSns;
+    ptrAdvSlider->peakNum = 0u;
+    uint32_t touchTh;
+
+    /* Calculate touch threshold based on current widget state */
+    touchTh = (0u == (ptrWdConfig->ptrWdContext->status & CY_CAPSENSE_WD_ACTIVE_MASK)) ?
+                ((uint32_t)ptrWdConfig->ptrWdContext->fingerTh + ptrWdConfig->ptrWdContext->hysteresis) :
+                ((uint32_t)ptrWdConfig->ptrWdContext->fingerTh - ptrWdConfig->ptrWdContext->hysteresis);
+
+    /* Calculate the number of local maxima and find their indexes. */
+    /* A < B >= C */
+    for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
+    {
+        if (ptrWdConfig->ptrSnsContext[snsIndex].diff > touchTh)
+        {
+            if (snsIndex == 0u)
+            {
+                if (ptrWdConfig->ptrSnsContext[snsIndex].diff >= ptrWdConfig->ptrSnsContext[snsIndex + 1u].diff)
+                {
+                    ptrAdvSlider->peakIdx[ptrAdvSlider->peakNum] = snsIndex;
+                    ptrAdvSlider->peakNum++;
+                }
+            }
+            else
+            {
+                if (snsIndex == (snsCount - 1u))
+                {
+                    if (ptrWdConfig->ptrSnsContext[snsIndex - 1u].diff < ptrWdConfig->ptrSnsContext[snsIndex].diff)
+                    {
+                        ptrAdvSlider->peakIdx[ptrAdvSlider->peakNum] = snsIndex;
+                        ptrAdvSlider->peakNum++;
+                    }
+                }
+                else
+                {
+                    if ((ptrWdConfig->ptrSnsContext[snsIndex - 1u].diff < ptrWdConfig->ptrSnsContext[snsIndex].diff) &&
+                        (ptrWdConfig->ptrSnsContext[snsIndex].diff >= ptrWdConfig->ptrSnsContext[snsIndex + 1u].diff))
+                    {
+                        ptrAdvSlider->peakIdx[ptrAdvSlider->peakNum] = snsIndex;
+                        ptrAdvSlider->peakNum++;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_Capsense_SliderDetectTouchZone
+****************************************************************************//**
+*
+* This function searches the diff counts array input to detect peaks based on provided thresholds.
+*
+* \param ptrAdvSlider 
+* The pointer to the advanced slider structure.
+*
+* \param ptrWdConfig 
+* The pointer to the widget configuration structure
+* \ref cy_stc_capsense_widget_config_t.
+*
+*******************************************************************************/
+static void Cy_Capsense_SliderDetectTouchZone(
+                cy_capsense_advanced_slider_t * ptrAdvSlider,
+                const cy_stc_capsense_widget_config_t * ptrWdConfig)
+{
+    uint16_t snsIndex;
+    uint16_t snsCount = ptrWdConfig->numSns;
+    uint16_t idxPeak;
+    uint16_t idxPeak1;
+    uint8_t peakNumLocal;
+    uint8_t temp;
+    uint8_t strongestPeakIdx = 0u;
+    uint16_t strongestPeakDiff;
+
+    /* Delete false peaks */
+    for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)
+    {
+        /* Check if peak exists */
+        if (ptrAdvSlider->peakIdx[idxPeak] != 0xFFFFu)
+        {
+            /* Process for the left side of the touch zone. */
+            if (ptrAdvSlider->peakIdx[idxPeak] != 0u)
+            {
+                for (snsIndex = ptrAdvSlider->peakIdx[idxPeak]; snsIndex-- != 0u;)
+                {
+                    if ((256u * ptrWdConfig->ptrSnsContext[snsIndex].diff) > (ptrWdConfig->ptrWdContext->fingerSigThMult * ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx[idxPeak]].diff))
+                    {
+                        if (idxPeak > 0u)
+                        {
+                            for (idxPeak1 = idxPeak; idxPeak1-- != 0u;)
+                            {
+                                if (snsIndex == (uint8_t)ptrAdvSlider->peakIdx[idxPeak1])
+                                {
+                                    ptrAdvSlider->peakIdx[idxPeak1] = 0xFFFFu;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+
+            /* Process for the right side of the touch zone. */
+            if ((ptrAdvSlider->peakIdx[idxPeak] + 1u) < snsCount)
+            {
+                for (snsIndex = (ptrAdvSlider->peakIdx[idxPeak] + 1u); snsIndex < snsCount; snsIndex++)
+                {
+                    if ((256u * ptrWdConfig->ptrSnsContext[snsIndex].diff) > (ptrWdConfig->ptrWdContext->fingerSigThMult * ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx[idxPeak]].diff))
+                    {
+                        if (idxPeak < ptrAdvSlider->peakNum)
+                        {
+                            for (idxPeak1 = (idxPeak + 1u); idxPeak1 < ptrAdvSlider->peakNum; idxPeak1++)
+                            {
+                                if (snsIndex == ptrAdvSlider->peakIdx[idxPeak1])
+                                {
+                                    ptrAdvSlider->peakIdx[idxPeak1] = 0xFFFFu;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    /* Recalculate number of peaks. */
+    peakNumLocal = 0;
+    for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)
+    {
+        if (ptrAdvSlider->peakIdx[idxPeak] != 0xFFFFu)
+        {
+            ptrAdvSlider->peakIdx1[peakNumLocal] = ptrAdvSlider->peakIdx[idxPeak];
+            peakNumLocal++;
+        }
+    }
+    ptrAdvSlider->peakNum = peakNumLocal;
+
+    /* Keep only the strongest peak (single-touch) */
+    if (peakNumLocal > 1u)
+    {
+        strongestPeakDiff = ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[0u]].diff;
+
+        for (idxPeak = 1u; idxPeak < peakNumLocal; idxPeak++)
+        {
+            if (ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff > strongestPeakDiff)
+            {
+                strongestPeakDiff = ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff;
+                strongestPeakIdx = (uint8_t)idxPeak;
+            }
+        }
+
+        ptrAdvSlider->peakIdx1[0u] = ptrAdvSlider->peakIdx1[strongestPeakIdx];
+        ptrAdvSlider->peakNum = 1u;
+    }
+
+    /* Determine touch zone. */
+    for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)
+    {
+        ptrAdvSlider->firstZoneIdx[idxPeak] = ptrAdvSlider->peakIdx1[idxPeak];
+        ptrAdvSlider->lastZoneIdx[idxPeak] = ptrAdvSlider->peakIdx1[idxPeak];
+    }
+
+    for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)
+    {
+        /* Determine the left part of touch zone. */
+        if (ptrAdvSlider->peakIdx1[idxPeak] > 0u)
+        {
+            for (snsIndex = ptrAdvSlider->peakIdx1[idxPeak]; snsIndex-- != 0u;)
+            {
+                if ((256u * ptrWdConfig->ptrSnsContext[snsIndex].diff) > (ptrWdConfig->ptrWdContext->fingerSigThMult * ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff))
+                {
+                    /* Check if this intersection doesn't belong to another touch zone. */
+                    temp = 0u;
+                    for (idxPeak1 = ptrAdvSlider->peakNum; idxPeak1-- != 0u;)
+                    {
+                        if ((idxPeak1 != idxPeak))
+                        {
+                            if ((ptrAdvSlider->firstZoneIdx[idxPeak1] <= snsIndex) && (snsIndex <= ptrAdvSlider->lastZoneIdx[idxPeak1]))
+                            {
+                                temp++;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (temp == 0u)
+                    {
+                        ptrAdvSlider->firstZoneIdx[idxPeak] = snsIndex;
+                    }
+                }
+                else
+                {
+                    break;
+                }
+            }
+        }
+
+        /* Determine the right part of touch zone. */
+        if (ptrAdvSlider->peakIdx1[idxPeak] < (snsCount - 1u))
+        {
+            for (snsIndex = (ptrAdvSlider->peakIdx1[idxPeak] + 1u); snsIndex < snsCount; snsIndex++)
+            {
+                if ((256u * ptrWdConfig->ptrSnsContext[snsIndex].diff) > (ptrWdConfig->ptrWdContext->fingerSigThMult * ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff))
+                {
+                    /* Check if this intersection doesn't belong to another touch zone. */
+                    temp = 0u;
+                    for (idxPeak1 = ptrAdvSlider->peakNum; idxPeak1-- != 0u;)
+                    {
+                        if ((idxPeak1 != idxPeak))
+                        {
+                            if ((ptrAdvSlider->firstZoneIdx[idxPeak1] <= snsIndex) && (snsIndex <= ptrAdvSlider->lastZoneIdx[idxPeak1]))
+                            {
+                                temp++;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (temp == 0u)
+                    {
+                        ptrAdvSlider->lastZoneIdx[idxPeak] = snsIndex;
+                    }
+                }
+                else
+                {
+                    break;
+                }
+            }
+        }
+    }
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_Capsense_SliderCalculatePositionNormalFinger
+****************************************************************************//**
+*
+* This function calculates position of the detected normal-finger touch.
+*
+* \param idxPeak
+* Specifies the peak index.
+*
+* \param ptrAdvSlider 
+* The pointer to the advanced slider structure.
+*
+* \param ptrWdConfig 
+* The pointer to the widget configuration structure
+* \ref cy_stc_capsense_widget_config_t.
+*
+* \return   
+* Returns the calculated position.
+*
+*******************************************************************************/
+static uint16_t Cy_Capsense_SliderCalculatePositionNormalFinger(
+                uint8_t idxPeak,
+                cy_capsense_advanced_slider_t * ptrAdvSlider,
+                const cy_stc_capsense_widget_config_t * ptrWdConfig)
+{
+    uint16_t snsIndex;
+    uint16_t maxIndex = ptrAdvSlider->peakIdx1[idxPeak];
+    uint16_t maxDiff = ptrWdConfig->ptrSnsContext[maxIndex].diff;
+    uint16_t snsCount = ptrWdConfig->numSns;
+
+    uint16_t res = ptrWdConfig->xResolution;
+    int32_t centroid[CY_CAPSENSE_INPUT_ARRAY_SIZE] = {0, 0, 0, 0, 0};
+    int16_t weightCoeff[CY_CAPSENSE_INPUT_ARRAY_SIZE_HALF + 1] = {0, 256, 512};
+    uint16_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
+    uint16_t offsetOuterEdge = ptrWdConfig->ptrWdContext->offsetOuterEdge;
+    uint16_t offsetInnerEdge = ptrWdConfig->ptrWdContext->offsetInnerEdge;
+    int32_t denominator;
+    int32_t numerator;
+    int32_t pos;
+    int64_t snsNumTerm;
+    int64_t numeratorTerm;
+
+    /* Recalculate peak index as index of the largest sensor in the calculated touch zone. */
+    maxDiff = ptrWdConfig->ptrSnsContext[maxIndex].diff;
+    for (snsIndex = ptrAdvSlider->firstZoneIdx[idxPeak]; snsIndex <= ptrAdvSlider->lastZoneIdx[idxPeak]; snsIndex++)
+    {
+        if (ptrWdConfig->ptrSnsContext[snsIndex].diff > maxDiff)
+        {
+            maxDiff = ptrWdConfig->ptrSnsContext[snsIndex].diff;
+            ptrAdvSlider->peakIdx1[idxPeak] = snsIndex;
+        }
+    }
+    maxIndex = ptrAdvSlider->peakIdx1[idxPeak];
+
+    /* Select 5-sensors grid. */
+    if (((maxIndex > 1u) && ((ptrWdConfig->ptrSnsContext[maxIndex - 2u].diff) > calcThreshold)))
+    {
+        centroid[0u] = ((int32_t)ptrWdConfig->ptrSnsContext[maxIndex - 2u].diff) - ((int32_t)calcThreshold);
+    }
+    if (((maxIndex > 0u) && ((ptrWdConfig->ptrSnsContext[maxIndex - 1u].diff) > calcThreshold)))
+    {
+        centroid[1u] = ((int32_t)ptrWdConfig->ptrSnsContext[maxIndex - 1u].diff) - ((int32_t)calcThreshold);
+    }
+
+    /* centroid[2] is used as devisor in next code and this change to avoid from division on zero exception */
+    centroid[2u] = 1;
+    if ((maxDiff > calcThreshold))
+    {
+        centroid[2u] = ((int32_t)maxDiff) - ((int32_t)calcThreshold);
+    }
+    if (((maxIndex < (snsCount - 1u)) && ((ptrWdConfig->ptrSnsContext[maxIndex + 1u].diff) > calcThreshold)))
+    {
+        centroid[3u] = ((int32_t)ptrWdConfig->ptrSnsContext[maxIndex + 1u].diff) - ((int32_t)calcThreshold);
+    }
+    if (((maxIndex < (snsCount - 2u)) && ((ptrWdConfig->ptrSnsContext[maxIndex + 2u].diff) > calcThreshold)))
+    {
+        centroid[4u] = ((int32_t)ptrWdConfig->ptrSnsContext[maxIndex + 2u].diff) - ((int32_t)calcThreshold);
+    }
+
+    /* Set centroid coefficients for outer and inner edge regions of the linear slider. */
+    if (((maxIndex == 0u) || (maxIndex == (snsCount - 1u))))
+    {
+        if (maxIndex == 0u)
+        {
+            weightCoeff[0u] -= (int16_t)offsetOuterEdge;
+        }
+        else
+        {
+            weightCoeff[0u] += (int16_t)offsetOuterEdge;
+        }
+        
+        weightCoeff[1u] += (int16_t)offsetOuterEdge;
+        weightCoeff[2u] -= ((int16_t)2 * (int16_t)offsetOuterEdge);
+    }
+    else if (((maxIndex == 1u) || (maxIndex == (snsCount - 2u))))
+    {
+        weightCoeff[2u] -= (int16_t)offsetInnerEdge;
+    }
+    else
+    {
+        /* Do nothing */
+    }
+
+    /* Calculate position on slider. */
+    denominator = centroid[0u] + centroid[1u] + centroid[2u] + centroid[3u] + centroid[4u];
+    numerator = (((int32_t)weightCoeff[0u] * centroid[2u]) +
+                 (((int32_t)weightCoeff[1u] * (centroid[3u] - centroid[1u])) +
+                  ((int32_t)weightCoeff[2u] * (centroid[4u] - centroid[0u]))));
+    if (0u != (ptrWdConfig->centroidConfig & CY_CAPSENSE_CALC_METHOD_MASK))
+    {
+        /* SNS_NUM */
+
+        pos = ((int32_t)128 * (int32_t)snsCount) * denominator;
+        snsNumTerm = (((int64_t)128 * (int64_t)denominator) * ((2LL * (int64_t)maxIndex) + 1LL));
+        numeratorTerm = (snsNumTerm + (int64_t)numerator);
+        pos = (int32_t)((((int64_t)res * numeratorTerm) + (int64_t)pos) / (2LL * (int64_t)pos));
+    }
+    else
+    {
+        /* SNS_NUM - 1 */
+
+        pos = ((int32_t)128 * (((int32_t)snsCount) - 1)) * denominator;
+        snsNumTerm = (((int64_t)256 * (int64_t)maxIndex) * (int64_t)denominator);
+        numeratorTerm = (snsNumTerm + (int64_t)numerator);
+        pos = (int32_t)((((int64_t)res * numeratorTerm) + (int64_t)pos) / (2LL * (int64_t)pos));
+    }
+
+    if (pos < 0)
+    {
+        pos = 0;
+    }
+    if (pos > (int32_t)res)
+    {
+        pos = (int32_t)res;
+    }
+
+    return (uint16_t)pos;
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_Capsense_SliderCalculatePositionFatFinger
+****************************************************************************//**
+*
+* This function calculates position for fat finger based on signals from whole touch zone.
+*
+* \param idxPeak
+* Specifies the peak index.
+*
+* \param ptrAdvSlider 
+* The pointer to the advanced slider structure.
+*
+* \param ptrWdConfig 
+* The pointer to the widget configuration structure
+* \ref cy_stc_capsense_widget_config_t.
+*
+* \return   
+* Returns the calculated position.
+*
+*******************************************************************************/
+static uint16_t Cy_Capsense_SliderCalculatePositionFatFinger(
+                uint8_t idxPeak,
+                cy_capsense_advanced_slider_t * ptrAdvSlider,
+                const cy_stc_capsense_widget_config_t * ptrWdConfig)
+{
+    uint16_t snsIndex;
+    uint32_t denominator = 0;
+    uint32_t numerator = 0;
+    uint32_t res = ptrWdConfig->xResolution;
+    uint32_t pos;
+
+    for (snsIndex = ptrAdvSlider->firstZoneIdx[idxPeak]; snsIndex <= ptrAdvSlider->lastZoneIdx[idxPeak]; snsIndex++)
+    {
+        denominator += ptrWdConfig->ptrSnsContext[snsIndex].diff;
+        numerator += ((uint32_t)ptrWdConfig->ptrSnsContext[snsIndex].diff * (uint32_t)snsIndex);
+    }
+
+    pos = ((uint32_t)ptrWdConfig->numSns) * denominator;
+    if (pos > 0u)
+    {
+        pos = ((res * (denominator + (2u * numerator))) + pos) / (2u * pos);
+    }
+    else
+    {
+        pos = 0u;
+    }
+
+    if (pos > res)
+    {
+        pos = res;
+    }
+
+    return (uint16_t)pos;
+}
+
+#endif /* (CY_CAPSENSE_SLIDER_CENTROID_5X_EN) */
+
+
+
 
 #endif /* (defined(CY_IP_MXCSDV2) || defined(CY_IP_M0S8CSDV2) || defined(CY_IP_M0S8MSCV3) || defined(CY_IP_M0S8MSCV3LP)) */
 

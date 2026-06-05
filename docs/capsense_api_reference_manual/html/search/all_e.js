@@ -73,6 +73,7 @@ var searchData=
   ['ptremptyrawcount',['ptrEmptyRawCount',['../structcy__stc__capsense__common__config__t.html#a95e06b99029468a6339e9e595b4961c4',1,'cy_stc_capsense_common_config_t']]],
   ['ptreodsinitcallback',['ptrEODsInitCallback',['../structcy__stc__capsense__internal__context__t.html#afb45bb27c6e9ad4f0dc543e3ef55f688',1,'cy_stc_capsense_internal_context_t']]],
   ['ptreoscallback',['ptrEOSCallback',['../structcy__stc__capsense__internal__context__t.html#afc29de83d66b588443581455aaf5c2de',1,'cy_stc_capsense_internal_context_t']]],
+  ['ptrextcrefpinconfig',['ptrExtCrefPinConfig',['../structcy__stc__capsense__context__t.html#a1bb5ed7b9f2a8d1caa4e1025dafb69f3',1,'cy_stc_capsense_context_t']]],
   ['ptrgestureconfig',['ptrGestureConfig',['../structcy__stc__capsense__widget__config__t.html#a0f4c0e442a86b761a8a00cd76ecc83b5',1,'cy_stc_capsense_widget_config_t']]],
   ['ptrgesturecontext',['ptrGestureContext',['../structcy__stc__capsense__widget__config__t.html#ad60be1a14aded108976eb2d66daac7f1',1,'cy_stc_capsense_widget_config_t']]],
   ['ptrhwbase',['ptrHwBase',['../structcy__stc__capsense__channel__config__t.html#a089b50948195375119488bf9fbab4868',1,'cy_stc_capsense_channel_config_t::ptrHwBase()'],['../structcy__stc__capsense__channel__config__t.html#a480d95566678b85d7fabadc46979ac28',1,'cy_stc_capsense_channel_config_t::ptrHwBase()']]],

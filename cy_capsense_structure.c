@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_structure.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file defines the data structure global variables and provides the
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -205,7 +205,7 @@ uint32_t Cy_CapSense_IsWidgetActive(
         if ((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != context->ptrWdConfig[widgetId].wdType)
     #endif /* CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP */
         {
-            capStatus = (uint32_t)context->ptrWdContext[widgetId].status & CY_CAPSENSE_WD_ACTIVE_MASK;
+            capStatus = (uint32_t)context->ptrWdContext[widgetId].status & (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
         }
     }
     return capStatus;
@@ -392,6 +392,173 @@ cy_stc_capsense_touch_t * Cy_CapSense_GetTouchInfo(
            (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_EN)) */
 
 
+#if (CY_CAPSENSE_LIQUID_LEVEL_EN)
+/*******************************************************************************
+* Function Name: Cy_CapSense_GetLiquidWidgetPosition
+****************************************************************************//**
+*
+* Reports the current liquid level position of the specified liquid level widget.
+*
+* This function does not process widget data but extracts previously processed
+* results from the \ref group_capsense_structures.
+*
+* \note
+* This function is available only for the fifth-generation low power CAPSENSE&trade;
+* and is applicable to widgets of the \ref CY_CAPSENSE_WD_LIQUID_LEVEL_E type.
+*
+* \param widgetId
+* Specifies the ID number of the widget. A macro for the widget ID can be found
+* in the cycfg_capsense.h file defined as CY_CAPSENSE_<WIDGET_NAME>_WDGT_ID.
+*
+* \param context
+* The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t.
+*
+* \return
+* Returns the current liquid level position scaled to the widget resolution.
+* Returns \ref CY_CAPSENSE_LLS_INVALID if the specified widget is not
+* a liquid level widget or a wrong widgetId is specified.
+*
+*******************************************************************************/
+uint16_t Cy_CapSense_GetLiquidWidgetPosition(
+                uint32_t widgetId,
+                const cy_stc_capsense_context_t * context)
+{
+    uint16_t position = CY_CAPSENSE_LLS_INVALID;
+
+    if (widgetId < CY_CAPSENSE_TOTAL_WIDGET_COUNT)
+    {
+        if ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E == context->ptrWdConfig[widgetId].wdType)
+        {
+            position = context->ptrWdConfig[widgetId].ptrWdContext->wdTouch.ptrPosition->x;
+        }
+    }
+
+    return position;
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_CapSense_GetLiquidPresenceLevel
+****************************************************************************//**
+*
+* Reports the current liquid presence level of the specified
+* liquid presence widget.
+*
+* This function does not process widget data but extracts previously processed
+* results from the \ref group_capsense_structures.
+*
+* \note
+* This function is available only for the fifth-generation low power CAPSENSE&trade;
+* and is applicable to widgets of the \ref CY_CAPSENSE_WD_LIQUID_PRESENCE_E
+* and \ref CY_CAPSENSE_WD_LIQUID_LEVEL_E types when multi-level detection
+* feature is enabled.
+*
+* \param widgetId
+* Specifies the ID number of the widget. A macro for the widget ID can be found
+* in the cycfg_capsense.h file defined as CY_CAPSENSE_<WIDGET_NAME>_WDGT_ID.
+*
+* \param context
+* The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t.
+*
+* \return
+* Returns the highest confirmed liquid presence level:
+* - \ref CY_CAPSENSE_LIQUID_PRESENCE_LEVEL_NONE - No liquid presence detected.
+* - \ref CY_CAPSENSE_LIQUID_PRESENCE_LEVEL1     - Liquid presence level 1 detected.
+* - \ref CY_CAPSENSE_LIQUID_PRESENCE_LEVEL2     - Liquid presence level 2 detected.
+* - \ref CY_CAPSENSE_LIQUID_PRESENCE_LEVEL3     - Liquid presence level 3 detected.
+* - \ref CY_CAPSENSE_LLS_INVALID                - The specified widget is not
+*   a liquid presence / liquid level widget or a wrong widgetId is specified.
+*
+*******************************************************************************/
+uint32_t Cy_CapSense_GetLiquidPresenceLevel(
+                uint32_t widgetId,
+                const cy_stc_capsense_context_t * context)
+{
+    uint32_t presenceLevel = CY_CAPSENSE_LLS_INVALID;
+    uint32_t status;
+
+    if (widgetId < CY_CAPSENSE_TOTAL_WIDGET_COUNT)
+    {
+        if (((uint8_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_E == context->ptrWdConfig[widgetId].wdType) ||
+            ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E == context->ptrWdConfig[widgetId].wdType))
+        {
+            status = context->ptrWdContext[widgetId].status;
+
+            if (0u != (status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK))
+            {
+                presenceLevel = CY_CAPSENSE_LIQUID_PRESENCE_LEVEL3;
+            }
+            else if (0u != (status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK))
+            {
+                presenceLevel = CY_CAPSENSE_LIQUID_PRESENCE_LEVEL2;
+            }
+            else if (0u != (status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK))
+            {
+                presenceLevel = CY_CAPSENSE_LIQUID_PRESENCE_LEVEL1;
+            }
+            else
+            {
+                presenceLevel = CY_CAPSENSE_LIQUID_PRESENCE_LEVEL_NONE;
+            }
+        }
+    }
+
+    return presenceLevel;
+}
+
+
+#if (CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
+/*******************************************************************************
+* Function Name: Cy_CapSense_GetFoamWidgetPosition
+****************************************************************************//**
+*
+* Reports the current position of the specified foam widget.
+*
+* The foam widget is a liquid level sub-widget dedicated to Foam Detection
+* measurement. It is placed as the widget immediately preceding the main
+* liquid level widget in the widget array. This function does not process
+* widget data but extracts previously processed results from the
+* \ref group_capsense_structures.
+*
+* \note
+* This function is available only for the fifth-generation low power CAPSENSE&trade;
+* when the Liquid Level Foam Detection feature is enabled, and is applicable
+* to widgets of the \ref CY_CAPSENSE_WD_LIQUID_LEVEL_E type.
+*
+* \param widgetId
+* Specifies the ID number of the foam widget. A macro for the widget ID can
+* be found in the cycfg_capsense.h file defined as
+* CY_CAPSENSE_<WIDGET_NAME>_WDGT_ID.
+*
+* \param context
+* The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t.
+*
+* \return
+* Returns the current foam widget position scaled to the widget resolution.
+* Returns \ref CY_CAPSENSE_LLS_INVALID if the specified widget is not
+* a liquid level widget or a wrong widgetId is specified.
+*
+*******************************************************************************/
+uint16_t Cy_CapSense_GetFoamWidgetPosition(
+                uint32_t widgetId,
+                const cy_stc_capsense_context_t * context)
+{
+    uint16_t position = CY_CAPSENSE_LLS_INVALID;
+
+    if (widgetId < CY_CAPSENSE_TOTAL_WIDGET_COUNT)
+    {
+        if ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E == context->ptrWdConfig[widgetId].wdType)
+        {
+            position = context->ptrWdConfig[widgetId].ptrWdContext->wdTouch.ptrPosition->x;
+        }
+    }
+
+    return position;
+}
+#endif /* (CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN) */
+#endif /* (CY_CAPSENSE_LIQUID_LEVEL_EN) */
+
+
 /*******************************************************************************
 * Function Name: Cy_CapSense_CheckConfigIntegrity
 ****************************************************************************//**
@@ -563,6 +730,10 @@ uint16_t Cy_CapSense_GetCrcWidget(
         crcDataVal.noiseThVal = ptrWdCxt->noiseTh;
         crcDataVal.nNoiseThVal = ptrWdCxt->nNoiseTh;
         crcDataVal.hysteresisVal = ptrWdCxt->hysteresis;
+        #if (CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN)
+            crcDataVal.liquidPresenceLevel2Val = ptrWdCxt->liquidPresenceLevel2;
+            crcDataVal.liquidPresenceLevel3Val = ptrWdCxt->liquidPresenceLevel3;
+        #endif
     }
 
     #if (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN)
@@ -945,8 +1116,8 @@ cy_capsense_status_t Cy_CapSense_SetWidgetStatus(
     {
         capStatus = CY_CAPSENSE_STATUS_SUCCESS;
         #if (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN)
-            context->ptrWdContext[widgetId].status &= (uint8_t)~(uint8_t)mode;
-            context->ptrWdContext[widgetId].status |= ((uint8_t)mask & (uint8_t)mode);
+            context->ptrWdContext[widgetId].status &= ~mode;
+            context->ptrWdContext[widgetId].status |= (mask & mode);
             (void)Cy_CapSense_SwitchSensingMode(CY_CAPSENSE_UNDEFINED_GROUP, context);
         #else
             /* Update scan flags for MSC platforms */
@@ -959,12 +1130,12 @@ cy_capsense_status_t Cy_CapSense_SetWidgetStatus(
                 if (0u != (ptrWdCfg->mfsConfig & CY_CAPSENSE_MFS_EN_MASK))
                 {
                     wdIndex = widgetId - (((uint32_t)ptrWdCfg->mfsConfig & CY_CAPSENSE_MFS_WIDGET_FREQ_ALL_CH_MASK) >> CY_CAPSENSE_MFS_WIDGET_FREQ_ALL_CH_POS);
-                    context->ptrWdContext[wdIndex].status &= (uint8_t)~(uint8_t)mode;
-                    context->ptrWdContext[wdIndex].status |= ((uint8_t)mask & (uint8_t)mode);
-                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH1_INDEX].status &= (uint8_t)~(uint8_t)mode;
-                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH1_INDEX].status |= ((uint8_t)mask & (uint8_t)mode);
-                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH2_INDEX].status &= (uint8_t)~(uint8_t)mode;
-                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH2_INDEX].status |= ((uint8_t)mask & (uint8_t)mode);
+                    context->ptrWdContext[wdIndex].status &= ~mode;
+                    context->ptrWdContext[wdIndex].status |= (mask & mode);
+                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH1_INDEX].status &= ~mode;
+                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH1_INDEX].status |= (mask & mode);
+                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH2_INDEX].status &= ~mode;
+                    context->ptrWdContext[wdIndex + CY_CAPSENSE_MFS_CH2_INDEX].status |= (mask & mode);
                     #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
                         Cy_CapSense_SetSnsFrameValidity(wdIndex, context);
                         Cy_CapSense_SetSnsFrameValidity(wdIndex + CY_CAPSENSE_MFS_CH1_INDEX, context);
@@ -973,15 +1144,15 @@ cy_capsense_status_t Cy_CapSense_SetWidgetStatus(
                 }
                 else
                 {
-                    context->ptrWdContext[widgetId].status &= (uint8_t)~(uint8_t)mode;
-                    context->ptrWdContext[widgetId].status |= ((uint8_t)mask & (uint8_t)mode);
+                    context->ptrWdContext[widgetId].status &= ~mode;
+                    context->ptrWdContext[widgetId].status |= (mask & mode);
                     #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
                         Cy_CapSense_SetSnsFrameValidity(widgetId, context);
                     #endif
                 }
             #else
-                context->ptrWdContext[widgetId].status &= (uint8_t)~(uint8_t)mode;
-                context->ptrWdContext[widgetId].status |= ((uint8_t)mask & (uint8_t)mode);
+                context->ptrWdContext[widgetId].status &= ~mode;
+                context->ptrWdContext[widgetId].status |= (mask & mode);
                 #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
                     Cy_CapSense_SetSnsFrameValidity(widgetId, context);
                 #endif
@@ -1151,9 +1322,15 @@ uint32_t Cy_CapSense_IsSlotEnabled(
 *
 * \note
 * This function is available only for the fifth-generation low power CAPSENSE&trade;.
+* It is applicable for Liquid Level and Liquid Presence widgets when the tank
+* removal detection feature is enabled.
 *
-* \param ptrWdContext
-* The pointer to the widget context structure.
+* \param widgetId
+* Specifies the ID number of the widget. A macro for the widget ID can be found
+* in the cycfg_capsense.h file defined as CY_CAPSENSE_<WIDGET_NAME>_WDGT_ID.
+*
+* \param context
+* The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t.
 *
 * \return
 * Returns the presence or absence status of a physical tank:
@@ -1161,11 +1338,48 @@ uint32_t Cy_CapSense_IsSlotEnabled(
 * - 0 - Tank is not detected (absent).
 *
 *******************************************************************************/
-uint8_t Cy_CapSense_IsTankRemoved(cy_stc_capsense_widget_context_t * ptrWdContext)
+uint8_t Cy_CapSense_IsTankRemoved(uint32_t widgetId, cy_stc_capsense_context_t * context)
 {
-    return (0u != (ptrWdContext->status & CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK)) ? 1u : 0u;
+    return (0u != (context->ptrWdContext[widgetId].status & CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK)) ? 1u : 0u;
 }
 #endif
+
+
+/*******************************************************************************
+* Function Name: Cy_Capsense_GetFingerType
+****************************************************************************//**
+*
+* Returns the detected finger/object type for the specified linear slider 
+* widget based on the Small/Large Slider classification algorithm.
+*
+* \param context
+* The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t
+* generated by the CAPSENSE&trade; Configurator tool. The structure contains both, CAPSENSE&trade;
+* configuration and internal data and it is used during whole CAPSENSE&trade; operation.
+*
+* \param widgetId
+* Specifies the ID number of the widget. A macro for the widget ID can be found
+* in the cycfg_capsense.h file defined as CY_CAPSENSE_<WIDGET_NAME>_WDGT_ID.
+*
+* \return
+* Returns the detected finger/object type:
+* - CY_CAPSENSE_FINGER_TYPE_NONE         - Finger type has not detected.
+* - CY_CAPSENSE_FINGER_TYPE_NORMAL       - Normal finger type. 
+* - CY_CAPSENSE_FINGER_TYPE_FAT          - Fat finger type.
+* - CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT - Large finger type.
+*
+*******************************************************************************/
+uint8_t Cy_Capsense_GetFingerType(cy_stc_capsense_context_t * context, uint32_t widgetId)
+{
+    uint8_t fingerType = CY_CAPSENSE_FINGER_TYPE_NONE;
+
+    if ((uint8_t)CY_CAPSENSE_WD_LINEAR_SLIDER_E == context->ptrWdConfig[widgetId].wdType)
+    {
+        fingerType = (uint8_t)((context->ptrWdContext[widgetId].status & CY_CAPSENSE_WD_FINGER_TYPE_MASK) >> CY_CAPSENSE_WD_FINGER_TYPE_POS);
+    }
+
+    return fingerType;
+}
 
 
 #endif /* (defined(CY_IP_MXCSDV2) || defined(CY_IP_M0S8CSDV2) || defined(CY_IP_M0S8MSCV3) || defined(CY_IP_M0S8MSCV3LP)) */

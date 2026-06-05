@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing_v3.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file contains the source of functions common for different scanning
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -739,6 +739,11 @@ cy_capsense_status_t Cy_CapSense_ScanSensor_V3(
 *
 * To change calibration targets use the Cy_CapSense_SetCalibrationTarget() function.
 *
+* For widgets configured with External Cref, the Reference CDAC calibration and
+* normalization phases are skipped because the internal CDAC reference
+* is not used. Only the Compensation CDAC Divider and Compensation CDAC
+* calibration are performed.
+*
 * \note
 * This function is available only for the fifth-generation low power CAPSENSE&trade;.
 *
@@ -796,8 +801,14 @@ cy_capsense_status_t Cy_CapSense_CalibrateAllSlots_V3(cy_stc_capsense_context_t 
                 {
                     if (CY_CAPSENSE_CSD_GROUP == context->ptrWdConfig[curWdIndex].senseMethod)
                     {
-                        /* Normalize widgets for which CompCDAC */
-                        calibStatus |= Cy_CapSense_NormalizeCdac(curWdIndex, context);
+                        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                            /* Skip normalization for ext Cref widgets - RefCDAC was not calibrated */
+                            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != context->ptrWdConfig[curWdIndex].cRefSource)
+                        #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
+                        {
+                            /* Normalize widgets for which CompCDAC */
+                            calibStatus |= Cy_CapSense_NormalizeCdac(curWdIndex, context);
+                        }
                     }
                 }
             #endif
@@ -806,8 +817,14 @@ cy_capsense_status_t Cy_CapSense_CalibrateAllSlots_V3(cy_stc_capsense_context_t 
                 {
                     if (CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[curWdIndex].senseMethod)
                     {
-                        /* Normalize widgets for which CompCDAC */
-                        calibStatus |= Cy_CapSense_NormalizeCdac(curWdIndex, context);
+                        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                            /* Skip normalization for ext Cref widgets - RefCDAC was not calibrated */
+                            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != context->ptrWdConfig[curWdIndex].cRefSource)
+                        #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
+                        {
+                            /* Normalize widgets for which CompCDAC */
+                            calibStatus |= Cy_CapSense_NormalizeCdac(curWdIndex, context);
+                        }
                     }
                 }
             #endif
@@ -857,6 +874,7 @@ cy_capsense_status_t Cy_CapSense_CalibrateAllSlots_V3(cy_stc_capsense_context_t 
                 for (curWdIndex = 0u; curWdIndex < ptrCommonCfg->numWd; curWdIndex++)
                 {
                     ptrWdCfg = &context->ptrWdConfig[curWdIndex];
+
                     switch (ptrWdCfg->senseMethod)
                     {
                         #if (CY_CAPSENSE_CSD_CDAC_CALIBRATION_USAGE)
@@ -1039,6 +1057,10 @@ cy_capsense_status_t Cy_CapSense_CalibrateAllWidgets_V3(
 * This function performs exactly the same tasks as
 * Cy_CapSense_CalibrateAllWidgets(), but only for a specified widget.
 *
+* For widgets configured with External Cref, the Reference CDAC calibration phase is
+* skipped. Only the Compensation CDAC Divider and Compensation CDAC calibration are
+* performed.
+*
 * \note
 * This function is available only for the fifth-generation CAPSENSE&trade;.
 * This function is available in single-channel solution.
@@ -1085,14 +1107,20 @@ cy_capsense_status_t Cy_CapSense_CalibrateWidget_V3(
 
                         /* Calibrate RefCDAC with disabled CompCDAC */
                         #if (0u != CY_CAPSENSE_CSD_CDAC_REF_AUTO_USAGE)
-                            context->ptrCommonContext->status |= CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK;
-                            for (curSlotIndex = ptrWdCfg->firstSlotId;
-                                 curSlotIndex < ((uint32_t)ptrWdCfg->firstSlotId + ptrWdCfg->numSlots); curSlotIndex++)
+                            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                            /* Skip RefCDAC calibration for ext Cref widgets */
+                            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != ptrWdCfg->cRefSource)
+                            #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
                             {
-                                calibrationStatus |= Cy_CapSense_CalibrateSlot(curSlotIndex, CY_CAPSENSE_CAL_MODE_REF_CDAC_SUC_APPR, context);
+                                context->ptrCommonContext->status |= CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK;
+                                for (curSlotIndex = ptrWdCfg->firstSlotId;
+                                     curSlotIndex < ((uint32_t)ptrWdCfg->firstSlotId + ptrWdCfg->numSlots); curSlotIndex++)
+                                {
+                                    calibrationStatus |= Cy_CapSense_CalibrateSlot(curSlotIndex, CY_CAPSENSE_CAL_MODE_REF_CDAC_SUC_APPR, context);
+                                }
+                                calibrationStatus |= Cy_CapSense_NormalizeCdac(widgetId, context);
+                                context->ptrCommonContext->status &= (uint32_t)~((uint32_t)CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK);
                             }
-                            calibrationStatus |= Cy_CapSense_NormalizeCdac(widgetId, context);
-                            context->ptrCommonContext->status &= (uint32_t)~((uint32_t)CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK);
                         #endif
 
                         /* Find CompDivider with fixed Ref CDAC and maximum CompCDAC (for case #8 or #4) */
@@ -1119,14 +1147,20 @@ cy_capsense_status_t Cy_CapSense_CalibrateWidget_V3(
 
                         /* Calibrate RefCDAC with disabled CompCDAC */
                         #if (0u != CY_CAPSENSE_CSX_CDAC_REF_AUTO_USAGE)
-                            context->ptrCommonContext->status |= CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK;
-                            for (curSlotIndex = ptrWdCfg->firstSlotId;
-                                 curSlotIndex < ((uint32_t)ptrWdCfg->firstSlotId + ptrWdCfg->numSlots); curSlotIndex++)
+                            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                            /* Skip RefCDAC calibration for ext Cref widgets */
+                            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != ptrWdCfg->cRefSource)
+                            #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
                             {
-                                calibrationStatus |= Cy_CapSense_CalibrateSlot(curSlotIndex, CY_CAPSENSE_CAL_MODE_REF_CDAC_SUC_APPR, context);
+                                context->ptrCommonContext->status |= CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK;
+                                for (curSlotIndex = ptrWdCfg->firstSlotId;
+                                     curSlotIndex < ((uint32_t)ptrWdCfg->firstSlotId + ptrWdCfg->numSlots); curSlotIndex++)
+                                {
+                                    calibrationStatus |= Cy_CapSense_CalibrateSlot(curSlotIndex, CY_CAPSENSE_CAL_MODE_REF_CDAC_SUC_APPR, context);
+                                }
+                                calibrationStatus |= Cy_CapSense_NormalizeCdac(widgetId, context);
+                                context->ptrCommonContext->status &= (uint32_t)~((uint32_t)CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK);
                             }
-                            calibrationStatus |= Cy_CapSense_NormalizeCdac(widgetId, context);
-                            context->ptrCommonContext->status &= (uint32_t)~((uint32_t)CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK);
                         #endif
 
                         /* Find CompDivider with fixed Ref CDAC and maximum CompCDAC (for case #8 or #4) */
@@ -2158,6 +2192,7 @@ void Cy_CapSense_ScanISR(void * capsenseContext)
                 #endif
                 Cy_CapSense_InitActivePtr(curChIndex, wdIndex,
                             cxt->ptrScanSlots[scanSlotIndexValid].snsId, cxt);
+
                 #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_AMUX_SENSOR_CONNECTION_METHOD)
                     if ((slotValue != CY_CAPSENSE_SLOT_EMPTY) &&
                        (slotValue != CY_CAPSENSE_SLOT_SHIELD_ONLY))
@@ -3563,6 +3598,15 @@ cy_capsense_status_t Cy_CapSense_CalibrateSlot(
                     #endif
                 #endif
 
+                #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                    /* Skip RefCDAC calibration for ext Cref widgets */
+                    if ((CY_CAPSENSE_CAL_MODE_REF_CDAC_SUC_APPR == autoCalibrMode) &&
+                        (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == context->ptrWdConfig[wdIndex].cRefSource))
+                    {
+                        sensingGroup = CY_CAPSENSE_UNDEFINED_GROUP;
+                    }
+                #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
+
                 /* Different sensing methods not allowed in a single slot */
                 break;
             }
@@ -4366,7 +4410,8 @@ cy_capsense_status_t Cy_CapSense_SlotPinState_V3(
     uint32_t * ptrSnsFrm;
     cy_capsense_status_t capStatus = CY_CAPSENSE_STATUS_BAD_CONFIG;
     
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
+    #if ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN) && \
+         (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE))
         uint32_t idCounter;
         uint32_t wdIndex;
     #endif
@@ -4390,7 +4435,8 @@ cy_capsense_status_t Cy_CapSense_SlotPinState_V3(
         }
     }
 
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
+    #if ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN) && \
+         (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE))
         wdIndex = context->ptrScanSlots[slotId].wdId;
         if (CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[wdIndex].senseMethod)
         {
@@ -4412,7 +4458,7 @@ cy_capsense_status_t Cy_CapSense_SlotPinState_V3(
                 (void)Cy_CapSense_SwitchHwConfiguration(CY_CAPSENSE_HW_CONFIG_UNDEFINED, context);
             }
         }
-    #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN) */
+    #endif /* ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN) && (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)) */
 
     /* Set undefined value to initiate frame re-configuration in Cy_CapSense_ScanSlots() function */
     context->ptrInternalContext->currentSlotIndex = CY_CAPSENSE_SLOT_COUNT_MAX_VALUE;
@@ -4505,6 +4551,21 @@ cy_capsense_status_t Cy_CapSense_SwitchHwConfiguration(
                     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_SHIELD_EN)
                         Cy_CapSense_SetShieldPinsInDefaultState(context);
                     #endif
+                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                        /* Set ext cref pins HSIOM to CSD_SENSE once during HW configuration.
+                         * Per-slot activation is handled by function mode mask registers. */
+                        if (NULL != context->ptrExtCrefPinConfig)
+                        {
+                            Cy_CapSense_SsConfigPinRegisters(
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
+                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
+                            Cy_CapSense_SsConfigPinRegisters(
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
+                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
+                        }
+                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 
                     #if (CY_CAPSENSE_SCAN_MODE_DMA_DRIVEN == CY_CAPSENSE_SCAN_MODE)
                         (void)Cy_CapSense_InitializeDmaResource(context);
@@ -4537,6 +4598,7 @@ cy_capsense_status_t Cy_CapSense_SwitchHwConfiguration(
                         ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR = CY_CAPSENSE_MSC_INTR_ALL_MSK;
                         (void)ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR;
                     }
+
                     break;
                 case CY_CAPSENSE_HW_CONFIG_BIST_FUNCTIONALITY:
                     Cy_CapSense_SetIOsInDefaultState(context);
@@ -4544,6 +4606,20 @@ cy_capsense_status_t Cy_CapSense_SwitchHwConfiguration(
                     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_SHIELD_EN)
                         Cy_CapSense_SetShieldPinsInDefaultState(context);
                     #endif
+                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                        /* Set ext cref pins HSIOM to CSD_SENSE for BIST mode */
+                        if (NULL != context->ptrExtCrefPinConfig)
+                        {
+                            Cy_CapSense_SsConfigPinRegisters(
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
+                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
+                            Cy_CapSense_SsConfigPinRegisters(
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
+                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
+                        }
+                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 
                     for (curChIndex = 0u; curChIndex < context->ptrCommonConfig->numChannels; curChIndex++)
                     {
@@ -5280,6 +5356,9 @@ uint32_t Cy_CapSense_GetLfsrDitherLimit(
 * The function supposes final auto-calibration is called right after this
 * function.
 *
+* \note
+* Widgets configured with External Cref are excluded from all SmartSense tuning steps.
+*
 * \param context
 * The pointer to the CAPSENSE&trade; context structure \ref cy_stc_capsense_context_t.
 *
@@ -5328,6 +5407,15 @@ cy_capsense_status_t Cy_CapSense_SsAutoTune(cy_stc_capsense_context_t * context)
     {
         if (CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod)
         {
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                /* Skip SmartSense for ext Cref widgets */
+                if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == ptrWdCfg->cRefSource)
+                {
+                    ptrWdCfg++;
+                    continue;
+                }
+            #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
             /* Initializes SmartSense scan configuration */
             ptrWdCxt = ptrWdCfg->ptrWdContext;
             ptrWdCxt->snsClkSource <<= CY_CAPSENSE_CLK_SOURCE_SMARTSENSE_POS;
@@ -5385,6 +5473,15 @@ cy_capsense_status_t Cy_CapSense_SsAutoTune(cy_stc_capsense_context_t * context)
     {
         if ((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) && (0u != Cy_CapSense_IsWidgetEnabled(i, context)))
         {
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                /* Skip SmartSense tuning for ext Cref widgets */
+                if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == ptrWdCfg->cRefSource)
+                {
+                    ptrWdCfg++;
+                    continue;
+                }
+            #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
             ptrWdCxt = ptrWdCfg->ptrWdContext;
             autoTuneConfig.kRef0 = ptrWdCxt->snsClk;
             autoTuneConfig.nSub0 = ptrWdCxt->numSubConversions;
@@ -5528,6 +5625,14 @@ cy_capsense_status_t Cy_CapSense_SsAutoTune(cy_stc_capsense_context_t * context)
             {
                 if (wdIndex[j] < CY_CAPSENSE_TOTAL_WIDGET_COUNT)
                 {
+                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                        /* Skip ext Cref widgets - SmartSense not supported */
+                        if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == ptrWdCfg[wdIndex[j]].cRefSource)
+                        {
+                            continue;
+                        }
+                    #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
+
                     /* Adds widget to a group */
                     wdIdMask |= 1uLL << wdIndex[j];
                     /* Stores max divider for a group */
@@ -5553,10 +5658,16 @@ cy_capsense_status_t Cy_CapSense_SsAutoTune(cy_stc_capsense_context_t * context)
     {
         if ((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) && (0u != Cy_CapSense_IsWidgetEnabled(i, context)))
         {
-            ptrWdCxt = ptrWdCfg->ptrWdContext;
-            /* Reverting back original customer's settings */
-            ptrWdCxt->snsClkSource = (uint8_t)(((uint32_t)ptrWdCxt->snsClkSource >> CY_CAPSENSE_CLK_SOURCE_SMARTSENSE_POS) &
-                                     ~CY_CAPSENSE_CLK_SOURCE_SMARTSENSE_MASK);
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN)
+                /* Skip ext Cref widgets - their params were not modified by SmartSense */
+                if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != ptrWdCfg->cRefSource)
+            #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_EXT_CREF_EN) */
+            {
+                ptrWdCxt = ptrWdCfg->ptrWdContext;
+                /* Reverting back original customer's settings */
+                ptrWdCxt->snsClkSource = (uint8_t)(((uint32_t)ptrWdCxt->snsClkSource >> CY_CAPSENSE_CLK_SOURCE_SMARTSENSE_POS) &
+                                         ~CY_CAPSENSE_CLK_SOURCE_SMARTSENSE_MASK);
+            }
         }
         ptrWdCfg++;
     }
@@ -6155,48 +6266,52 @@ static cy_capsense_status_t Cy_CapSense_ConfigureAutoDitherMode(
         /* Generates base frame configurations for all enabled MSC channels */
         status |= Cy_CapSense_GenerateBaseConfig(curChIndex, context);
 
-        if (CY_CAPSENSE_STATUS_SUCCESS != status)
+        if (CY_CAPSENSE_STATUS_SUCCESS == status)
+        {
+            #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD)
+                /* Generates sensor frame configuration */
+                Cy_CapSense_GenerateAllSensorConfig(curChIndex,
+                                                &context->ptrSensorFrameContext[(CY_CAPSENSE_SLOT_COUNT *
+                                                (curChIndex + context->ptrCommonConfig->channelOffset)) *
+                                                CY_MSC_6_SNS_REGS], context);
+            #endif
+
+            /* MSCv3 IP Block Base Register Configuration */
+            mscStatus = Cy_MSC_Configure(ptrHwBase,
+                                        &context->ptrBaseFrameContext[curChIndex],
+                                        CY_MSC_CAPSENSE_KEY,
+                                        ptrCommonCfg->ptrChConfig[curChIndex].ptrHwContext);
+
+            if (CY_MSC_SUCCESS != mscStatus)
+            {
+                status = CY_CAPSENSE_STATUS_HW_BUSY;
+            }
+        }
+
+        if (CY_CAPSENSE_STATUS_SUCCESS == status)
+        {
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CIC2_FILTER_EN)
+                /* Sets FILTER_MODE to CIC1 */
+                ptrHwBase->FILTER_CTL &= ~MSC_FILTER_CTL_FILTER_MODE_Msk;
+            #endif /* CY_CAPSENSE_CIC2_FILTER_EN */
+
+            /* Clears all pending interrupts of the current MSC HW block */
+            ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR = CY_CAPSENSE_MSC_INTR_ALL_MSK;
+            (void)ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR;
+
+            /* Disables all interrupts */
+            ptrHwBase->INTR_MASK = 0x00u;
+            (void)ptrHwBase->INTR_MASK;
+
+            /* Enables HW IP to allow a scan frame start */
+            ptrHwBase->CTL |= MSC_CTL_ENABLED_Msk;
+
+            ptrHwBase->CTL &= ~MSC_CTL_OPERATING_MODE_Msk;
+        }
+        else
         {
             break;
         }
-
-        #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD)
-            /* Generates sensor frame configuration */
-            Cy_CapSense_GenerateAllSensorConfig(curChIndex,
-                                            &context->ptrSensorFrameContext[(CY_CAPSENSE_SLOT_COUNT *
-                                            (curChIndex + context->ptrCommonConfig->channelOffset)) *
-                                            CY_MSC_6_SNS_REGS], context);
-        #endif
-
-        /* MSCv3 IP Block Base Register Configuration */
-        mscStatus = Cy_MSC_Configure(ptrHwBase,
-                                    &context->ptrBaseFrameContext[curChIndex],
-                                    CY_MSC_CAPSENSE_KEY,
-                                    ptrCommonCfg->ptrChConfig[curChIndex].ptrHwContext);
-
-        if (CY_MSC_SUCCESS != mscStatus)
-        {
-            status = CY_CAPSENSE_STATUS_HW_BUSY;
-            break;
-        }
-
-        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CIC2_FILTER_EN)
-            /* Sets FILTER_MODE to CIC1 */
-            ptrHwBase->FILTER_CTL &= ~MSC_FILTER_CTL_FILTER_MODE_Msk;
-        #endif /* CY_CAPSENSE_CIC2_FILTER_EN */
-
-        /* Clears all pending interrupts of the current MSC HW block */
-        ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR = CY_CAPSENSE_MSC_INTR_ALL_MSK;
-        (void)ptrCommonCfg->ptrChConfig[curChIndex].ptrHwBase->INTR;
-
-        /* Disables all interrupts */
-        ptrHwBase->INTR_MASK = 0x00u;
-        (void)ptrHwBase->INTR_MASK;
-
-        /* Enables HW IP to allow a scan frame start */
-        ptrHwBase->CTL |= MSC_CTL_ENABLED_Msk;
-
-        ptrHwBase->CTL &= ~MSC_CTL_OPERATING_MODE_Msk;
     }
 
     return status;
@@ -6303,8 +6418,14 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherScaleCalc(
                 /* Handles only CSD and CSX widgets */
                 if (CY_CAPSENSE_ISX_GROUP != ptrWdCfg->senseMethod)
                 {
-                    /* Sets a flag to perform scan */
-                    scanFlag = 1u;
+                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                        /* Skip auto-dither scan for ext Cref widgets */
+                        if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != ptrWdCfg->cRefSource)
+                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+                    {
+                        /* Sets a flag to perform scan */
+                        scanFlag = 1u;
+                    }
                 }
             }
         }
@@ -6386,6 +6507,14 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherScaleCalc(
             ptrWdCfg = &context->ptrWdConfig[wdIndex];
             if (CY_CAPSENSE_CDAC_DITHERING_MODE_AUTO == ptrWdCfg->cdacDitherScaleMode)
             {
+                #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                    /* Skip auto-dither calculation for ext Cref widgets */
+                    if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == ptrWdCfg->cRefSource)
+                    {
+                        continue;
+                    }
+                #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
                 rawCountMax = 0u;
                 ptrSnsCxt = ptrWdCfg->ptrSnsContext;
 
@@ -6479,6 +6608,8 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherConfigScan(
     uint32_t scanConfigTmp[CY_MSC_6_SNS_REGS] = {0u, 0u, 0u, 0u, 0u, 0u};
     #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD)
         (void)snsFrameIdx;
+        (void)chId;
+        (void)slotId;
         uint32_t index;
     #endif
 
@@ -6496,7 +6627,7 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherConfigScan(
     /* Configures Sensor Clock, Clock Sources, set the multi-channel mode configuration to OFF */
     scanConfigTmp[CY_CAPSENSE_SNS_CTL_INDEX] &= (uint32_t)~(MSC_SNS_CTL_START_SCAN_Msk | MSC_SNS_CTL_MULTI_CH_MODE_Msk |
                                                             MSC_SNS_CTL_SENSE_DIV_Msk | MSC_SNS_CTL_LFSR_MODE_Msk);
-    scanConfigTmp[CY_CAPSENSE_SNS_CTL_INDEX] |= (((CY_CAPSENSE_CDAC_DITHERING_KREF - 1u) << MSC_SNS_CTL_SENSE_DIV_Pos) |
+    scanConfigTmp[CY_CAPSENSE_SNS_CTL_INDEX] |= ((((uint32_t)CY_CAPSENSE_CDAC_DITHERING_KREF - 1u) << MSC_SNS_CTL_SENSE_DIV_Pos) |
                                                  MSC_SNS_CTL_LAST_Msk | MSC_SNS_CTL_VALID_Msk | MSC_SNS_CTL_START_SCAN_Msk);
 
     if (1u < CY_CAPSENSE_TOTAL_CH_NUMBER)
@@ -6508,13 +6639,13 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherConfigScan(
     scanConfigTmp[CY_CAPSENSE_SNS_SCAN_CTL_INDEX] &= (uint32_t)~(MSC_SNS_SCAN_CTL_NUM_CONV_Msk |
                                                                  MSC_SNS_SCAN_CTL_NUM_SUB_CONVS_Msk |
                                                                  MSC_SNS_SCAN_CTL_COMP_DIV_Msk);
-    scanConfigTmp[CY_CAPSENSE_SNS_SCAN_CTL_INDEX] |= (((CY_CAPSENSE_CDAC_DITHERING_NUM_SUBCONV - 1u) << MSC_SNS_SCAN_CTL_NUM_SUB_CONVS_Pos) |
-                                                     ((CY_CAPSENSE_CDAC_DITHERING_COMP_DIV - 1u) << MSC_SNS_SCAN_CTL_COMP_DIV_Pos));
+    scanConfigTmp[CY_CAPSENSE_SNS_SCAN_CTL_INDEX] |= ((((uint32_t)CY_CAPSENSE_CDAC_DITHERING_NUM_SUBCONV - 1u) << MSC_SNS_SCAN_CTL_NUM_SUB_CONVS_Pos) |
+                                                     (((uint32_t)CY_CAPSENSE_CDAC_DITHERING_COMP_DIV - 1u) << MSC_SNS_SCAN_CTL_COMP_DIV_Pos));
 
     /* Configures Cap DACs and Clock reference rate*/
     scanConfigTmp[CY_CAPSENSE_SNS_CDAC_CTL_INDEX] = 0u;
-    scanConfigTmp[CY_CAPSENSE_SNS_CDAC_CTL_INDEX] |= ((CY_CAPSENSE_CDAC_DITHERING_CDAC_REF << MSC_SNS_CDAC_CTL_SEL_RE_Pos) |
-                                                     (CY_CAPSENSE_CDAC_DITHERING_CLOCK_REF_RATE << MSC_SNS_CDAC_CTL_CLOCK_REF_RATE_Pos));
+    scanConfigTmp[CY_CAPSENSE_SNS_CDAC_CTL_INDEX] |= (((uint32_t)CY_CAPSENSE_CDAC_DITHERING_CDAC_REF << MSC_SNS_CDAC_CTL_SEL_RE_Pos) |
+                                                     ((uint32_t)CY_CAPSENSE_CDAC_DITHERING_CLOCK_REF_RATE << MSC_SNS_CDAC_CTL_CLOCK_REF_RATE_Pos));
 
     /* Initiates the scan in the CPU operating mode */
     Cy_MSC_ConfigureScan(ptrHwBase, CY_MSC_6_SNS_REGS, &scanConfigTmp[0u]);
@@ -6522,7 +6653,6 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherConfigScan(
     return status;
 }
 #endif /* CY_CAPSENSE_CDAC_AUTO_DITHER_EN */
-
 
 #endif /* CY_IP_M0S8MSCV3 */
 

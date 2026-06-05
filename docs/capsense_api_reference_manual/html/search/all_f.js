@@ -1,7 +1,7 @@
 var searchData=
 [
   ['raw',['raw',['../structcy__stc__capsense__hw__smartsense__config__t.html#a1bd2b732a41c3fc740cc0ec395e7da69',1,'cy_stc_capsense_hw_smartsense_config_t::raw()'],['../structcy__stc__capsense__sensor__context__t.html#a54bbaaded1ac1a6857ce84a996224ccc',1,'cy_stc_capsense_sensor_context_t::raw()']]],
-  ['rawfilterconfig',['rawFilterConfig',['../structcy__stc__capsense__widget__config__t.html#a67d55b8afd94b5ff3de3587a4241c628',1,'cy_stc_capsense_widget_config_t']]],
+  ['rawfilterconfig',['rawFilterConfig',['../structcy__stc__capsense__widget__config__t.html#af57c6935faca5a8ca988d5d2e96acb5a',1,'cy_stc_capsense_widget_config_t']]],
   ['rbridge',['rBridge',['../structcy__stc__capsense__wbx__profile__t.html#ab97330a73d02ceb48a167c8267819fb5',1,'cy_stc_capsense_wbx_profile_t']]],
   ['refcdac',['refCdac',['../structcy__stc__capsense__hw__smartsense__config__t.html#a8112761c4d7f4e5b9b9ff988013a5b7c',1,'cy_stc_capsense_hw_smartsense_config_t']]],
   ['regambuf',['regAmbuf',['../structcy__stc__capsense__bist__context__t.html#ae8f8770f51182beb960139917bceb6e3',1,'cy_stc_capsense_bist_context_t']]],

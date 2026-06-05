@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing_lp.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file contains the source of functions common for different scanning
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -132,7 +132,7 @@
 #define CY_CAPSENSE_CDAC_DITHERING_KREF                 (256u)
 #define CY_CAPSENSE_CDAC_DITHERING_CLOCK_REF_RATE       (0x1u)
 
-/* LLS foam rejection duty cycle configuration */
+/* LLS Foam Detection duty cycle configuration */
 #define CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_WIDTH_SEL_FOAM      (0x1uL)
 #define CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_SHIFT_CYCLES_FOAM   (0x1uL) 
 
@@ -283,12 +283,12 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherGetMaxRaw(
                 uint32_t * ptrRawCountMax,
                 cy_stc_capsense_context_t * context);
 #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CDAC_AUTO_DITHER_EN) */
-#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
 static cy_capsense_status_t Cy_CapSense_ShortIntegration(
                 uint32_t startSlotId,
                 uint32_t numberSlots,
                 cy_stc_capsense_context_t * context);
-#endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN) */
+#endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN) */
 
 /** \} \endcond */
 
@@ -675,7 +675,7 @@ cy_capsense_status_t Cy_CapSense_ScanSlots_V3Lp(
                         context->ptrInternalContext->ptrSSCallback(context->ptrActiveScanSns);
                     }
 
-                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
                         if (CY_CAPSENSE_STATUS_SUCCESS == capStatus)
                         {
                             capStatus = Cy_CapSense_ShortIntegration(startSlotId, numberSlots, context);
@@ -714,7 +714,7 @@ cy_capsense_status_t Cy_CapSense_ScanSlots_V3Lp(
                 {
                     capStatus = Cy_CapSense_SwitchHwConfiguration(hwCfg, context);
 
-                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
                         if (CY_CAPSENSE_STATUS_SUCCESS == capStatus)
                         {
                             capStatus = Cy_CapSense_ShortIntegration(startSlotId, numberSlots, context);
@@ -2470,6 +2470,10 @@ cy_capsense_status_t Cy_CapSense_CdacSuccessAppr(
     uint32_t minRaw  = 0u;
     uint32_t csdScanEn = CY_CAPSENSE_DISABLE;
     uint32_t cdacMask = calibrMask;
+
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
+        uint32_t snsFrameType = CY_CAPSENSE_SNS_FRAME_ACTIVE;
+    #endif
     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CDAC_REF_AUTO_EN)
         uint32_t advancedSearchFlag = CY_CAPSENSE_DISABLE;
         uint32_t minRawAbs = CY_CAPSENSE_16_BIT_MASK;
@@ -2486,7 +2490,14 @@ cy_capsense_status_t Cy_CapSense_CdacSuccessAppr(
     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
         if (CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[widgetId].senseMethod)
         {
-            calibrationStatus |= Cy_CapSense_ScanWidgetInternalCPU(widgetId, context);
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LP_EN)
+                if ((context->ptrWdConfig[widgetId].wdType == (uint8_t)CY_CAPSENSE_WD_LOW_POWER_E))
+                {
+                    snsFrameType = CY_CAPSENSE_SNS_FRAME_LOW_POWER;
+                }
+            #endif
+            calibrationStatus |= Cy_CapSense_ScanSlotInternalCPU(snsFrameType,
+                    context->ptrWdConfig[widgetId].firstSlotId, context);
         }
     #endif
 
@@ -2915,15 +2926,30 @@ cy_capsense_status_t Cy_CapSense_CalibrateCompCdac(
     uint32_t snsIndex;
     uint32_t sensingGroup = context->ptrWdConfig[widgetId].senseMethod;
     uint32_t csdScanEn = CY_CAPSENSE_DISABLE;
+    uint32_t snsFrameType = CY_CAPSENSE_SNS_FRAME_ACTIVE;
 
     /* Calculate raw target for current sensing method */
     rawTarget = Cy_CapSense_CalculateRawTarget(widgetId, CY_CAPSENSE_ROW_SNS_CALIBRATION, context);
 
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
-        /* Dummy scan */
-        if (CY_CAPSENSE_CSX_GROUP == sensingGroup)
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LP_EN)
+        if ((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E == ptrWdCfg->wdType)
         {
-            calibStatus |= Cy_CapSense_ScanWidgetInternalCPU(widgetId, context);
+            snsFrameType = CY_CAPSENSE_SNS_FRAME_LOW_POWER;
+        }
+    #endif
+
+    /* Dummy scan */
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN)
+        if (CY_CAPSENSE_CSX_GROUP == ptrWdCfg->senseMethod)
+        {
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LP_EN)
+                if ((ptrWdCfg->wdType == (uint8_t)CY_CAPSENSE_WD_LOW_POWER_E))
+                {
+                    snsFrameType = CY_CAPSENSE_SNS_FRAME_LOW_POWER;
+                }
+            #endif
+            calibStatus |= Cy_CapSense_ScanSlotInternalCPU(snsFrameType,
+                    ptrWdCfg->firstSlotId, context);
         }
     #endif
 
@@ -2962,7 +2988,7 @@ cy_capsense_status_t Cy_CapSense_CalibrateCompCdac(
             ptrSnsCxt->cdacComp |= cdacMask;
             Cy_CapSense_SetWidgetFrameCompCdacCode(widgetId, CY_CAPSENSE_CAL_MODE_COMP_CDAC_CODE_VAL, context);
 
-            calibStatus |= Cy_CapSense_ScanWidgetInternalCPU(widgetId, context);
+            calibStatus |= Cy_CapSense_ScanSlotInternalCPU(snsFrameType, (ptrWdCfg->firstSlotId + snsIndex), context);
             Cy_CapSense_PreProcessWidget(widgetId, context);
 
             if (calibStatus == CY_CAPSENSE_STATUS_SUCCESS)
@@ -3162,10 +3188,10 @@ cy_capsense_status_t Cy_CapSense_ScanSlotInternalCPU(
 
     Cy_CapSense_SetupCpuOperatingMode(context);
 
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
         if (0u != (ptrWdCfg->centroidConfig & CY_CAPSENSE_LLW_FOAM_EN_MASK))
         {
-            /* Configures Foam rejection scan */
+            /* Configures Foam Detection scan */
             context->ptrCommonConfig->ptrChConfig->ptrHwBase->SENSE_DUTY_CTL =
                     ((CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_WIDTH_SEL_FOAM << MSCLP_SENSE_DUTY_CTL_PHASE_WIDTH_SEL_Pos) |
                      (CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_SHIFT_CYCLES_FOAM << MSCLP_SENSE_DUTY_CTL_PHASE_SHIFT_CYCLES_Pos) |
@@ -3467,7 +3493,7 @@ cy_capsense_status_t Cy_CapSense_SsInitialize(cy_stc_capsense_context_t * contex
         {
             capStatus |= Cy_CapSense_InitializeMaxRaw(i, context);
 
-            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
                 if (0u != (context->ptrWdConfig[i].centroidConfig & CY_CAPSENSE_LLW_FOAM_EN_MASK))
                 {
                     context->ptrWdConfig[i].ptrWdContext->sigPFC = context->ptrWdConfig[i].foamCoefficient;
@@ -3633,7 +3659,7 @@ void Cy_CapSense_ScanISR(void * capsenseContext)
             /* Stop the MRSS to save power */
             ptrHwBase->MRSS_CMD = MSCLP_MRSS_CMD_MRSS_STOP_Msk;
 
-            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+            #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
                 /* Restores config for regular scan */
                 cxt->ptrCommonConfig->ptrChConfig->ptrHwBase->SENSE_DUTY_CTL = 
                     ((CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_WIDTH_SEL << MSCLP_SENSE_DUTY_CTL_PHASE_WIDTH_SEL_Pos) | 
@@ -4051,7 +4077,7 @@ cy_capsense_status_t Cy_CapSense_ScanAbort_V3Lp(cy_stc_capsense_context_t * cont
         }
     }
 
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
         /* Restores config for regular scan */
         context->ptrCommonConfig->ptrChConfig->ptrHwBase->SENSE_DUTY_CTL = 
             ((CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_WIDTH_SEL << MSCLP_SENSE_DUTY_CTL_PHASE_WIDTH_SEL_Pos) | 
@@ -5078,7 +5104,7 @@ cy_capsense_status_t Cy_CapSense_InitializeSourceSenseClk(const cy_stc_capsense_
             #endif
         #endif
 
-        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
             if (((((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E == ptrWdCfg->wdType) ||
                   ((uint8_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_E == ptrWdCfg->wdType)) &&
                    (0u != ((ptrWdCfg + 1u)->centroidConfig & CY_CAPSENSE_LLW_FOAM_EN_MASK))) ||
@@ -5086,7 +5112,7 @@ cy_capsense_status_t Cy_CapSense_InitializeSourceSenseClk(const cy_stc_capsense_
             {
                 /* 
                 * Set direct clock source for liquid level widget and
-                * foam-rejection sub-widget when configured both. 
+                * foam-detection sub-widget when configured both. 
                 */
                 snsClkSrc = 0u;
             }
@@ -8181,13 +8207,13 @@ static cy_capsense_status_t Cy_CapSense_CdacDitherGetMaxRaw(
 #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CDAC_AUTO_DITHER_EN) */
 
 
-#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
 /*******************************************************************************
 * Function Name: Cy_CapSense_ShortIntegration
 ****************************************************************************//**
 *
 * Initiates the check of specified slots. Widgets with short integration time
-* like foam rejection feature can't be scanned with the others in one scan.
+* like Foam Detection feature can't be scanned with the others in one scan.
 *
 * \note
 * This function is available only for the fifth-generation low power CAPSENSE&trade;.
@@ -8255,7 +8281,7 @@ static cy_capsense_status_t Cy_CapSense_ShortIntegration(
 
     if ((CY_CAPSENSE_STATUS_SUCCESS == capStatus) && (0u < irregularWdCnt))
     {
-        /* Configures Foam rejection scan */
+        /* Configures Foam Detection scan */
         context->ptrCommonConfig->ptrChConfig->ptrHwBase->SENSE_DUTY_CTL = 
                 ((CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_WIDTH_SEL_FOAM << MSCLP_SENSE_DUTY_CTL_PHASE_WIDTH_SEL_Pos) | 
                  (CY_CAPSENSE_SM_REG_SENSE_DUTY_CTL_FLD_PHASE_SHIFT_CYCLES_FOAM << MSCLP_SENSE_DUTY_CTL_PHASE_SHIFT_CYCLES_Pos) | 
@@ -8264,7 +8290,7 @@ static cy_capsense_status_t Cy_CapSense_ShortIntegration(
 
     return capStatus;
 }
-#endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN) */
+#endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN) */
 
 #if ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_CDAC_COMP_AUTO_EN) && \
      (CY_CAPSENSE_ENABLE == CY_CAPSENSE_WBX_CALIBRATION_EN))
@@ -8330,7 +8356,7 @@ cy_capsense_status_t Cy_CapSense_CalibrateCompCdacWbx(
     ptrWdCfg->ptrWdContext->maxRawCountRow = rawTarget;
     
     /* Switches to Ccomp direct mode in case of repeated calibration */
-    ptrWdCfg->ptrWdContext->status &= (uint8_t)~(uint8_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
+    ptrWdCfg->ptrWdContext->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
 
     ptrSnsCxt->cdacComp = 0u;
     while (0u != cdacMask)
@@ -8360,7 +8386,7 @@ cy_capsense_status_t Cy_CapSense_CalibrateCompCdacWbx(
     /* Switches to Ccomp inverted mode */
     ptrSnsCxt->cdacComp = 0u;
     cdacMask = (uint8_t)CY_CAPSENSE_CAL_COMP_CDAC_MIDDLE_CODE;
-    ptrWdCfg->ptrWdContext->status |= CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
+    ptrWdCfg->ptrWdContext->status |= (uint32_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
     while (0u != cdacMask)
     {
         /* Scans a widget with newly defined Ccomp */
@@ -8386,13 +8412,13 @@ cy_capsense_status_t Cy_CapSense_CalibrateCompCdacWbx(
     if (rawDeltaInverted > rawDeltaDirect)
     {
         ptrSnsCxt->cdacComp = cCompClosestDirect;
-        ptrWdCfg->ptrWdContext->status &= (uint8_t)~(uint8_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
+        ptrWdCfg->ptrWdContext->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
         ptrWdCfg->ptrWdContext->maxRawCountRow = rawCalibration;
     }
     else
     {
         ptrSnsCxt->cdacComp = cCompClosestInverted;
-        ptrWdCfg->ptrWdContext->status |= CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
+        ptrWdCfg->ptrWdContext->status |= (uint32_t)CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK;
     }
 
     if ((uint32_t)ptrWdCfg->ptrWdContext->maxRawCountRow > (((uint32_t)context->ptrCommonConfig->wbxCalibrationError * 

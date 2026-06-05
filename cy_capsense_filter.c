@@ -1,39 +1,39 @@
 /***************************************************************************//**
 * \file cy_capsense_filter.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file contains the source code of all filters implementation.
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -289,7 +289,7 @@ static cy_capsense_status_t Cy_CapSense_CheckBaselineInv(
         if (*ptrSnsBslnInv != bslnInv)
         {
             result = CY_CAPSENSE_STATUS_BAD_DATA;
-            ptrWdContext->status &= (uint8_t)~CY_CAPSENSE_WD_WORKING_MASK;
+            ptrWdContext->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_WORKING_MASK;
             context->ptrBistContext->testResultMask |= CY_CAPSENSE_BIST_BSLN_INTEGRITY_MASK;
         }
     #else
@@ -659,7 +659,7 @@ void Cy_CapSense_InitializeWidgetFilter(
 
     uint32_t rawFilterCfg = ptrWdCfg->rawFilterConfig;
     uint16_t * ptrHistory;
-    const cy_stc_capsense_sensor_context_t * ptrSnsCtx ;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCtx;
     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_ACTIVE_FULL_EN)
         cy_stc_capsense_smartsense_csd_noise_envelope_t * ptrNEHistory;
     #endif
@@ -671,7 +671,7 @@ void Cy_CapSense_InitializeWidgetFilter(
     if ((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != ptrWdCfg->wdType)
 #endif /* CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP */
     {
-        snsHistorySize = (uint32_t)ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
+        snsHistorySize = ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
         for (freqChIndex = 0u; freqChIndex < CY_CAPSENSE_CONFIGURED_FREQ_NUM; freqChIndex++)
         {
             for (snsIndex = 0u; snsIndex < ptrWdCfg->numSns; snsIndex++)
@@ -680,33 +680,42 @@ void Cy_CapSense_InitializeWidgetFilter(
                 historyOffset = (freqChIndex * (CY_CAPSENSE_RAW_HISTORY_SIZE / CY_CAPSENSE_CONFIGURED_FREQ_NUM)) + (snsHistorySize * snsIndex);
                 ptrHistory = &ptrWdCfg->ptrRawFilterHistory[historyOffset];
 
-                #if (CY_CAPSENSE_REGULAR_RC_MEDIAN_FILTER_EN || CY_CAPSENSE_PROX_RC_MEDIAN_FILTER_EN)
-                    if (0u != (CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK & rawFilterCfg))
+                #if (CY_CAPSENSE_RC_ALP_FILTER_EN)
+                    if (0u != (CY_CAPSENSE_RC_FILTER_ALP_EN_MASK & rawFilterCfg))
                     {
-                        Cy_CapSense_InitializeMedianInternal(ptrWdCfg, ptrSnsCtx, ptrHistory);
-                        ptrHistory += CY_CAPSENSE_RC_MEDIAN_SIZE;
+                        Cy_CapSense_AlpInitialize_Lib((cy_stc_capsense_alp_fltr_channel_t *)ptrHistory, (const uint16_t *)&ptrSnsCtx->raw);
                     }
+                    else
                 #endif
-
-                #if (CY_CAPSENSE_REGULAR_RC_IIR_FILTER_EN || CY_CAPSENSE_PROX_RC_IIR_FILTER_EN)
-                if (0u != (CY_CAPSENSE_RC_FILTER_IIR_EN_MASK & rawFilterCfg))
                 {
-                    if (CY_CAPSENSE_IIR_FILTER_PERFORMANCE == (ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_IIR_MODE_MASK))
+                    #if (CY_CAPSENSE_REGULAR_RC_MEDIAN_FILTER_EN || CY_CAPSENSE_PROX_RC_MEDIAN_FILTER_EN)
+                        if (0u != (CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK & rawFilterCfg))
+                        {
+                            Cy_CapSense_InitializeMedianInternal(ptrWdCfg, ptrSnsCtx, ptrHistory);
+                            ptrHistory += CY_CAPSENSE_RC_MEDIAN_SIZE;
+                        }
+                    #endif
+
+                    #if (CY_CAPSENSE_REGULAR_RC_IIR_FILTER_EN || CY_CAPSENSE_PROX_RC_IIR_FILTER_EN)
+                    if (0u != (CY_CAPSENSE_RC_FILTER_IIR_EN_MASK & rawFilterCfg))
                     {
-                        ptrHistoryLow = &ptrWdCfg->ptrRawFilterHistoryLow[snsIndex +
-                                (freqChIndex * (CY_CAPSENSE_IIR_HISTORY_LOW_SIZE / CY_CAPSENSE_CONFIGURED_FREQ_NUM))];
+                        if (CY_CAPSENSE_IIR_FILTER_PERFORMANCE == (ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_IIR_MODE_MASK))
+                        {
+                            ptrHistoryLow = &ptrWdCfg->ptrRawFilterHistoryLow[snsIndex +
+                                    (freqChIndex * (CY_CAPSENSE_IIR_HISTORY_LOW_SIZE / CY_CAPSENSE_CONFIGURED_FREQ_NUM))];
+                        }
+                        Cy_CapSense_InitializeIIRInternal(ptrWdCfg, ptrSnsCtx, ptrHistory, ptrHistoryLow);
                     }
-                    Cy_CapSense_InitializeIIRInternal(ptrWdCfg, ptrSnsCtx, ptrHistory, ptrHistoryLow);
-                }
-                #endif
+                    #endif
 
-                #if (CY_CAPSENSE_REGULAR_RC_AVERAGE_FILTER_EN || CY_CAPSENSE_PROX_RC_AVERAGE_FILTER_EN)
-                if (0u != (CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK & rawFilterCfg))
-                {
-                    ptrHistory += CY_CAPSENSE_RC_IIR_SIZE;
-                    Cy_CapSense_InitializeAverageInternal(ptrWdCfg, ptrSnsCtx, ptrHistory);
+                    #if (CY_CAPSENSE_REGULAR_RC_AVERAGE_FILTER_EN || CY_CAPSENSE_PROX_RC_AVERAGE_FILTER_EN)
+                    if (0u != (CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK & rawFilterCfg))
+                    {
+                        ptrHistory += CY_CAPSENSE_RC_IIR_SIZE;
+                        Cy_CapSense_InitializeAverageInternal(ptrWdCfg, ptrSnsCtx, ptrHistory);
+                    }
+                    #endif
                 }
-                #endif
             }
         }
 
@@ -714,6 +723,7 @@ void Cy_CapSense_InitializeWidgetFilter(
             if ((((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != ptrWdCfg->wdType) && 
                  ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E != ptrWdCfg->wdType) &&
                  ((uint8_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_E != ptrWdCfg->wdType)) &&
+                 (0u == (CY_CAPSENSE_RC_FILTER_ALP_EN_MASK & ptrWdCfg->rawFilterConfig)) &&
                 (((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_CSD_ACTIVE_FULL_EN)) ||
                  ((CY_CAPSENSE_ISX_GROUP == ptrWdCfg->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_ISX_ACTIVE_FULL_EN))))
             {
@@ -798,8 +808,8 @@ void Cy_CapSense_RunIIRInternal(
 
     if (CY_CAPSENSE_IIR_FILTER_PERFORMANCE == (ptrWdConfig->rawFilterConfig & CY_CAPSENSE_RC_FILTER_IIR_MODE_MASK))
     {
-        tempRaw = ((uint32_t)ptrSnsContext->raw) << CY_CAPSENSE_IIR_SHIFT_PERFORMANCE;
-        tempHistory  = ((uint32_t)(*ptrSnsRawHistory)) << CY_CAPSENSE_IIR_SHIFT_PERFORMANCE;
+        tempRaw = (uint32_t)((uint32_t)ptrSnsContext->raw) << CY_CAPSENSE_IIR_SHIFT_PERFORMANCE;
+        tempHistory  = (uint32_t)((uint32_t)(*ptrSnsRawHistory)) << CY_CAPSENSE_IIR_SHIFT_PERFORMANCE;
         tempHistory |= (uint32_t)(*ptrSnsRawHistoryLow);
         tempRaw = Cy_CapSense_FtIIR1stOrder(tempRaw, tempHistory, ptrWdConfig->iirCoeff);
         *ptrSnsRawHistory = (uint16_t)(tempRaw >> CY_CAPSENSE_IIR_SHIFT_PERFORMANCE);
@@ -971,34 +981,59 @@ void Cy_CapSense_FtRunEnabledFiltersInternal(
                 uint16_t * ptrSnsRawHistory,
                 uint8_t * ptrSnsRawHistoryLow)
 {
-    uint16_t rawFilterCfg;
-    rawFilterCfg = ptrWdConfig->rawFilterConfig;
+    uint32_t rawFilterCfg;
     uint16_t * ptrSnsRawHistoryLocal = ptrSnsRawHistory;
-
-    #if (CY_CAPSENSE_REGULAR_RC_MEDIAN_FILTER_EN || CY_CAPSENSE_PROX_RC_MEDIAN_FILTER_EN)
-        if (0u != (CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK & rawFilterCfg))
-        {
-            Cy_CapSense_RunMedianInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal);
-            ptrSnsRawHistoryLocal += CY_CAPSENSE_RC_MEDIAN_SIZE;
-        }
+    #if (CY_CAPSENSE_RC_ALP_FILTER_EN)
+        cy_stc_capsense_alp_fltr_config_t alpFilterConfig;
+        cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
     #endif
 
-    #if (CY_CAPSENSE_REGULAR_RC_IIR_FILTER_EN || CY_CAPSENSE_PROX_RC_IIR_FILTER_EN)
-        if (0u != (CY_CAPSENSE_RC_FILTER_IIR_EN_MASK & rawFilterCfg))
-        {
-            Cy_CapSense_RunIIRInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal, ptrSnsRawHistoryLow);
-            ptrSnsRawHistoryLocal += CY_CAPSENSE_RC_IIR_SIZE;
-        }
-    #else
+    rawFilterCfg = ptrWdConfig->rawFilterConfig;
+
+    #if (CY_CAPSENSE_RC_ALP_FILTER_EN)
         (void)ptrSnsRawHistoryLow;
-    #endif
-
-    #if (CY_CAPSENSE_REGULAR_RC_AVERAGE_FILTER_EN || CY_CAPSENSE_PROX_RC_AVERAGE_FILTER_EN)
-        if (0u != (CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK & rawFilterCfg))
+        if (0u != (CY_CAPSENSE_RC_FILTER_ALP_EN_MASK & rawFilterCfg))
         {
-            Cy_CapSense_RunAverageInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal);
+            alpFilterConfig.configParam0 = ptrWdCxt->alpOnTh;
+            alpFilterConfig.configParam1 = ptrWdCxt->alpOffTh;
+            alpFilterConfig.configParam2 = ptrWdCxt->proxTh;
+            alpFilterConfig.configParam3 = ptrWdCxt->nNoiseTh;
+            alpFilterConfig.configParam4 = ptrWdCxt->noiseTh;
+            alpFilterConfig.configParam5 = ptrWdCxt->hysteresis;
+            alpFilterConfig.configParam6 = ptrWdCxt->alpFilterCoeff;
+            alpFilterConfig.configParam7 = ptrWdCxt->alpMode;
+            Cy_CapSense_AlpRun_Lib((cy_stc_capsense_alp_fltr_channel_t *)ptrSnsRawHistoryLocal,
+                    (const cy_stc_capsense_alp_fltr_config_t *)&alpFilterConfig,
+                    &ptrSnsContext->raw, (const uint16_t *)&ptrSnsContext->bsln);
         }
+        else
     #endif
+    {
+        #if (CY_CAPSENSE_REGULAR_RC_MEDIAN_FILTER_EN || CY_CAPSENSE_PROX_RC_MEDIAN_FILTER_EN)
+            if (0u != (CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK & rawFilterCfg))
+            {
+                Cy_CapSense_RunMedianInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal);
+                ptrSnsRawHistoryLocal += CY_CAPSENSE_RC_MEDIAN_SIZE;
+            }
+        #endif
+
+        #if (CY_CAPSENSE_REGULAR_RC_IIR_FILTER_EN || CY_CAPSENSE_PROX_RC_IIR_FILTER_EN)
+            if (0u != (CY_CAPSENSE_RC_FILTER_IIR_EN_MASK & rawFilterCfg))
+            {
+                Cy_CapSense_RunIIRInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal, ptrSnsRawHistoryLow);
+                ptrSnsRawHistoryLocal += CY_CAPSENSE_RC_IIR_SIZE;
+            }
+        #else
+            (void)ptrSnsRawHistoryLow;
+        #endif
+
+        #if (CY_CAPSENSE_REGULAR_RC_AVERAGE_FILTER_EN || CY_CAPSENSE_PROX_RC_AVERAGE_FILTER_EN)
+            if (0u != (CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK & rawFilterCfg))
+            {
+                Cy_CapSense_RunAverageInternal(ptrWdConfig, ptrSnsContext, ptrSnsRawHistoryLocal);
+            }
+        #endif
+    }
 }
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_RAWCOUNT_FILTER_EN) */
 

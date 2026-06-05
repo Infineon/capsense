@@ -25,6 +25,7 @@ Use CAPSENSE™ for:
 * Provides superior immunity against external noise and low-radiated emission
 * Offers best-in-class liquid tolerance
 * Supports one-finger and two-finger gestures
+* Supports liquid-level measurement
 
 ### Quick start
 The [ModusToolbox™ CAPSENSE™ Configurator User Guide](https://www.infineon.com/ModusToolboxCapSenseConfig) instructs step-by-step  
@@ -58,10 +59,12 @@ For more information, refer to:
   * [CY8CKIT-040T PSOC™ 4000T CAPSENSE™ Evaluation Kit](https://www.infineon.com/cms/en/product/evaluation-boards/cy8ckit-040t/)
 
 * General Information:
-  * [AN210781 Getting Started with PSOC™ 6 MCU with Bluetooth Low Energy (BLE) Connectivity](https://www.infineon.com/row/public/documents/30/42/infineon-an210781-getting-started-with-psoc-6-mcu-with-bluetooth-low-energy-ble-connectivity-applicationnotes-en.pdf)
+  * [AN210781 Getting Started with PSOC™ 6 MCU with Bluetooth® Low Energy (BLE) Connectivity](https://www.infineon.com/row/public/documents/30/42/infineon-an210781-getting-started-with-psoc-6-mcu-with-bluetooth-low-energy-ble-connectivity-applicationnotes-en.pdf)
   * [AN215671 PSOC&trade; 6 MCU firmware design for BLE applications](https://www.infineon.com/row/public/documents/30/42/infineon-an215671-psoc-6-mcu-firmware-design-for-ble-applications-applicationnotes-en.pdf)
-  * [PSOC™ 6 Technical Reference Manual](https://www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Architecture_Technical_Reference_Manual-AdditionalTechnicalInformation-v11_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0f946fea01ca)
-  * [PSOC™ 63 with BLE Datasheet Programmable System-on-Chip datasheet](https://www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Datasheet_Programmable_System-on-Chip_(PSoC)-DataSheet-v16_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee4efe46c37)
+  * [PSOC™ 6 Documentation](https://documentation.infineon.com/psoc6/docs/rkg1651145413836)
+  * [PSOC™ 4 Documentation](https://documentation.infineon.com/psoc4/)
+  * [PSOC™ 6 Technical Reference Manual](https://www.infineon.com/dgdl/Infineon-PSOC_6_MCU_PSOC_63_with_BLE_Architecture_Technical_Reference_Manual-AdditionalTechnicalInformation-v11_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0f946fea01ca)
+  * [PSOC™ 63 with BLE Datasheet Programmable System-on-Chip datasheet](https://www.infineon.com/dgdl/Infineon-PSOC_6_MCU_PSOC_63_with_BLE_Datasheet_Programmable_System-on-Chip_(PSOC)-DataSheet-v16_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee4efe46c37)
   * [CAT1 PDL API Reference](https://infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/index.html)
   * [CAT2 PDL API Reference](https://infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/index.html)
   * [PSOC™ 4000S Family: PSOC™ 4 Architecture Technical Reference Manual (TRM)](https://www.infineon.com/assets/row/public/documents/30/57/infineon-psoc4000s-architecture-trm-additionaltechnicalinformation-en.pdf?fileId=8ac78c8c7d0d8da4017d0f915c737eb7)

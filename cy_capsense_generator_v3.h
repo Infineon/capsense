@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_generator_v3.h
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the function prototypes specific to the register
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -228,6 +228,43 @@ void Cy_CapSense_CalculateMaskRegisters(
  (CY_CAPSENSE_SM_FULL_WAVE_CTRL_MUX_REG_SW_SEL_CSW6_FLD_REF_MODE << MSC_SW_SEL_CSW_REF_MODE_Pos) | \
  (CY_CAPSENSE_SM_FULL_WAVE_CTRL_MUX_REG_SW_SEL_CSW6_FLD_ENABLED  << MSC_SW_SEL_CSW_ENABLED_Pos)) \
 
+/* External Cref0 pin SW_SEL_CSW register value */
+#define CY_CAPSENSE_EXT_CREF0_SW_SEL_CSW_VALUE \
+((CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCA  << MSC_SW_SEL_CSW_SW_SNCA_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCB  << MSC_SW_SEL_CSW_SW_SNCB_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCC  << MSC_SW_SEL_CSW_SW_SNCC_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCV  << MSC_SW_SEL_CSW_SW_SNCV_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCG  << MSC_SW_SEL_CSW_SW_SNCG_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_REF_MODE << MSC_SW_SEL_CSW_REF_MODE_Pos) | \
+ (CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_ENABLED  << MSC_SW_SEL_CSW_ENABLED_Pos))
+
+/* External Cref1 pin SW_SEL_CSW register value */
+#define CY_CAPSENSE_EXT_CREF1_SW_SEL_CSW_VALUE \
+((CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCA  << MSC_SW_SEL_CSW_SW_SNCA_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCB  << MSC_SW_SEL_CSW_SW_SNCB_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCC  << MSC_SW_SEL_CSW_SW_SNCC_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCV  << MSC_SW_SEL_CSW_SW_SNCV_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCG  << MSC_SW_SEL_CSW_SW_SNCG_Pos)  | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_REF_MODE << MSC_SW_SEL_CSW_REF_MODE_Pos) | \
+ (CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_ENABLED  << MSC_SW_SEL_CSW_ENABLED_Pos))
+
+/* SW_SEL_CSW field values for External Cref0 pin */
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCA                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCB                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCC                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCV                    (0x09uL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_SW_SNCG                    (0x0AuL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_REF_MODE                   (0x01uL)
+#define CY_CAPSENSE_EXT_CREF0_REG_SW_SEL_CSW_FLD_ENABLED                    (0x01uL)
+
+/* SW_SEL_CSW field values for External Cref1 pin */
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCA                    (0x09uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCB                    (0x08uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCC                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCV                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_SW_SNCG                    (0x00uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_REF_MODE                   (0x01uL)
+#define CY_CAPSENSE_EXT_CREF1_REG_SW_SEL_CSW_FLD_ENABLED                    (0x01uL)
 
 /* CSD Regular Measurement */
 #define CY_CAPSENSE_CSD_RM_SENSING_METHOD_INDEX         (0u)
@@ -249,6 +286,20 @@ void Cy_CapSense_CalculateMaskRegisters(
 #define CY_CAPSENSE_REG_MODE_CSX_DITHERING              (3u)
 /** First mode index with CapDAC dithering enabled */
 #define CY_CAPSENSE_REG_MODE_DITHERING                  (CY_CAPSENSE_REG_MODE_CSD_DITHERING)
+
+
+/* Helper macros for swSelCswFunc template entries that depend on ext cref configuration */
+#if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX     CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE     (CY_CAPSENSE_SM_REG_SW_SEL_CSW2_NEG_TX_VALUE)
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX     CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE     (CY_CAPSENSE_SM_REG_SW_SEL_CSW6_VDDA2_VALUE)
+#else
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX     CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF0
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE     (CY_CAPSENSE_EXT_CREF0_SW_SEL_CSW_VALUE)
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX     CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF1
+    #define CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE     (CY_CAPSENSE_EXT_CREF1_SW_SEL_CSW_VALUE)
+#endif
 
 
 /** Initialization of sensing method template variable */
@@ -455,11 +506,11 @@ void Cy_CapSense_CalculateMaskRegisters(
         { \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_RX] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW0_RX_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_TX] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW1_TX_VALUE), \
-            [CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW2_NEG_TX_VALUE), \
+            [CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX] = CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE, \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_SNS] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW3_SNS_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_GND] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW4_GND_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW5_HIGH_Z_VALUE), \
-            [CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW6_VDDA2_VALUE), \
+            [CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX] = CY_CAPSENSE_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE, \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_SHIELD] = (CY_CAPSENSE_FW_SHIELD_ACTIVE_CTRLMUX_REG_SW_SEL_CSW_VALUE), \
         }, \
         .mode = \

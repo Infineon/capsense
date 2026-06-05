@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_processing.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the source code for the Data Processing module functions.
@@ -11,33 +11,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -185,7 +185,7 @@ void Cy_CapSense_InitializeWidgetStatus(
 #endif /* CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP */
     {
         /* Clear widget active status */
-        ptrWdCxt->status &= (uint8_t)~(CY_CAPSENSE_WD_ACTIVE_MASK);
+        ptrWdCxt->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
         /* Clear sensor status */
         for (snsIndex = snsNumber; snsIndex-- >0u;)
         {
@@ -508,7 +508,7 @@ uint32_t Cy_CapSense_DpProcessWidgetRawCounts(
     #endif
 
     #if (CY_CAPSENSE_DISABLE != CY_CAPSENSE_RAWCOUNT_FILTER_EN)
-        snsHistorySize = (uint32_t)ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
+        snsHistorySize = ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
     #endif
 
     for (freqChIndex = 0u; freqChIndex < CY_CAPSENSE_CONFIGURED_FREQ_NUM; freqChIndex++)
@@ -544,6 +544,7 @@ uint32_t Cy_CapSense_DpProcessWidgetRawCounts(
                 if ((((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != ptrWdCfg->wdType) && 
                      ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E != ptrWdCfg->wdType) &&
                      ((uint8_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_E != ptrWdCfg->wdType)) &&
+                     (0u == (CY_CAPSENSE_RC_FILTER_ALP_EN_MASK & ptrWdCfg->rawFilterConfig)) &&
                     (((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_CSD_ACTIVE_FULL_EN)) ||
                      ((CY_CAPSENSE_ISX_GROUP == ptrWdCfg->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_ISX_ACTIVE_FULL_EN))))
                 {
@@ -905,6 +906,7 @@ uint32_t Cy_CapSense_DpProcessSensorRawCountsExt(
         if ((((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != ptrWdConfig->wdType) &&
              ((uint8_t)CY_CAPSENSE_WD_LIQUID_LEVEL_E != ptrWdConfig->wdType)) &&
             (((uint8_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_E != ptrWdConfig->wdType)) &&
+            (0u == (CY_CAPSENSE_RC_FILTER_ALP_EN_MASK & ptrWdConfig->rawFilterConfig)) &&
             (((CY_CAPSENSE_CSD_GROUP == ptrWdConfig->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_CSD_ACTIVE_FULL_EN)) ||
              ((CY_CAPSENSE_ISX_GROUP == ptrWdConfig->senseMethod) && (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SMARTSENSE_ISX_ACTIVE_FULL_EN))))
         {
@@ -1320,7 +1322,7 @@ void Cy_CapSense_DpProcessButton(
     cy_stc_capsense_sensor_context_t * ptrSnsCxt = ptrWdConfig->ptrSnsContext;
     cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
 
-    ptrWdCxt->status &= (uint8_t)~CY_CAPSENSE_WD_ACTIVE_MASK;
+    ptrWdCxt->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
 
     /* Go through all widget's sensors */
     for (snsIndex = 0u; snsIndex < ptrWdConfig->numSns; snsIndex++)
@@ -1357,7 +1359,7 @@ void Cy_CapSense_DpProcessButton(
         /* Update widget status */
         if (0u != ptrSnsCxt->status)
         {
-            ptrWdCxt->status |= (uint8_t)CY_CAPSENSE_WD_ACTIVE_MASK;
+            ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
         }
 
         ptrSnsCxt++;
@@ -1410,7 +1412,7 @@ void Cy_CapSense_DpProcessProximity(const cy_stc_capsense_widget_config_t * ptrW
     cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
 
     /* Reset widget status */
-    ptrWdCxt->status &= (uint8_t)~CY_CAPSENSE_WD_ACTIVE_MASK;
+    ptrWdCxt->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
 
     /* Go through all sensor's status bits */
     for (snsIndex = 0u; snsIndex < ((uint32_t)ptrWdConfig->numSns << 1u); snsIndex++)
@@ -1455,7 +1457,7 @@ void Cy_CapSense_DpProcessProximity(const cy_stc_capsense_widget_config_t * ptrW
         /* Update widget status */
         if (0u != (ptrSnsCxt->status & (uint8_t)snsStMask))
         {
-            ptrWdCxt->status |= (uint8_t)CY_CAPSENSE_WD_ACTIVE_MASK;
+            ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
         }
 
         if (0u != (snsIndex & 0x01u))
@@ -1479,7 +1481,12 @@ void Cy_CapSense_DpProcessProximity(const cy_stc_capsense_widget_config_t * ptrW
 * It applies the hysteresis and debounce algorithm to the widget ignoring
 * the individual states of the sensors.
 *
-* This function is expected to be called after each new widget scan. If it is
+* For the Linear  Slider, the centroid algorithm classifies the touch
+* object type (a normal finger, fat finger, or large object) based on the
+* touch zone width. See the Cy_CapSense_DpCentroidLinear() description
+* for details.
+*
+* This function is expected to be called after every new widget scan. If it is
 * called multiple times for the same scan data, the debounce algorithm
 * will not work properly.
 *
@@ -1497,7 +1504,8 @@ void Cy_CapSense_DpProcessSlider(
     cy_stc_capsense_sensor_context_t * ptrSnsCxt = ptrWdConfig->ptrSnsContext;
     cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
     uint32_t sensorNumber = ptrWdConfig->numSns;
-    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS];
+    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS] = 
+        {{0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}};	
     cy_stc_capsense_touch_t newTouch = {&newPosition[0u], CY_CAPSENSE_POSITION_NONE};
 
     /* Calculate touch threshold based on current slider state */
@@ -1524,13 +1532,13 @@ void Cy_CapSense_DpProcessSlider(
     {
         /* Reset debounce counter */
         (*ptrDebounceCnt) = ptrWdCxt->onDebounce;
-        ptrWdCxt->status &= (uint8_t)(~CY_CAPSENSE_WD_ACTIVE_MASK);
+        ptrWdCxt->status &= (uint32_t)~((uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK | (uint32_t)CY_CAPSENSE_WD_FINGER_TYPE_MASK);
     }
 
     if (0u == (*ptrDebounceCnt))
     {
         /* New touch detected or touch still exists from previous cycle */
-        ptrWdCxt->status |= CY_CAPSENSE_WD_ACTIVE_MASK;
+        ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
     else
     {
@@ -1627,18 +1635,27 @@ cy_capsense_status_t Cy_CapSense_DpProcessLiquidLevel(
     (void) context;
     uint32_t liquidLevel;
     cy_capsense_status_t status = CY_CAPSENSE_STATUS_SUCCESS;
-    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS];
+    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS] = 
+        {{0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}};	
     cy_stc_capsense_touch_t newTouch = {&newPosition[0u], CY_CAPSENSE_POSITION_ONE};
     uint32_t scalingFactor = (1uL << CY_CAPSENSE_LLW_RESULT_SHIFT);
-    cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
+    #if ((CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN) || (CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN))
+        cy_stc_capsense_widget_context_t * ptrWdCxt = ptrWdConfig->ptrWdContext;
+    #endif
 
-    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
         uint16_t foamCorrection;
     #endif
 
+    #if (CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN)
+        uint32_t multiLevels = (ptrWdConfig->centroidConfig & CY_CAPSENSE_LLW_MULTI_LEVEL_MASK) >> CY_CAPSENSE_LLW_MULTI_LEVEL_POS;
+        uint32_t liquidLevelDetection = 0u;
+        uint32_t liquidLevelDetectionMask = 0u;
+        uint32_t lvl;
+        uint8_t * ptrDebounceCnt = ptrWdConfig->ptrDebounceArr;
+    #endif
+
     const void * ptrLlwContext = ptrWdConfig->ptrSnsContext;
-    uint8_t * ptrDebounceCnt = ptrWdConfig->ptrDebounceArr;
-    uint32_t touchTh;
 
     liquidLevel = Cy_CapSense_GetLiquidLevel_Lib(ptrWdConfig->ptrDiplexTable, (const uint16_t *)ptrLlwContext);
 
@@ -1649,12 +1666,12 @@ cy_capsense_status_t Cy_CapSense_DpProcessLiquidLevel(
             /* Check that the liquid level is above (threshold + hysteresis) */
             if (0u != (liquidLevel & CY_CAPSENSE_LLW_TANK_DETECTION_LEVEL_ABOVE_TH_MASK))
             {  
-                ptrWdCxt->status |= (uint8_t)CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK;
+                ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK;
             }
             /* Check that the liquid level is below (threshold + hysteresis) */
             else if (0u != (liquidLevel & CY_CAPSENSE_LLW_TANK_DETECTION_LEVEL_BELOW_TH_MASK))
             {
-                ptrWdCxt->status &= (uint8_t)(~CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK);
+                ptrWdCxt->status &= (uint32_t)(~CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK);
             }
             else
             {
@@ -1681,7 +1698,7 @@ cy_capsense_status_t Cy_CapSense_DpProcessLiquidLevel(
             }
         #endif
 
-        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN)
+        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
             if (0u != (ptrWdConfig->centroidConfig & CY_CAPSENSE_LLW_FOAM_EN_MASK))
             {
                 /* Apply level correction factor */
@@ -1705,31 +1722,59 @@ cy_capsense_status_t Cy_CapSense_DpProcessLiquidLevel(
 
         ptrWdConfig->ptrWdContext->wdTouch.ptrPosition->x = newTouch.ptrPosition->x;
 
-        /* Calculate touch threshold */
-        touchTh = (0u == (ptrWdCxt->status & CY_CAPSENSE_WD_ACTIVE_MASK)) ?
-                ((uint32_t)ptrWdCxt->fingerTh + ptrWdCxt->hysteresis) :
-                ((uint32_t)ptrWdCxt->fingerTh - ptrWdCxt->hysteresis);
+        #if (CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN)
+            for (lvl = 1u; lvl <= multiLevels; lvl++)
+            {
+                /* Calculate liquid level detection threshold */
+                switch(lvl)
+                {
+                    case 1u:
+                        liquidLevelDetection = (0u == (ptrWdCxt->status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK)) ?
+                            ((uint32_t)ptrWdCxt->fingerTh + ptrWdCxt->hysteresis) :
+                            ((uint32_t)ptrWdCxt->fingerTh - ptrWdCxt->hysteresis);
+                            liquidLevelDetectionMask = (uint32_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK;
+                        break;
+                    case 2u:
+                        liquidLevelDetection = (0u == (ptrWdCxt->status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK)) ?
+                            ((uint32_t)ptrWdCxt->liquidPresenceLevel2 + ptrWdCxt->hysteresis) :
+                            ((uint32_t)ptrWdCxt->liquidPresenceLevel2 - ptrWdCxt->hysteresis);
+                            liquidLevelDetectionMask = (uint32_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK;
+                        break;
+                    case 3u:
+                        liquidLevelDetection = (0u == (ptrWdCxt->status & CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK)) ?
+                            ((uint32_t)ptrWdCxt->liquidPresenceLevel3 + ptrWdCxt->hysteresis) :
+                            ((uint32_t)ptrWdCxt->liquidPresenceLevel3 - ptrWdCxt->hysteresis);
+                            liquidLevelDetectionMask = (uint32_t)CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK;
+                        break;
+                    default:
+                        /* Invalid liquid detection level */
+                        break;
+                }
 
-        if (0u < (*ptrDebounceCnt))
-        {
-            /* Decrement debounce counter */
-            (*ptrDebounceCnt)--;
-        }
+                if (0u < (*ptrDebounceCnt))
+                {
+                    /* Decrement debounce counter */
+                    (*ptrDebounceCnt)--;
+                }
 
-        /* No liquid */
-        if (newTouch.ptrPosition->x <= touchTh)
-        {
-            /* Reset debounce counter */
-            *ptrDebounceCnt = ptrWdCxt->onDebounce;
-            ptrWdCxt->status &= (uint8_t)~CY_CAPSENSE_WD_ACTIVE_MASK;
-        }
+                /* No liquid or liquid below threshold */
+                if (newTouch.ptrPosition->x < liquidLevelDetection)
+                {
+                    /* Reset debounce counter */
+                    *ptrDebounceCnt = ptrWdCxt->onDebounce;
+                    ptrWdCxt->status &= ~liquidLevelDetectionMask;
+                }
 
-        /* Liquid detected or liquid still exists */
-        if (0u == (*ptrDebounceCnt))
-        {
-            /* Update widget status */
-            ptrWdCxt->status |= (uint8_t)CY_CAPSENSE_WD_ACTIVE_MASK;
-        }
+                /* Liquid detected or liquid still exists */
+                if (0u == (*ptrDebounceCnt))
+                {
+                    /* Update widget status */
+                    ptrWdCxt->status |= liquidLevelDetectionMask;
+                }
+
+                ptrDebounceCnt++;
+            }
+        #endif
     }
     else
     {
@@ -1787,7 +1832,7 @@ void Cy_CapSense_DpProcessCsdMatrix(
     uint32_t activeCol = 0u;
 
     /* Reset status */
-    ptrWdCxt->status &= (uint8_t)~CY_CAPSENSE_WD_ACTIVE_MASK;
+    ptrWdCxt->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
 
     /* Go through all widget's sensors */
     for (snsIndex = 0u; snsIndex < ptrWdConfig->numSns; snsIndex++)
@@ -1860,7 +1905,7 @@ void Cy_CapSense_DpProcessCsdMatrix(
     /* Update widget status if any activity is detected (even non-valid) */
     if ((0u != numActiveRows) || (0u != numActiveCols))
     {
-        ptrWdCxt->status |= (uint8_t)CY_CAPSENSE_WD_ACTIVE_MASK;
+        ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
 }
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_CSD_MATRIX_EN) */
@@ -1903,7 +1948,8 @@ cy_capsense_status_t Cy_CapSense_DpProcessCsdTouchpad(
     uint32_t sensorNumber = ptrWdConfig->numSns;
     uint32_t colNumber = ptrWdConfig->numCols;
     uint32_t rowNumber = ptrWdConfig->numRows;
-    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS];
+    cy_stc_capsense_position_t newPosition[CY_CAPSENSE_MAX_CENTROIDS] = 
+        {{0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}, {0u, 0u, 0u, 0u}};	
     cy_stc_capsense_touch_t newTouch = {&newPosition[0u], CY_CAPSENSE_POSITION_NONE};
     #if (CY_CAPSENSE_DISABLE != CY_CAPSENSE_BALLISTIC_MULTIPLIER_EN)
         cy_stc_capsense_ballistic_delta_t delta;
@@ -1939,12 +1985,12 @@ cy_capsense_status_t Cy_CapSense_DpProcessCsdTouchpad(
     {
         /* Reset debounce counter */
         (*ptrDebounceCnt) = ptrWdCxt->onDebounce;
-        ptrWdCxt->status &= (uint8_t)(~CY_CAPSENSE_WD_ACTIVE_MASK);
+        ptrWdCxt->status &= (uint32_t)~(uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
     if (0u == (*ptrDebounceCnt))
     {
         /* New touch detected or touch still exists from previous cycle */
-        ptrWdCxt->status |= CY_CAPSENSE_WD_ACTIVE_MASK;
+        ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_ACTIVE_MASK;
     }
     else
     {

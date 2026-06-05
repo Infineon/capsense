@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 9.10.0: Main Page</title>
+<title>CAPSENSE™ Middleware Library 10.0.0: Main Page</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -28,9 +28,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><a href="http://www.cypress.com/"><img alt="Logo" src="IFX.png"/></a></td>
+  <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 9.10.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -81,7 +81,7 @@ $(document).ready(function(){initNavTree('index.html','');});
 
 <div class="header">
   <div class="headertitle">
-<div class="title">CAPSENSE™ Middleware Library 9.10.0 Documentation</div>  </div>
+<div class="title">CAPSENSE™ Middleware Library 10.0.0 Documentation</div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>CAPSENSE&trade; is a capacitive sensing solution from Infineon Technologies AG. Capacitive sensing can be used in a variety of applications and products where conventional mechanical buttons can be replaced with sleek human interfaces to transform the way users interact with electronic systems. These include home appliances, and automotive, IoT, and industrial applications. CAPSENSE&trade; supports multiple interfaces (widgets) using CSD, CSX, and ISX sensing methods with robust performance.</p>
@@ -215,13 +215,13 @@ Supported Software and Tools</h1>
 <tr>
 <td>- ModusToolbox&trade; CSD Personality for PSOC&trade; 6 devices in the Device Configurator tool </td><td>3.0  </td></tr>
 <tr>
-<td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool </td><td>10.10.0  </td></tr>
+<td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool </td><td>11.0.0  </td></tr>
 <tr>
-<td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool </td><td>10.10.0  </td></tr>
+<td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool </td><td>11.0.0  </td></tr>
 <tr>
-<td>CAT1 Peripheral Driver Library (PDL) </td><td>3.17.0  </td></tr>
+<td>CAT1 Peripheral Driver Library (PDL) </td><td>3.22.0  </td></tr>
 <tr>
-<td>CAT2 Peripheral Driver Library (PDL) </td><td>2.20.0  </td></tr>
+<td>CAT2 Peripheral Driver Library (PDL) </td><td>2.21.0  </td></tr>
 <tr>
 <td>GCC Compiler </td><td>14.2  </td></tr>
 <tr>
@@ -430,6 +430,10 @@ Errata</h1>
 </td></tr>
 <tr>
 <td>19716 </td><td>Device Configurator and CAPSENSE&trade; Configurator allow assigning Cmod capacitors to wrong port-pins for fifth-generation CAPSENSE&trade; and fifth-generation low power CAPSENSE&trade; All Cmod capacitors have fixed pre-defined HW location.  </td><td>Refer to a device datasheet to get the proper Cmod capacitors assignment for a desired device.   </td></tr>
+<tr>
+<td>20083 </td><td>CAPSENSE™ middleware has the Beta Version of the Liquid Level sensing feature, which might have an impact on the performance.  </td><td>There is no workaround. This will be addressed in a future update.   </td></tr>
+<tr>
+<td>20238 </td><td>Under specific foam conditions near the sensors, when the foam is disturbed, differentiation between the liquid reference line and the foam level may be reduced.  </td><td>There is no workaround. This will be addressed in a future update.   </td></tr>
 </table>
 <dl class="section note"><dt>Note</dt><dd>Refer to the "Errata" section of the device datasheet to get information about the known problems related to the CAPSENSE&trade; HW IP block.</dd></dl>
 <h1><a class="anchor" id="section_capsense_changelog"></a>
@@ -437,6 +441,18 @@ Changelog</h1>
 <table class="doxtable">
 <tr>
 <th>Version</th><th>Changes</th><th>Reason for Change </th></tr>
+<tr>
+<td rowspan="6">10.0.0 </td><td colspan="2"><em><b> This version is compatible with v9.0.0, but due to switching to MTB 3.7, new Device-DB, PDL, etc. a migration of projects created with a past version might be not possible. In this case a project should be newly created. Also, if you use the CAPSENSE&trade; middleware v10.0.0, you must use the CAPSENSE&trade; Configurator v11.0.0 or later. This MW version is not compatible with the previous CAPSENSE&trade; Configurator versions. </b></em>  </td></tr>
+<tr>
+<td>Added LLW multi-point presence/absence detection.  </td><td>New feature support.   </td></tr>
+<tr>
+<td>Expanded slider widget functionality. Added 5x5 centroid calculation, fat finger detection, palm rejection, etc.  </td><td>New feature support.   </td></tr>
+<tr>
+<td>Added advanced low-pass (ALP) filter.  </td><td>New feature support.   </td></tr>
+<tr>
+<td>Improved the algorithm for the 4- and more segment Liquid Level widget.  </td><td>Improved functionality.   </td></tr>
+<tr>
+<td>Changed the <a class="el" href="group__group__capsense__low__level.html#ga9461e94078eb60eb4847c3d4a24304cb" title="Returns the presence or absence status of a physical tank connected to the device. ">Cy_CapSense_IsTankRemoved()</a> function prototype: replaced the widget context pointer argument with widgetId and CAPSENSE&trade; context pointer for API uniformity.  </td><td>API uniformity improvement.   </td></tr>
 <tr>
 <td rowspan="3">9.10.0 </td><td colspan="2"><em><b> This version is compatible with v9.0.0. Also, if you use the CAPSENSE&trade; middleware v9.10.0, you must use the CAPSENSE&trade; Configurator v10.10.0 or later. </b></em>  </td></tr>
 <tr>
@@ -737,12 +753,14 @@ More Information</h1>
 <li>General Information:<ul>
 <li><a href="https:/\/infineon.github.io/mtb-pdl-cat1/pdl_api_reference_manual/html/index.html"><b>CAT1 PDL API Reference</b></a></li>
 <li><a href="https:/\/infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/index.html"><b>CAT2 PDL API Reference</b></a></li>
-<li><a href="http:/\/www.infineon.com/cms/en/search.html#!term=AN210781&amp;view=downloads"><b>AN210781 Getting Started with PSOC&trade; 6 MCU with Bluetooth Low Energy (BLE) Connectivity</b></a></li>
-<li><a href="http:/\/www.infineon.com/row/public/documents/30/42/infineon-an215671-psoc-6-mcu-firmware-design-for-ble-applications-applicationnotes-en.pdf"><b>AN215671 PSOC&trade; 6 MCU firmware design for BLE applications</b></a></li>
-<li><a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%206%20TRM&amp;view=downloads"><b>PSOC&trade; 6 Technical Reference Manual</b></a></li>
-<li><a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%204000S%20TRM&amp;view=downloads"><b>PSOC&trade; 4000S Family: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a></li>
-<li><a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%204100S%20TRM&amp;view=downloads"><b>PSOC&trade; 4100S and PSOC&trade; 4100S Plus: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a></li>
-<li><a href="http:/\/www.infineon.com/cms/en/search.html#!term=PSOC%2063%20datasheet&amp;view=downloads"><b>PSOC&trade; 63 with BLE Datasheet Programmable System-on-Chip datasheet</b></a></li>
+<li><a href="https:/\/documentation.infineon.com/psoc6/docs/rkg1651145413836"><b>PSOC&trade; 6 Documentation</b></a></li>
+<li><a href="https:/\/documentation.infineon.com/psoc4/"><b>PSOC&trade; 4 Documentation</b></a></li>
+<li><a href="https:/\/www.infineon.com/row/public/documents/30/42/infineon-an210781-getting-started-with-psoc-6-mcu-with-bluetooth-low-energy-ble-connectivity-applicationnotes-en.pdf"><b>AN210781 Getting Started with PSOC&trade; 6 MCU with Bluetooth Low Energy (BLE) Connectivity</b></a></li>
+<li><a href="https:/\/www.infineon.com/row/public/documents/30/42/infineon-an215671-psoc-6-mcu-firmware-design-for-ble-applications-applicationnotes-en.pdf"><b>AN215671 PSOC&trade; 6 MCU firmware design for BLE applications</b></a></li>
+<li><a href="https:/\/www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Architecture_Technical_Reference_Manual-AdditionalTechnicalInformation-v11_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0f946fea01ca"><b>PSOC&trade; 6 Technical Reference Manual</b></a></li>
+<li><a href="https:/\/www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Datasheet_Programmable_System-on-Chip_(PSoC)-DataSheet-v16_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee4efe46c37"><b>PSOC&trade; 63 with BLE Datasheet Programmable System-on-Chip datasheet</b></a></li>
+<li><a href="https:/\/www.infineon.com/assets/row/public/documents/30/57/infineon-psoc4000s-architecture-trm-additionaltechnicalinformation-en.pdf?fileId=8ac78c8c7d0d8da4017d0f915c737eb7"><b>PSOC&trade; 4000S Family: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a></li>
+<li><a href="https:/\/www.infineon.com/row/public/documents/30/57/infineon-psoc-4100s-and-psoc-4100s-plus-architecture-trm-additionaltechnicalinformation-en.pdf"><b>PSOC&trade; 4100S and PSOC&trade; 4100S Plus: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a></li>
 <li><a href="https:/\/github.com/Infineon"><b> Infineon Technologies GitHub</b></a></li>
 <li><a href="http:/\/www.infineon.com"><b>Infineon Technologies</b></a></li>
 </ul>
@@ -755,7 +773,7 @@ More Information</h1>
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 9.10.0</b> by <b>Cypress Semiconductor Corporation</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

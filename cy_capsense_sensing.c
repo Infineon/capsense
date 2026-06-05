@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file consists of common parts for different supported platforms
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2021-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2021-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 #include "cy_capsense_common.h"
@@ -683,6 +683,10 @@ void Cy_CapSense_InterruptHandler(
 * is enabled for CSD and/or CSX (and/or ISX for fifth-generation low power
 * CAPSENSE&trade;) widgets.
 *
+* For widgets configured with External Cref, the Reference CDAC calibration phase is
+* skipped because the internal CDAC reference is not used. Only the Compensation CDAC
+* Divider and Compensation CDAC calibration are performed.
+*
 * \note
 * For the fifth-generation CAPSENSE&trade; this function is available in
 * single-channel solution. It is recommended to use
@@ -765,6 +769,10 @@ cy_capsense_status_t Cy_CapSense_CalibrateAllWidgets(
 * the Reference CapDAC value lower than /ref CY_CAPSENSE_CAL_REF_CDAC_MIN_CODE
 * and Fine CapDAC usage is enabled in CAPSENSE&trade; Configurator then
 * the FineCDAC calibration is performed with the reference CDAC value set to 0.
+*
+* For widgets configured with External Cref, the Reference CDAC calibration phase is
+* skipped because the internal CDAC reference is not used. Only the Compensation CDAC
+* Divider and Compensation CDAC calibration are performed.
 *
 * \note
 * This function is available for the fifth-generation CAPSENSE&trade; and
@@ -880,6 +888,10 @@ cy_capsense_status_t Cy_CapSense_SetCalibrationTarget(
 * Cy_CapSense_CalibrateAllWidgets(), but only for a specified widget. Use
 * sensing and processing functions after auto-calibration to update all
 * baselines and configured filters.
+*
+* For widgets configured with External Cref, the Reference CDAC calibration phase is
+* skipped because the internal CDAC reference is not used. Only the Compensation CDAC
+* Divider and Compensation CDAC calibration are performed.
 *
 * \note
 * For the fifth-generation CAPSENSE&trade; this function is available in
@@ -1302,7 +1314,9 @@ cy_capsense_status_t Cy_CapSense_SetInactiveElectrodeState(
 
             if ((CY_CAPSENSE_BIST_CSX_GROUP == sensingGroup) &&
                 ((CY_CAPSENSE_SNS_CONNECTION_GROUND == inactiveState) ||
+                 #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
                  (CY_CAPSENSE_SNS_CONNECTION_VDDA_BY_2 == inactiveState) ||
+                 #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE) */
                  (CY_CAPSENSE_SNS_CONNECTION_HIGHZ == inactiveState)))
             {
                 capStatus = CY_CAPSENSE_STATUS_SUCCESS;
@@ -1928,6 +1942,7 @@ cy_capsense_status_t Cy_CapSense_ConvertPinState(
                     result = (uint32_t)CY_CAPSENSE_SUCCESS_E;
                 break;
 
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
             case CY_CAPSENSE_NEGATIVE_TX_PIN:
                     *convertedPinState = CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE;
                     result = (uint32_t)CY_CAPSENSE_SUCCESS_E;
@@ -1937,6 +1952,7 @@ cy_capsense_status_t Cy_CapSense_ConvertPinState(
                     *convertedPinState = CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2;
                     result = (uint32_t)CY_CAPSENSE_SUCCESS_E;
                 break;
+            #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE) */
         #endif /* (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSX_EN) */
 
             default:

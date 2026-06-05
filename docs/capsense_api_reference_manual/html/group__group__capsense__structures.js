@@ -162,7 +162,7 @@ var group__group__capsense__structures =
       [ "idacGainIndex", "structcy__stc__capsense__widget__context__t.html#aca335177119844084a40aab5a8e4022e", null ],
       [ "rowIdacMod", "structcy__stc__capsense__widget__context__t.html#aa420c590b3aaccc2ba2666b5a75390f7", null ],
       [ "bslnCoeff", "structcy__stc__capsense__widget__context__t.html#abc22672d34d27dc281a8401b7b94544f", null ],
-      [ "status", "structcy__stc__capsense__widget__context__t.html#ad7b0478d50436b8f1cdb982b5d731a68", null ],
+      [ "status", "structcy__stc__capsense__widget__context__t.html#a8bd8d454fe37be266869684aba951282", null ],
       [ "wdTouch", "structcy__stc__capsense__widget__context__t.html#a8278c09fe62e33e5e460f3064b90e614", null ],
       [ "numSubConversions", "structcy__stc__capsense__widget__context__t.html#a722c7050783603a3796dc6e3ea6ed994", null ],
       [ "cdacRef", "structcy__stc__capsense__widget__context__t.html#a1ca9544ef549d7fc214f7703efc596c7", null ],
@@ -232,9 +232,7 @@ var group__group__capsense__structures =
       [ "advConfig", "structcy__stc__capsense__widget__config__t.html#a94b1400ac7cf425e79664f4e19f54d0b", null ],
       [ "ptrMpTable", "structcy__stc__capsense__widget__config__t.html#a65cd4657db96f3711a88345be6527353", null ],
       [ "posFilterConfig", "structcy__stc__capsense__widget__config__t.html#a477c8db37f2ff589fa1967272d1f5260", null ],
-      [ "rawFilterConfig", "structcy__stc__capsense__widget__config__t.html#a67d55b8afd94b5ff3de3587a4241c628", null ],
-      [ "alpOnThreshold", "structcy__stc__capsense__widget__config__t.html#a20577f58bdc9fb2f719e92e9146c007b", null ],
-      [ "alpOffThreshold", "structcy__stc__capsense__widget__config__t.html#a6592a3b822fe251c28fd54ddc75d11b9", null ],
+      [ "rawFilterConfig", "structcy__stc__capsense__widget__config__t.html#af57c6935faca5a8ca988d5d2e96acb5a", null ],
       [ "cmfThreshold", "structcy__stc__capsense__widget__config__t.html#af30581269d29471c11870fb1c024cf1f", null ],
       [ "cdacConfig", "structcy__stc__capsense__widget__config__t.html#ab76c9c7585fcdee65af8c7b13ea27233", null ],
       [ "foamCoefficient", "structcy__stc__capsense__widget__config__t.html#a0b7c2929e9128c81c59b4c494a71a744", null ],
@@ -253,7 +251,8 @@ var group__group__capsense__structures =
       [ "cdacDitherScaleMode", "structcy__stc__capsense__widget__config__t.html#a42fdde812a30b3ff8021af651413076f", null ],
       [ "cicRateMode", "structcy__stc__capsense__widget__config__t.html#a5364d6f63b077b1ef9b9b4f38822fb59", null ],
       [ "iirCoeffHw", "structcy__stc__capsense__widget__config__t.html#a7d45ff7ce8f45fd9a26fac8ae98ec60f", null ],
-      [ "wbxCorrectionEn", "structcy__stc__capsense__widget__config__t.html#ada23d4220601b06f83220c334f7e4082", null ]
+      [ "wbxCorrectionEn", "structcy__stc__capsense__widget__config__t.html#ada23d4220601b06f83220c334f7e4082", null ],
+      [ "cRefSource", "structcy__stc__capsense__widget__config__t.html#a36d889e62b729c8451351cbfc640e0f0", null ]
     ] ],
     [ "cy_stc_capsense_idac_gain_table_t", "structcy__stc__capsense__idac__gain__table__t.html", [
       [ "gainReg", "structcy__stc__capsense__idac__gain__table__t.html#ad44c7d56219cb4db0e7aaaba7821fb40", null ],
@@ -661,7 +660,8 @@ var group__group__capsense__structures =
       [ "ptrSensorFrameLpContext", "structcy__stc__capsense__context__t.html#ad94af415ec2c2d768f786d46545b4180", null ],
       [ "ptrScanSlots", "structcy__stc__capsense__context__t.html#a701dc256c0227c806b5907061625ab43", null ],
       [ "ptrLpScanSlots", "structcy__stc__capsense__context__t.html#a2814ae3085de3e2143895e0d359f84cd", null ],
-      [ "ptrLpHistoricContext", "structcy__stc__capsense__context__t.html#a3391f04a75be6576c5f6ec9ed5602b70", null ]
+      [ "ptrLpHistoricContext", "structcy__stc__capsense__context__t.html#a3391f04a75be6576c5f6ec9ed5602b70", null ],
+      [ "ptrExtCrefPinConfig", "structcy__stc__capsense__context__t.html#a1bb5ed7b9f2a8d1caa4e1025dafb69f3", null ]
     ] ],
     [ "cy_capsense_status_t", "group__group__capsense__structures.html#gadb42bb859316b21e708ad01184fba9c7", null ],
     [ "cy_capsense_mw_state_t", "group__group__capsense__structures.html#gaae9a4f12c83f84c5a02079bb0eeeb3c9", null ],

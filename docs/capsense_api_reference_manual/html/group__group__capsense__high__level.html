@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 9.10.0: High-level Functions</title>
+<title>CAPSENSE™ Middleware Library 10.0.0: High-level Functions</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -28,9 +28,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><a href="http://www.cypress.com/"><img alt="Logo" src="IFX.png"/></a></td>
+  <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 9.10.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -201,6 +201,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga6192ba34167662ac9573c0a4cd71682f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structcy__stc__capsense__touch__t.html">cy_stc_capsense_touch_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga6192ba34167662ac9573c0a4cd71682f">Cy_CapSense_GetTouchInfo</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga6192ba34167662ac9573c0a4cd71682f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the details of touch position detected on the specified touchpad, matrix buttons, slider or liquid level widgets.  <a href="#ga6192ba34167662ac9573c0a4cd71682f">More...</a><br /></td></tr>
 <tr class="separator:ga6192ba34167662ac9573c0a4cd71682f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gae0c7d7ea927fdce745b7db643a823755"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#gae0c7d7ea927fdce745b7db643a823755">Cy_CapSense_GetLiquidWidgetPosition</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:gae0c7d7ea927fdce745b7db643a823755"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current liquid level position of the specified liquid level widget.  <a href="#gae0c7d7ea927fdce745b7db643a823755">More...</a><br /></td></tr>
+<tr class="separator:gae0c7d7ea927fdce745b7db643a823755"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga070cb24c8db3bbc594c6490fd9d78e84"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga070cb24c8db3bbc594c6490fd9d78e84">Cy_CapSense_GetLiquidPresenceLevel</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga070cb24c8db3bbc594c6490fd9d78e84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the current liquid presence level of the specified liquid presence widget.  <a href="#ga070cb24c8db3bbc594c6490fd9d78e84">More...</a><br /></td></tr>
+<tr class="separator:ga070cb24c8db3bbc594c6490fd9d78e84"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga0c613df550388c119fdab4e50341a6b4"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4">Cy_CapSense_RunTuner</a> (<a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga0c613df550388c119fdab4e50341a6b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Establishes synchronized operation between the CAPSENSE&trade; Middleware and the CAPSENSE&trade; Tuner tool.  <a href="#ga0c613df550388c119fdab4e50341a6b4">More...</a><br /></td></tr>
 <tr class="separator:ga0c613df550388c119fdab4e50341a6b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1786,6 +1792,93 @@ This function is available only for the fifth-generation low power CAPSENSE&trad
 
 </div>
 </div>
+<a id="gae0c7d7ea927fdce745b7db643a823755"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae0c7d7ea927fdce745b7db643a823755">&#9670;&nbsp;</a></span>Cy_CapSense_GetLiquidWidgetPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t Cy_CapSense_GetLiquidWidgetPosition </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reports the current liquid level position of the specified liquid level widget. </p>
+<p>This function does not process widget data but extracts previously processed results from the <a class="el" href="group__group__capsense__structures.html">Structures</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade; and is applicable to widgets of the <a class="el" href="group__group__capsense__enums.html#gga855d894b24929f0d7d2774dfc4266d60a38aad4c1ae85f0ae30809cc81213fe37">CY_CAPSENSE_WD_LIQUID_LEVEL_E</a> type.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the current liquid level position scaled to the widget resolution. Returns <a class="el" href="group__group__capsense__macros__touch.html#gaf865546f315db37f6803948fe995b012">CY_CAPSENSE_LLS_INVALID</a> if the specified widget is not a liquid level widget or a wrong widgetId is specified. </dd></dl>
+
+</div>
+</div>
+<a id="ga070cb24c8db3bbc594c6490fd9d78e84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga070cb24c8db3bbc594c6490fd9d78e84">&#9670;&nbsp;</a></span>Cy_CapSense_GetLiquidPresenceLevel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t Cy_CapSense_GetLiquidPresenceLevel </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reports the current liquid presence level of the specified liquid presence widget. </p>
+<p>This function does not process widget data but extracts previously processed results from the <a class="el" href="group__group__capsense__structures.html">Structures</a>.</p>
+<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade; and is applicable to widgets of the <a class="el" href="group__group__capsense__enums.html#gga855d894b24929f0d7d2774dfc4266d60aed071534197e4ce3077bf9f111593282">CY_CAPSENSE_WD_LIQUID_PRESENCE_E</a> and <a class="el" href="group__group__capsense__enums.html#gga855d894b24929f0d7d2774dfc4266d60a38aad4c1ae85f0ae30809cc81213fe37">CY_CAPSENSE_WD_LIQUID_LEVEL_E</a> types when multi-level detection feature is enabled.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the highest confirmed liquid presence level:<ul>
+<li><a class="el" href="group__group__capsense__macros__liquid__presence.html#gafbdbb6b3994fc4bf277eebfe2637d2c9">CY_CAPSENSE_LIQUID_PRESENCE_LEVEL_NONE</a> - No liquid presence detected.</li>
+<li><a class="el" href="group__group__capsense__macros__liquid__presence.html#ga44d87047521969cc070802386a7c9ef4">CY_CAPSENSE_LIQUID_PRESENCE_LEVEL1</a> - Liquid presence level 1 detected.</li>
+<li><a class="el" href="group__group__capsense__macros__liquid__presence.html#ga5bdfbcc84ce62282ccd9e399adeef7d8">CY_CAPSENSE_LIQUID_PRESENCE_LEVEL2</a> - Liquid presence level 2 detected.</li>
+<li><a class="el" href="group__group__capsense__macros__liquid__presence.html#ga4efeafa5581e9203bba376ccfddaa271">CY_CAPSENSE_LIQUID_PRESENCE_LEVEL3</a> - Liquid presence level 3 detected.</li>
+<li><a class="el" href="group__group__capsense__macros__touch.html#gaf865546f315db37f6803948fe995b012">CY_CAPSENSE_LLS_INVALID</a> - The specified widget is not a liquid presence / liquid level widget or a wrong widgetId is specified. </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
 <a id="ga0c613df550388c119fdab4e50341a6b4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga0c613df550388c119fdab4e50341a6b4">&#9670;&nbsp;</a></span>Cy_CapSense_RunTuner()</h2>
 
@@ -1923,7 +2016,7 @@ This function is available only for the fifth-generation low power CAPSENSE&trad
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 9.10.0</b> by <b>Cypress Semiconductor Corporation</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

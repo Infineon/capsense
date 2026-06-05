@@ -25,5 +25,10 @@ var group__group__capsense__macros__general =
     [ "CY_CAPSENSE_WD_MAXCOUNT_ROW_CALC_MASK", "group__group__capsense__macros__general.html#ga9789be8ab6ab96597c236b923cbbabbb", null ],
     [ "CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK", "group__group__capsense__macros__general.html#ga95614c6c619d9a89fc1df4aae277770b", null ],
     [ "CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK", "group__group__capsense__macros__general.html#ga859f2ccd1022d8050f1adc6ddd5c4662", null ],
-    [ "CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK", "group__group__capsense__macros__general.html#ga2866ddb2600a5d1824d4e5eafe400981", null ]
+    [ "CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK", "group__group__capsense__macros__general.html#ga2866ddb2600a5d1824d4e5eafe400981", null ],
+    [ "CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK", "group__group__capsense__macros__general.html#ga79fb7c49f31bb0f1302b6f759be2ed5b", null ],
+    [ "CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK", "group__group__capsense__macros__general.html#gac4edd4258fb1e0a5bee1f7007ee79df4", null ],
+    [ "CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK", "group__group__capsense__macros__general.html#ga21801d8c34d25a7da877ad1b0d16698a", null ],
+    [ "CY_CAPSENSE_WD_FINGER_TYPE_MASK", "group__group__capsense__macros__general.html#gab3b31bbdc7bd1eecbb245cd145dde64c", null ],
+    [ "CY_CAPSENSE_WD_FINGER_TYPE_POS", "group__group__capsense__macros__general.html#gaedfd48406e29553db43e8505426a50ab", null ]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['dataparam0',['dataParam0',['../structcy__stc__capsense__alp__fltr__channel__t.html#a4eeaf7e6e557a71e478f2ebdb50574de',1,'cy_stc_capsense_alp_fltr_channel_t']]],
+  ['dataparam0',['dataParam0',['../structcy__stc__capsense__alp__fltr__channel__t.html#a0f0aa24ff39b248244fb8226d7490e4d',1,'cy_stc_capsense_alp_fltr_channel_t']]],
   ['dataparam1',['dataParam1',['../structcy__stc__capsense__alp__fltr__channel__t.html#a6cbff9d935df1845ac6cdf4172c7209b',1,'cy_stc_capsense_alp_fltr_channel_t']]],
   ['dataparam2',['dataParam2',['../structcy__stc__capsense__alp__fltr__channel__t.html#ae21096248150ede5126f6372dc8bc6e9',1,'cy_stc_capsense_alp_fltr_channel_t']]],
   ['dataparam3',['dataParam3',['../structcy__stc__capsense__alp__fltr__channel__t.html#a1bd5de721828504f592e4ed5d55e0564',1,'cy_stc_capsense_alp_fltr_channel_t']]],

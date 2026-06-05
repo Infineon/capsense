@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_structure.h
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the top-level declarations of the CAPSENSE&trade; data
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -59,11 +59,6 @@
 #if defined(__cplusplus)
 extern "C" {
 #endif /* defined(__cplusplus) */
-
-#ifndef CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN
-    /** Disable Liquid level for platforms which does not support it */
-    #define CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN (0u)
-#endif
 
 /*******************************************************************************
 * CAPSENSE&trade; Enumerated Types
@@ -100,7 +95,7 @@ typedef enum
                                                                  * * Low power sensors rawcounts are copied to communication structure
                                                                  * * Data is transferred to Tuner (in case of UART or protocol-agnostic method) */
     CY_CAPSENSE_TU_CMD_RESTART_ONLY_E            = 10u,         /**< Restart command requests to perform CAPSENSE&trade; re-initialization and keeps state unchanged */
-    CY_CAPSENSE_TU_CMD_SET_DUTY_CYCLE_AND_SCAN_E = 11u,         /**< Sets duty cycle and executes one scan (used for foam rejection LLW only) */
+    CY_CAPSENSE_TU_CMD_SET_DUTY_CYCLE_AND_SCAN_E = 11u,         /**< Sets duty cycle and executes one scan (used for Foam Detection LLW only) */
     CY_CAPSENSE_TU_CMD_CALIBRATE_WIDGET_BLOCKING_E = 12u,       /**< Calibrates a desired widget */
     CY_CAPSENSE_TU_CMD_SCAN_WIDGET_BLOCKING_E    = 13u,         /**< Scans a desired widget and waits till scan complete */
     CY_CAPSENSE_TU_CMD_BIST_UPDATE_WIDGET_CRC_E  = 14u,         /**< Updates a desired widget CRC if built-in self-test is enabled */
@@ -357,7 +352,7 @@ typedef struct
                                                                    * * For CSD widgets is a finger capacitance introduced at touch
                                                                    * * For ISX widgets is a coil inductance change at touch */
     uint16_t sigPFC;                                            /**< The 75% of signal per the user-defined touch sensitivity parameter
-                                                                   * * For foam rejection widget defines internal scan parameter */
+                                                                   * * For Foam Detection widget defines internal scan parameter */
     #if (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN)
         uint16_t resolution;                                    /**< Provides scan resolution for the CSD Widgets.
                                                                  * Provides number of sub-conversions for the CSX Widgets
@@ -366,7 +361,11 @@ typedef struct
     #endif /* (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN) */
     uint16_t maxRawCount;                                       /**< Calculated maximum raw count of widget */
     uint16_t maxRawCountRow;                                    /**< Calculated row maximum raw count of widget */
-    uint16_t fingerTh;                                          /**< Widget Finger Threshold or Precense Threshold for Liquid Presence widget */
+    uint16_t fingerTh;                                          /**< Widget Finger Threshold or Liquid Presence Level 1 for Liquid Presence widget */
+    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN)
+        uint16_t liquidPresenceLevel2;                          /**< Liquid Presence Level 2 for Liquid Presence widget */
+        uint16_t liquidPresenceLevel3;                          /**< Liquid Presence Level 3 for Liquid Presence widget */
+    #endif
     uint16_t proxTh;                                            /**< Widget Proximity Threshold or Foam Correction Coefficient for Liquid level widget */
     uint16_t lowBslnRst;                                        /**< The widget low baseline reset count. Specifies the number
                                                                    * of samples the sensor signal must be below the Negative
@@ -418,7 +417,7 @@ typedef struct
                                                                 * \note This field is available only for the fourth-generation CAPSENSE&trade;.*/
     #endif /* (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN) */
     uint8_t bslnCoeff;                                          /**< Baseline IIR filter coefficient. Lower value leads to higher filtering. */
-    uint8_t status;                                             /**< Contains masks:
+    uint32_t status;                                             /**< Contains masks:
                                                                    * * bit[0] - Widget Active (CY_CAPSENSE_WD_ACTIVE_MASK)
                                                                    * * bit[1] - Widget Enable (CY_CAPSENSE_WD_ENABLE_MASK)
                                                                    * * bit[2] - Widget Working (CY_CAPSENSE_WD_WORKING_MASK)
@@ -427,8 +426,29 @@ typedef struct
                                                                    * * bit[5] - Widget compensation CDAC direction: direct (like CSD) or inverse (CY_CAPSENSE_WD_WBX_COMPENSATION_DIRECTION_MASK)
                                                                    * * bit[6] - Widget calibration mask: performs CDAC auto-calibration enable (CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK)
                                                                    * * bit[7] - Tank removal detection mask: detects the presence or absence of a physical tank connected to the device (CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK)
-                                                                   */
+                                                                   * * bit[8] - Liquid Presence Level 1 mask (CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK)
+                                                                   * * bit[9] - Liquid Presence Level 2 mask (CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK)
+                                                                   * * bit[10] - Liquid Presence Level 3 mask (CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK)
+                                                                   * * bit[11..13] - Finger/object type mask (CY_CAPSENSE_WD_FINGER_TYPE_MASK)
+                                                                   *   * 0 (CY_CAPSENSE_FINGER_TYPE_NONE)         - Finger type has not detected
+                                                                   *   * 1 (CY_CAPSENSE_FINGER_TYPE_NORMAL)       - Normal finger type
+                                                                   *   * 2 (CY_CAPSENSE_FINGER_TYPE_FAT)          - Fat finger type
+                                                                   *   * 3 (CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT) - Large object type
+                                                                */
     cy_stc_capsense_touch_t wdTouch;                            /**< Widget touch structure used for Matrix Buttons, Sliders, and Touchpads */
+
+    #if (CY_CAPSENSE_LINEAR_SLIDER_EN)         
+        uint16_t calcTh;                                        /**< Value subtracted from each Diff count in the 5-sensor window before centroid calculation for normal fingers. 
+                                                                 * Suppresses small/noisy signals so that only meaningful signal contributes to the position calculation. */
+        uint16_t offsetOuterEdge;                               /**< Offset applied to the centroid weights when the peak is at the outermost sensors (index 0 or N–1). 
+                                                                 * Used to improve position linearity and accuracy at the physical ends of the slider. */
+        uint16_t offsetInnerEdge;                              /**< Offset applied to the centroid weights when the peak is at inner-edge sensors (index 1 or N–2). 
+                                                                 * Used to improve position linearity and ensure a smooth transition between edge and core regions of the slider. */
+        uint8_t fingerSigThMult;                                /**< Fraction (in 1/256 units) of the local peak signal used as a threshold for including neighboring sensors in a touch zone. 
+                                                                 * Higher values make the touch zone narrower; lower values make it wider. */
+        uint8_t minFatFingerSize;                               /**< Minimum number of contiguous active sensors in a touch zone required to classify the touch as a fat finger. */
+        uint8_t minLargeObjectSize;                             /**< Minimum number of contiguous active sensors in a touch zone required to classify the touch as a large object (palm). */  
+    #endif
 
     #if ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP))
         uint16_t numSubConversions;                             /**< Number of sub-conversions in a scan
@@ -489,6 +509,13 @@ typedef struct
     #endif /* (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP) */
 
     uint32_t reserved0;                                         /**< Reserved for internal usage */
+
+    #if (CY_CAPSENSE_RC_ALP_FILTER_EN)
+        uint16_t alpOnTh;                                       /**< ALP filter ON threshold */
+        uint16_t alpOffTh;                                      /**< ALP filter OFF threshold */
+        uint8_t alpFilterCoeff;                                 /**< ALP filter filtering coefficient */
+        uint8_t alpMode;                                        /**< ALP filter mode */
+    #endif
 
 } cy_stc_capsense_widget_context_t;
 
@@ -590,7 +617,7 @@ typedef struct
 
     const uint8_t * ptrDiplexTable;                             /**< Pointer to the diplex table used for Linear slider when Diplex option is enabled */
     uint32_t centroidConfig;                                    /**< Bit mask defining centroid configuration including centroid type, number of touches, 
-                                                                   * diplexing, foam rejection, edge correction, etc. */
+                                                                   * diplexing, Foam Detection, edge correction, etc. */
     uint16_t xResolution;                                       /**< Keeps maximum position value. For Touchpads X-axis maximum position */
     uint16_t yResolution;                                       /**< For Touchpads Y-Axis maximum position */
     uint16_t numSns;                                            /**< The total number of sensors:
@@ -627,10 +654,8 @@ typedef struct
     #endif /* ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)) */
 
     uint32_t posFilterConfig;                                   /**< Position filters configuration */
-    uint16_t rawFilterConfig;                                   /**< Raw count filters configuration */
+    uint32_t rawFilterConfig;                                   /**< Raw count filters configuration */
 
-    uint16_t alpOnThreshold;                                    /**< ALP Filter ON threshold */
-    uint16_t alpOffThreshold;                                   /**< ALP Filter OFF threshold */
     uint16_t cmfThreshold;                                      /**< CMF threshold */
 
     #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
@@ -658,7 +683,7 @@ typedef struct
                                                                  * \note This field is available for the fifth-generation low power CAPSENSE&trade;.
                                                                  */
 
-        uint16_t foamCoefficient;                               /**< Foam rejection coefficient. This decides the scanning cycle for foam sensing mechanism.
+        uint16_t foamCoefficient;                               /**< Foam Detection coefficient. This decides the scanning cycle for foam sensing mechanism.
                                                                  * \note This field is available for the fifth-generation low power CAPSENSE&trade;.
                                                                  */
         uint16_t wbxResistorBridge;                             /**< Value of the fixed resistor (R1=R4) in ohm used in wheatstone bridge */
@@ -681,6 +706,13 @@ typedef struct
                                                                     * * 3 - ISX         (CY_CAPSENSE_ISX_GROUP)
                                                                     * * 4 - ISX         (CY_CAPSENSE_WBX_GROUP) */
     uint8_t wdType;                                             /**< Specifies the widget type */
+
+    #if (CY_CAPSENSE_LINEAR_SLIDER_EN)
+        uint8_t minFatFingerSizeHyst;                           /**< Hysteresis applied to the minimum fat-finger width. 
+                                                                 * Helps prevent frequent switching between normal finger and fat finger 
+                                                                 * when the touch width fluctuates around the fat-finger threshold. */
+        uint8_t minLargeObjSizeHyst;                            /**< Hysteresis applied to the minimum large-object width. */  
+    #endif  
 
     #if ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP))
         uint8_t numChopCycles;                                  /**< Defines number of chopping cycles. One cycle means the feature is disabled
@@ -733,6 +765,14 @@ typedef struct
         uint8_t wbxCorrectionEn;                                /**< Enables sensitivity correction to address the sensitivity variation across part to part */
     #endif /* (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP) */
 
+    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        uint8_t cRefSource;                                     /**< Reference capacitor source selection:
+                                                                 * * 0 (CY_CAPSENSE_CREF_SOURCE_INTERNAL) - Use internal CDAC (default)
+                                                                 * * 1 (CY_CAPSENSE_CREF_SOURCE_EXTERNAL) - Use external capacitor
+                                                                 * \note This field is available only for the fifth-generation
+                                                                 * CAPSENSE&trade; PSOC&trade; 4 HVMS devices.
+                                                                 */
+    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 } cy_stc_capsense_widget_config_t;
 
 #if (CY_CAPSENSE_PLATFORM_BLOCK_FOURTH_GEN)
@@ -1900,6 +1940,11 @@ typedef struct
         uint8_t cdacDitherValueVal;                                 /**< The value of the .cdacDitherValue field of the \ref cy_stc_capsense_widget_context_t structure */
         uint8_t coarseInitBypassEnVal;                              /**< The value of the .coarseInitBypassEn field of the \ref cy_stc_capsense_widget_context_t structure */
     #endif /* ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)) */
+
+    #if (CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN)
+        uint16_t liquidPresenceLevel2Val;                           /**< The value of the .liquidPresenceLevel2 field of the \ref cy_stc_capsense_widget_context_t structure */
+        uint16_t liquidPresenceLevel3Val;                           /**< The value of the .liquidPresenceLevel3 field of the \ref cy_stc_capsense_widget_context_t structure */
+    #endif /* (CY_CAPSENSE_LIQUID_LEVEL_MULTI_LEVEL_EN) */
 }cy_stc_capsense_widget_crc_data_t;
 /** \} */
 
@@ -2055,6 +2100,14 @@ typedef struct
                                                                  * \note This field is available only for the fifth-generation low power CAPSENSE&trade;.
                                                                  */
     #endif /* (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP) */
+
+
+    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        const cy_stc_capsense_pin_config_t * ptrExtCrefPinConfig;  /**< Pointer to the External Cref pin configuration array.
+                                                                    * \note This field is available only for the fifth-generation
+                                                                    * CAPSENSE&trade; PSOC&trade; 4 HVMS devices.
+                                                                    */
+    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 } cy_stc_capsense_context_t;
 
 /** \} */
@@ -2098,6 +2151,19 @@ uint32_t Cy_CapSense_IsSensorActive(
           (CY_CAPSENSE_ENABLE == CY_CAPSENSE_MATRIX_EN) || \
           (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SLIDER_EN) || \
           (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_EN)) */
+#if (CY_CAPSENSE_LIQUID_LEVEL_EN)
+    uint16_t Cy_CapSense_GetLiquidWidgetPosition(
+                    uint32_t widgetId,
+                    const cy_stc_capsense_context_t * context);
+    uint32_t Cy_CapSense_GetLiquidPresenceLevel(
+                    uint32_t widgetId,
+                    const cy_stc_capsense_context_t * context);
+    #if (CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN)
+        uint16_t Cy_CapSense_GetFoamWidgetPosition(
+                        uint32_t widgetId,
+                        const cy_stc_capsense_context_t * context);
+    #endif /* (CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN) */
+#endif /* (CY_CAPSENSE_LIQUID_LEVEL_EN) */
 /** \} */
 
 
@@ -2133,8 +2199,11 @@ uint32_t Cy_CapSense_IsWidgetEnabled(
 #endif /* ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)) */
 #if (CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN)
 uint8_t Cy_CapSense_IsTankRemoved(
-                cy_stc_capsense_widget_context_t * ptrWdContext);
+                uint32_t widgetId,
+                cy_stc_capsense_context_t * context);
 #endif
+
+uint8_t Cy_Capsense_GetFingerType(cy_stc_capsense_context_t * context, uint32_t widgetId);
 
 /** \} */
 

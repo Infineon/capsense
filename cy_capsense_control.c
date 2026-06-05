@@ -1,39 +1,39 @@
 /***************************************************************************//**
 * \file cy_capsense_control.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the source code to the Control module functions.
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -176,7 +176,7 @@ cy_capsense_status_t Cy_CapSense_Init(cy_stc_capsense_context_t * context)
         ptrWdCxt = context->ptrWdConfig->ptrWdContext;
         for (wdIndex = 0u; wdIndex < CY_CAPSENSE_TOTAL_WIDGET_COUNT; wdIndex++)
         {
-            ptrWdCxt->status |= (CY_CAPSENSE_WD_ENABLE_MASK | CY_CAPSENSE_WD_WORKING_MASK);
+            ptrWdCxt->status |= (uint32_t)((uint32_t)CY_CAPSENSE_WD_ENABLE_MASK | (uint32_t)CY_CAPSENSE_WD_WORKING_MASK);
             ptrWdCxt++;
         }
 
@@ -211,11 +211,11 @@ cy_capsense_status_t Cy_CapSense_Init(cy_stc_capsense_context_t * context)
             {
                 if (0u == ptrWdCxt->maxRawCount)
                 {
-                    ptrWdCxt->status |= CY_CAPSENSE_WD_MAXCOUNT_CALC_MASK;
+                    ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_MAXCOUNT_CALC_MASK;
                 }
                 if (0u == ptrWdCxt->maxRawCountRow)
                 {
-                    ptrWdCxt->status |= CY_CAPSENSE_WD_MAXCOUNT_ROW_CALC_MASK;
+                    ptrWdCxt->status |= (uint32_t)CY_CAPSENSE_WD_MAXCOUNT_ROW_CALC_MASK;
                 }
                 ptrWdCxt++;
             }
@@ -414,7 +414,7 @@ cy_capsense_status_t Cy_CapSense_Enable(cy_stc_capsense_context_t * context)
         /* Scan each widget separately if the MPSC is enabled */
         #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
             #if ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_MULTI_PHASE_SELF_ENABLED) || \
-                 (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_REJECTION_EN) || \
+                 (CY_CAPSENSE_ENABLE == CY_CAPSENSE_LIQUID_LEVEL_FOAM_DETECTION_EN) || \
                  (CY_CAPSENSE_ENABLE == CY_CAPSENSE_WBX_EN))
                 for (widgetId = 0u; widgetId < CY_CAPSENSE_TOTAL_WIDGET_COUNT; widgetId++)
                 {
@@ -965,7 +965,7 @@ cy_capsense_status_t Cy_CapSense_ProcessWidgetExt(
     #endif /* CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP */
         {
             capStatus = CY_CAPSENSE_STATUS_SUCCESS;
-            snsHistorySize = (uint32_t)ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
+            snsHistorySize = ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
 
             /* Run the desired processing for the all CSD widget sensors */
             for (freqChIndex = 0u; freqChIndex < CY_CAPSENSE_CONFIGURED_FREQ_NUM; freqChIndex++)
@@ -1185,7 +1185,7 @@ cy_capsense_status_t Cy_CapSense_ProcessSensorExt(
             if ((uint8_t)CY_CAPSENSE_WD_LOW_POWER_E != ptrWdCfg->wdType)
         #endif /* CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP */
             {
-                snsHistorySize = (uint32_t)ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
+                snsHistorySize = ptrWdCfg->rawFilterConfig & CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK;
                 capStatus = CY_CAPSENSE_STATUS_SUCCESS;
 
                 for (freqChIndex = 0u; freqChIndex < CY_CAPSENSE_CONFIGURED_FREQ_NUM; freqChIndex++)
@@ -2315,11 +2315,11 @@ void Cy_CapSense_SetWidgetCalibrationState(
 
     if (0u == state)
     {
-        context->ptrWdContext[widgetId].status &= (uint8_t)(~(uint8_t)CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK);
+        context->ptrWdContext[widgetId].status &= (uint32_t)(~(uint32_t)CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK);
     }
     else
     {
-        context->ptrWdContext[widgetId].status |= (uint8_t)CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK;
+        context->ptrWdContext[widgetId].status |= (uint32_t)CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK;
     }
 }
 
@@ -2381,6 +2381,7 @@ uint8_t Cy_CapSense_IsLlwCalibrationValid (
     return result;
 }
 #endif
+
 
 
 #endif /* (defined(CY_IP_MXCSDV2) || defined(CY_IP_M0S8CSDV2) || defined(CY_IP_M0S8MSCV3) || defined(CY_IP_M0S8MSCV3LP)) */

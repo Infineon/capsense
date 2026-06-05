@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_generator_v3.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file contains the source of functions common for register map
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2020-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -342,6 +342,16 @@ cy_capsense_status_t Cy_CapSense_GenerateBaseConfig(
         }
     #endif
 
+    #if ((CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) && \
+         (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD))
+        /* Configure SW_SEL_CSW_FUNC entries for External Cref function codes */
+        ptrBaseCfg->swSelCswFunc[CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF0] =
+                CY_CAPSENSE_EXT_CREF0_SW_SEL_CSW_VALUE;
+        ptrBaseCfg->swSelCswFunc[CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF1] =
+                CY_CAPSENSE_EXT_CREF1_SW_SEL_CSW_VALUE;
+    #endif /* ((CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) && \
+             (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD)) */
+
     /*
      * CONFIGURATION FROM CAPSENSE&trade; DATA STRUCTURE
      */
@@ -465,7 +475,7 @@ cy_capsense_status_t Cy_CapSense_GenerateBaseConfig(
         {
             ptrBaseCfg->initCtl1 |= (uint32_t)ptrIntrCxt->numCoarseInitChargeCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_RAIL_CYCLES_Pos;
             ptrBaseCfg->initCtl1 |= (uint32_t)ptrIntrCxt->numCoarseInitSettleCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_SHORT_CYCLES_Pos;
-            ptrBaseCfg->initCtl3 |= CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
+            ptrBaseCfg->initCtl3 |= (uint32_t)CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
         }
     #else
         /* PSOC4-HVMS-128K Devices */
@@ -474,7 +484,7 @@ cy_capsense_status_t Cy_CapSense_GenerateBaseConfig(
             /* First Cmod pair in use. Clears second pair */
             ptrBaseCfg->initCtl1 |= (uint32_t)ptrIntrCxt->numCoarseInitChargeCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_RAIL_CYCLES_Pos;
             ptrBaseCfg->initCtl1 |= (uint32_t)ptrIntrCxt->numCoarseInitSettleCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_SHORT_CYCLES_Pos;
-            ptrBaseCfg->initCtl3 |= CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
+            ptrBaseCfg->initCtl3 |= (uint32_t)CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
         }
         else 
         {
@@ -572,7 +582,11 @@ cy_capsense_status_t Cy_CapSense_GenerateSensorConfigValid(
 
     ptrSensorCfg[CY_CAPSENSE_SNS_SCAN_CTL_INDEX] &= ~(MSC_SNS_SCAN_CTL_INIT_BYPASS_Msk);
     if ((CY_CAPSENSE_ENABLE == context->ptrWdContext[wdIndex].coarseInitBypassEn) &&
-        ((scanSlot % CY_CAPSENSE_SLOT_COUNT) != context->ptrWdConfig[wdIndex].firstSlotId))
+        ((scanSlot % CY_CAPSENSE_SLOT_COUNT) != context->ptrWdConfig[wdIndex].firstSlotId)
+    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        && (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != context->ptrWdConfig[wdIndex].cRefSource)
+    #endif
+        )
     {
         ptrSensorCfg[CY_CAPSENSE_SNS_SCAN_CTL_INDEX] |= (MSC_SNS_SCAN_CTL_INIT_BYPASS_Msk);
     }
@@ -698,6 +712,23 @@ void Cy_CapSense_GenerateAllSensorConfig(
         /* Get mask for all pins in control mux switch registers */
         snsMaskInactive = context->ptrBaseFrameContext[chId].cswCtl;
 
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+            /* Exclude ext cref pads from inactive mask */
+            if (NULL != context->ptrExtCrefPinConfig)
+            {
+                if ((chId + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                {
+                    snsMaskInactive &= (uint32_t)~(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                }
+                if ((chId + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                {
+                    snsMaskInactive &= (uint32_t)~(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                }
+            }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
         /* Define mutual cap pin state */
         snsFuncStateMutualCap = CY_CAPSENSE_CTRLMUX_PIN_STATE_GND;
         switch (context->ptrInternalContext->intrCsxInactSnsConn)
@@ -705,9 +736,11 @@ void Cy_CapSense_GenerateAllSensorConfig(
             case CY_CAPSENSE_SNS_CONNECTION_HIGHZ:
                 snsFuncStateMutualCap = CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z;
                 break;
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
             case CY_CAPSENSE_SNS_CONNECTION_VDDA_BY_2:
                 snsFuncStateMutualCap = CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2;
                 break;
+            #endif
             default:
                 /* No action for other connections */
                 break;
@@ -753,6 +786,25 @@ void Cy_CapSense_GenerateAllSensorConfig(
                 }
                 /* INACTIVE SENSORS */
                 Cy_CapSense_CalculateMaskRegisters(snsMaskInactive, snsFuncState, &sensorCfgTmp[0u]);
+
+                #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                    /* Set inactive ext cref pads to HIGH_Z to disconnect from sense bus */
+                    if (NULL != context->ptrExtCrefPinConfig)
+                    {
+                        snsMask = 0u;
+                        if ((chId + context->ptrCommonConfig->channelOffset) ==
+                            context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                        {
+                            snsMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                        }
+                        if ((chId + context->ptrCommonConfig->channelOffset) ==
+                            context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                        {
+                            snsMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                        }
+                        Cy_CapSense_CalculateMaskRegisters(snsMask, CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z, &sensorCfgTmp[0u]);
+                    }
+                #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
             }
             else
             {
@@ -930,6 +982,47 @@ void Cy_CapSense_GenerateAllSensorConfig(
                         Cy_CapSense_CalculateMaskRegisters(snsMask, snsFuncState, &sensorCfgTmp[0u]);
                     }
                 #endif
+
+                /* EXTERNAL CREF PADS */
+                #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                    if (NULL != context->ptrExtCrefPinConfig)
+                    {
+                        /* Set inactive ext cref pads to HIGH_Z to disconnect from sense bus */
+                        snsMask = 0u;
+                        if ((chId + context->ptrCommonConfig->channelOffset) ==
+                            context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                        {
+                            snsMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                        }
+                        if ((chId + context->ptrCommonConfig->channelOffset) ==
+                            context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                        {
+                            snsMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                        }
+                        Cy_CapSense_CalculateMaskRegisters(snsMask, CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z, &sensorCfgTmp[0u]);
+
+                        /* Override with ext cref function codes for ext-cref widget slots */
+                        if ((CY_CAPSENSE_SLOT_SHIELD_ONLY > slotValue) &&
+                            (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == context->ptrWdConfig[wdIndex].cRefSource))
+                        {
+                            snsMask = 0u;
+                            if ((chId + context->ptrCommonConfig->channelOffset) ==
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                            {
+                                snsMask = (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                            }
+                            Cy_CapSense_CalculateMaskRegisters(snsMask, CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF0, &sensorCfgTmp[0u]);
+
+                            snsMask = 0u;
+                            if ((chId + context->ptrCommonConfig->channelOffset) ==
+                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                            {
+                                snsMask = (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                            }
+                            Cy_CapSense_CalculateMaskRegisters(snsMask, CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF1, &sensorCfgTmp[0u]);
+                        }
+                    }
+                #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
             }
         #endif /* (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD) */
 
@@ -1101,16 +1194,26 @@ cy_capsense_status_t Cy_CapSense_GenerateCdacConfig(
         if (0u == (CY_CAPSENSE_MW_STATE_CALIBRATION_SINGLE_MASK & context->ptrCommonContext->status))
         {
             /* Ref CDAC Code setup */
-            if ((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) &&
-                (ptrWdCfg->numCols <= snsIndex))
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == ptrWdCfg->cRefSource)
             {
-                snsCdacCtlReg |= ((uint32_t)ptrWdCfg->ptrWdContext->rowCdacRef) <<
-                                                    MSC_SNS_CDAC_CTL_SEL_RE_Pos;
+                /* Zero reference CDAC for External Cref widgets */
+                snsCdacCtlReg &= ~MSC_SNS_CDAC_CTL_SEL_RE_Msk;
             }
             else
+            #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
             {
-                snsCdacCtlReg |= ((uint32_t)ptrWdCfg->ptrWdContext->cdacRef) <<
-                                                    MSC_SNS_CDAC_CTL_SEL_RE_Pos;
+                if ((CY_CAPSENSE_CSD_GROUP == ptrWdCfg->senseMethod) &&
+                    (ptrWdCfg->numCols <= snsIndex))
+                {
+                    snsCdacCtlReg |= ((uint32_t)ptrWdCfg->ptrWdContext->rowCdacRef) <<
+                                                        MSC_SNS_CDAC_CTL_SEL_RE_Pos;
+                }
+                else
+                {
+                    snsCdacCtlReg |= ((uint32_t)ptrWdCfg->ptrWdContext->cdacRef) <<
+                                                        MSC_SNS_CDAC_CTL_SEL_RE_Pos;
+                }
             }
 
             switch (ptrWdCfg->senseMethod)
@@ -1183,6 +1286,23 @@ static void Cy_CapSense_GenerateCtrlMuxSwControl(
         }
         ptrPinCfg++;
     }
+
+    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        if (NULL != context->ptrExtCrefPinConfig)
+        {
+            if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+            {
+                cswFuncMode |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+            }
+            if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+            {
+                cswFuncMode |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+            }
+        }
+    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
     context->ptrBaseFrameContext[chIndex].cswCtl = cswFuncMode;
 }
 #endif /* (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD) */

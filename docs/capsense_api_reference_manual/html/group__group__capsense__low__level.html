@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 9.10.0: Low-level Functions</title>
+<title>CAPSENSE™ Middleware Library 10.0.0: Low-level Functions</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -28,9 +28,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><a href="http://www.cypress.com/"><img alt="Logo" src="IFX.png"/></a></td>
+  <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 9.10.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -258,9 +258,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga4fbab9345b72bd9fe35d7f6084feed52">Cy_CapSense_IsSlotEnabled</a> (uint32_t slotId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns slot enable/working status.  <a href="#ga4fbab9345b72bd9fe35d7f6084feed52">More...</a><br /></td></tr>
 <tr class="separator:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga1f4fcd57d7cb6dd8b6844e578e9891e8"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga1f4fcd57d7cb6dd8b6844e578e9891e8">Cy_CapSense_IsTankRemoved</a> (<a class="el" href="structcy__stc__capsense__widget__context__t.html">cy_stc_capsense_widget_context_t</a> *ptrWdContext)</td></tr>
-<tr class="memdesc:ga1f4fcd57d7cb6dd8b6844e578e9891e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the presence or absence status of a physical tank connected to the device.  <a href="#ga1f4fcd57d7cb6dd8b6844e578e9891e8">More...</a><br /></td></tr>
-<tr class="separator:ga1f4fcd57d7cb6dd8b6844e578e9891e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9461e94078eb60eb4847c3d4a24304cb"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga9461e94078eb60eb4847c3d4a24304cb">Cy_CapSense_IsTankRemoved</a> (uint32_t widgetId, <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga9461e94078eb60eb4847c3d4a24304cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the presence or absence status of a physical tank connected to the device.  <a href="#ga9461e94078eb60eb4847c3d4a24304cb">More...</a><br /></td></tr>
+<tr class="separator:ga9461e94078eb60eb4847c3d4a24304cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gab2afa2142ef46d9fdcb4e01f771596cb"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#gab2afa2142ef46d9fdcb4e01f771596cb">Cy_Capsense_GetFingerType</a> (<a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context, uint32_t widgetId)</td></tr>
+<tr class="memdesc:gab2afa2142ef46d9fdcb4e01f771596cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the detected finger/object type for the specified linear slider widget based on the Small/Large Slider classification algorithm.  <a href="#gab2afa2142ef46d9fdcb4e01f771596cb">More...</a><br /></td></tr>
+<tr class="separator:gab2afa2142ef46d9fdcb4e01f771596cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="gafbfe743a98bd2c24a623a2c734c03f0e"></a>
@@ -1819,7 +1822,7 @@ This function is available when self-test library is enabled.</dd></dl>
 <p>By default, the both Cmod1 and Cmod2 capacitors are used for the measurement.</p>
 <p>The sensor measurement can be done on all the electrodes using the <a class="el" href="group__group__capsense__high__level.html#gab1f1514db0566e14ba20fd8647ecb3ad" title="Runs built-in self-tests specified by the test enable mask. ">Cy_CapSense_RunSelfTest()</a> function along with the CY_CAPSENSE_BIST_ELTD_CAP_MASK mask.</p>
 <p>This function must not be called while the CAPSENSE&trade; MW is busy by another scan.</p>
-<dl class="section note"><dt>Note</dt><dd>This function is available for the fifth-generation and fifth-generation low power CAPSENSE&trade;. Rx/Lx electrodes for ISX widgets are excluded from the test as they are electrically shorted to GND and the CY_CAPSENSE_BIST_BAD_PARAM_E result for such widgets is returned.</dd>
+<dl class="section note"><dt>Note</dt><dd>This function is available for the fifth-generation and fifth-generation low power CAPSENSE&trade;. Rx/Lx electrodes for ISX widgets are excluded from the test as they are electrically shorted to GND and the CY_CAPSENSE_BIST_BAD_PARAM_E result for such widgets is returned. Widgets configured with External Cref are excluded from the Cp measurement and the CY_CAPSENSE_BIST_BAD_PARAM_E result is returned for such widgets.</dd>
 <dd>
 This function is available when self-test library is enabled.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -1903,7 +1906,7 @@ This function is available when self-test library is enabled.</dd></dl>
 <p>Measured capacitance values (Cp for CSD widgets and Cm for CSX widgets) are stored in the ptrSnsCapacitance sensor capacitance array field and in the ptrEltdCapacitance electrode capacitance array of the <a class="el" href="structcy__stc__capsense__widget__config__t.html">cy_stc_capsense_widget_config_t</a> structure.</p>
 <p>The all sensor measurement can be done on all the sensors using the <a class="el" href="group__group__capsense__high__level.html#gab1f1514db0566e14ba20fd8647ecb3ad" title="Runs built-in self-tests specified by the test enable mask. ">Cy_CapSense_RunSelfTest()</a> function along with the CY_CAPSENSE_BIST_SNS_CAP_MASK mask.</p>
 <p>This function must not be called while the CAPSENSE&trade; MW is busy by another scan.</p>
-<dl class="section note"><dt>Note</dt><dd>This function is available for the fifth-generation and fifth-generation low power CAPSENSE&trade;. Rx/Lx electrodes for ISX widgets are excluded from the test as they are electrically shorted to GND and the CY_CAPSENSE_BIST_BAD_PARAM_E result for such widgets is returned.</dd>
+<dl class="section note"><dt>Note</dt><dd>This function is available for the fifth-generation and fifth-generation low power CAPSENSE&trade;. Rx/Lx electrodes for ISX widgets are excluded from the test as they are electrically shorted to GND and the CY_CAPSENSE_BIST_BAD_PARAM_E result for such widgets is returned. Slots belonging to widgets configured with External Cref are excluded from the measurement and the CY_CAPSENSE_BIST_BAD_PARAM_E result is returned for such slots.</dd>
 <dd>
 This function is available when self-test library is enabled.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -2219,6 +2222,7 @@ This function is available when self-test library is enabled.</dd></dl>
 <p>This function detects the sensing method used by each widget and performs a successive approximation search algorithm to find the appropriate Reference and Compensation CapDAC (if enabled) values for all sensors for the fifth-generation CAPSENSE&trade; and for all Active sensors for the fifth-generation low power CAPSENSE&trade;. For the fifth-generation low power CAPSENSE&trade; if during the calibration process it is reached the Reference CapDAC value lower than /ref CY_CAPSENSE_CAL_REF_CDAC_MIN_CODE and Fine CapDAC usage is enabled in CAPSENSE&trade; Configurator then the FineCDAC calibration is performed with the reference CDAC value set to 0.</p>
 <p>For the the forth-generation CAPSENSE&trade; the function finds appropriate modulator and compensation IDAC (if enabled) values for all sensors in CSD widgets and/or IDAC values for all sensors in CSX widgets to make sensor raw count to the default value level.</p>
 <p>This function could be used only if Enable auto-calibration parameter is enabled for CSD and/or CSX (and/or ISX for fifth-generation low power CAPSENSE&trade;) widgets.</p>
+<p>For widgets configured with External Cref, the Reference CDAC calibration phase is skipped because the internal CDAC reference is not used. Only the Compensation CDAC Divider and Compensation CDAC calibration are performed.</p>
 <dl class="section note"><dt>Note</dt><dd>For the fifth-generation CAPSENSE&trade; this function is available in single-channel solution. It is recommended to use the <a class="el" href="group__group__capsense__low__level.html#ga1130ee418f843fce4e68832efa37e28f" title="Executes CapDAC/IDAC auto-calibration for all the sensors in all widgets of some sensing groups (CSD...">Cy_CapSense_CalibrateAllSlots()</a> function instead for compatibility with further CAPSENSE&trade; middleware versions.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2257,6 +2261,7 @@ This function is available when self-test library is enabled.</dd></dl>
 </ul>
 <p>Use the <a class="el" href="group__group__capsense__low__level.html#ga2f9c2fe584e7038a923d28bf445205ee" title="Sets the CapDAC auto-calibration raw count target for CSD, CSX or ISX widgets. ">Cy_CapSense_SetCalibrationTarget()</a> function to change calibration targets .</p>
 <p>For the fifth-generation low power CAPSENSE&trade; if during the calibration process it is reached the Reference CapDAC value lower than /ref CY_CAPSENSE_CAL_REF_CDAC_MIN_CODE and Fine CapDAC usage is enabled in CAPSENSE&trade; Configurator then the FineCDAC calibration is performed with the reference CDAC value set to 0.</p>
+<p>For widgets configured with External Cref, the Reference CDAC calibration phase is skipped because the internal CDAC reference is not used. Only the Compensation CDAC Divider and Compensation CDAC calibration are performed.</p>
 <dl class="section note"><dt>Note</dt><dd>This function is available for the fifth-generation CAPSENSE&trade; and fifth-generation low power CAPSENSE&trade;.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -2360,6 +2365,7 @@ This function is available when self-test library is enabled.</dd></dl>
 
 <p>Executes the CapDAC/IDAC calibration for all the sensors in the specified widget to the default target value. </p>
 <p>This function performs exactly the same tasks as <a class="el" href="group__group__capsense__low__level.html#ga3a30f2e4cdef59eab57f589b0091d937" title="Executes CapDAC/IDAC auto-calibration for all the sensors in all widgets of some sensing groups (CSD...">Cy_CapSense_CalibrateAllWidgets()</a>, but only for a specified widget. Use sensing and processing functions after auto-calibration to update all baselines and configured filters.</p>
+<p>For widgets configured with External Cref, the Reference CDAC calibration phase is skipped because the internal CDAC reference is not used. Only the Compensation CDAC Divider and Compensation CDAC calibration are performed.</p>
 <dl class="section note"><dt>Note</dt><dd>For the fifth-generation CAPSENSE&trade; this function is available in single-channel solution. It is recommended to use the <a class="el" href="group__group__capsense__low__level.html#ga1130ee418f843fce4e68832efa37e28f" title="Executes CapDAC/IDAC auto-calibration for all the sensors in all widgets of some sensing groups (CSD...">Cy_CapSense_CalibrateAllSlots()</a> function instead for compatibility with further CAPSENSE&trade; middleware versions.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -3386,8 +3392,8 @@ The International Conference on Dependable Systems and Networks, DSN-2004"</p>
 
 </div>
 </div>
-<a id="ga1f4fcd57d7cb6dd8b6844e578e9891e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga1f4fcd57d7cb6dd8b6844e578e9891e8">&#9670;&nbsp;</a></span>Cy_CapSense_IsTankRemoved()</h2>
+<a id="ga9461e94078eb60eb4847c3d4a24304cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9461e94078eb60eb4847c3d4a24304cb">&#9670;&nbsp;</a></span>Cy_CapSense_IsTankRemoved()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3395,18 +3401,29 @@ The International Conference on Dependable Systems and Networks, DSN-2004"</p>
         <tr>
           <td class="memname">uint8_t Cy_CapSense_IsTankRemoved </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structcy__stc__capsense__widget__context__t.html">cy_stc_capsense_widget_context_t</a> *&#160;</td>
-          <td class="paramname"><em>ptrWdContext</em></td><td>)</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Returns the presence or absence status of a physical tank connected to the device. </p>
-<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade;.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade;. It is applicable for Liquid Level and Liquid Presence widgets when the tank removal detection feature is enabled.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ptrWdContext</td><td>The pointer to the widget context structure.</td></tr>
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
   </table>
   </dd>
 </dl>
@@ -3418,13 +3435,57 @@ The International Conference on Dependable Systems and Networks, DSN-2004"</p>
 
 </div>
 </div>
+<a id="gab2afa2142ef46d9fdcb4e01f771596cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab2afa2142ef46d9fdcb4e01f771596cb">&#9670;&nbsp;</a></span>Cy_Capsense_GetFingerType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Cy_Capsense_GetFingerType </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the detected finger/object type for the specified linear slider widget based on the Small/Large Slider classification algorithm. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> generated by the CAPSENSE&trade; Configurator tool. The structure contains both, CAPSENSE&trade; configuration and internal data and it is used during whole CAPSENSE&trade; operation.</td></tr>
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the detected finger/object type:<ul>
+<li>CY_CAPSENSE_FINGER_TYPE_NONE - Finger type has not detected.</li>
+<li>CY_CAPSENSE_FINGER_TYPE_NORMAL - Normal finger type.</li>
+<li>CY_CAPSENSE_FINGER_TYPE_FAT - Fat finger type.</li>
+<li>CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT - Large finger type. </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 9.10.0</b> by <b>Cypress Semiconductor Corporation</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

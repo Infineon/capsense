@@ -36,6 +36,8 @@ var group__group__capsense__high__level =
     [ "Cy_CapSense_IsSensorActive", "group__group__capsense__high__level.html#gaeaa2dc78e56e2fc1ec0cc2b265851d69", null ],
     [ "Cy_CapSense_IsProximitySensorActive", "group__group__capsense__high__level.html#ga96509342c580a9c5f6e17bdf8c74e53a", null ],
     [ "Cy_CapSense_GetTouchInfo", "group__group__capsense__high__level.html#ga6192ba34167662ac9573c0a4cd71682f", null ],
+    [ "Cy_CapSense_GetLiquidWidgetPosition", "group__group__capsense__high__level.html#gae0c7d7ea927fdce745b7db643a823755", null ],
+    [ "Cy_CapSense_GetLiquidPresenceLevel", "group__group__capsense__high__level.html#ga070cb24c8db3bbc594c6490fd9d78e84", null ],
     [ "Cy_CapSense_RunTuner", "group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4", null ],
     [ "Cy_CapSense_CheckTunerCmdIntegrity", "group__group__capsense__high__level.html#ga1f0fdedcec1ad936f5e9e4ae28f17274", null ]
 ];

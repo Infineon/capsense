@@ -6,6 +6,7 @@ var group__group__capsense__macros__touch =
     [ "CY_CAPSENSE_POSITION_THREE", "group__group__capsense__macros__touch.html#ga84fe184256d5a95975dbdd25b7388f63", null ],
     [ "CY_CAPSENSE_POSITION_MULTIPLE", "group__group__capsense__macros__touch.html#gaeda92492a42b009327153c1751a030c3", null ],
     [ "CY_CAPSENSE_MAX_CENTROIDS", "group__group__capsense__macros__touch.html#ga4841683021756c1260950771ed54c841", null ],
+    [ "CY_CAPSENSE_LLS_INVALID", "group__group__capsense__macros__touch.html#gaf865546f315db37f6803948fe995b012", null ],
     [ "CY_CAPSENSE_CSX_TOUCHPAD_MAX_PEAKS", "group__group__capsense__macros__touch.html#ga3858658519030890061b252946477cd8", null ],
     [ "CY_CAPSENSE_CSX_TOUCHPAD_MAX_AGE", "group__group__capsense__macros__touch.html#ga3d55593bb10be928a44a179df5338cf1", null ],
     [ "CY_CAPSENSE_CSX_TOUCHPAD_ID_UNDEFINED", "group__group__capsense__macros__touch.html#gaec66ce283c819f7aaa44cf3886578e81", null ],

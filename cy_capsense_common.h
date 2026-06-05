@@ -1,39 +1,39 @@
 /***************************************************************************//**
 * \file cy_capsense_common.h
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the common CAPSENSE&trade; middleware definitions.
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -131,13 +131,13 @@ extern "C" {
 /** \addtogroup group_capsense_macros_general *//** \{ */
 /******************************************************************************/
 /** Middleware major version */
-#define CY_CAPSENSE_MW_VERSION_MAJOR                    (9)
+#define CY_CAPSENSE_MW_VERSION_MAJOR                    (10)
 /** Middleware minor version */
-#define CY_CAPSENSE_MW_VERSION_MINOR                    (10)
+#define CY_CAPSENSE_MW_VERSION_MINOR                    (0)
 /** Middleware patch version */
 #define CY_CAPSENSE_MW_VERSION_PATCH                    (0)
-/** Middleware version = major.minor */
-#define CY_CAPSENSE_MW_VERSION                          (910)
+/** Middleware version */
+#define CY_CAPSENSE_MW_VERSION                          (1000)
 
 #if (CY_CAPSENSE_PSOC6_FOURTH_GEN)
     /** Defined supported CSD driver version */
@@ -248,6 +248,16 @@ extern "C" {
 #define CY_CAPSENSE_WD_FACTORY_CALIBRATION_MASK         (0x40u)
 /** Widget tank removal detection mask */
 #define CY_CAPSENSE_WD_TANK_REMOVAL_DETECTION_MASK      (0x80u)
+/** Liquid presence level 1 mask */
+#define CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL1_MASK      (0x100u)
+/** Liquid presence level 2 mask */
+#define CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL2_MASK      (0x200u)
+/** Liquid presence level 3 mask */
+#define CY_CAPSENSE_WD_LIQUID_PRESENCE_LEVEL3_MASK      (0x400u)
+/** Widget finger type mask */
+#define CY_CAPSENSE_WD_FINGER_TYPE_MASK                 (0x3800u)
+/** Widget finger type position */
+#define CY_CAPSENSE_WD_FINGER_TYPE_POS                  (11u)
 /** \} */
 
 /******************************************************************************/
@@ -305,6 +315,25 @@ extern "C" {
 #endif
 /** \} */
 
+
+/******************************************************************************/
+/** \addtogroup group_capsense_macros_ext_cref *//** \{ */
+/******************************************************************************/
+/** External Cref enable macro (fifth-generation CAPSENSE&trade; PSOC&trade; 4 HVMS only) */
+#define CY_CAPSENSE_EXT_CREF_EN                         (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN && \
+                                                         CY_CAPSENSE_EXT_CREF_FEATURE_EN)
+
+#if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+    /** Internal CDAC used as Cref source */
+    #define CY_CAPSENSE_CREF_SOURCE_INTERNAL            (0u)
+    /** External capacitor used as Cref source */
+    #define CY_CAPSENSE_CREF_SOURCE_EXTERNAL            (1u)
+    /** Index of the CREF0 pin in the External Cref pin configuration array */
+    #define CY_CAPSENSE_PIN_IDX_EXT_CREF0               (0u)
+    /** Index of the CREF1 pin in the External Cref pin configuration array */
+    #define CY_CAPSENSE_PIN_IDX_EXT_CREF1               (1u)
+#endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+/** \} */
 
 /******************************************************************************/
 /** \addtogroup group_capsense_macros_settings *//** \{ */
@@ -385,8 +414,13 @@ extern "C" {
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z            (1u)
 /** Control mux switch state defined as CSX Tx electrode */
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_TX                (2u)
+#if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
 /** Control mux switch state defined as CSX Negative Tx electrode */
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE       (4u)
+#else
+/** Control mux switch state defined as External Cref pin 0 (replaces TX_NEGATIVE) */
+#define CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF0         (4u)
+#endif
 /* Working Group */
 /** Control mux switch state defined as CSX Rx electrode */
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_RX                (3u)
@@ -395,8 +429,13 @@ extern "C" {
 /** Control mux switch state defined as connection to shield signal */
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_SHIELD            (6u)
 /* Corner Group */
+#if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
 /** Control mux switch state defined as CSDBUSC connected electrode */
 #define CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2             (7u)
+#else
+/** Control mux switch state defined as External Cref pin 1 (replaces VDDA2) */
+#define CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF1         (7u)
+#endif
 
 #if (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)
 /** Pin function undefined */
@@ -699,35 +738,39 @@ extern "C" {
 #define CY_CAPSENSE_RC_HW_IIR_FILTER_EN_OFFSET           (13u)
 /** Offset of raw count CM filter enable mask */
 #define CY_CAPSENSE_RC_FILTER_CM_EN_OFFSET               (14u)
+/** Offset of raw count ALP filter enable mask */
+#define CY_CAPSENSE_RC_FILTER_ALP_EN_OFFSET              (15u)
 
 /** Mask of raw count filter history size */
-#define CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK     ((uint16_t)((uint16_t)0x000Fu << CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_MASK     ((uint32_t)(0x000FuL << CY_CAPSENSE_RC_FILTER_SNS_HISTORY_SIZE_OFFSET))
 /** Median raw count filter enable mask */
-#define CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK            ((uint16_t)((uint16_t)0x0001u << CY_CAPSENSE_RC_FILTER_MEDIAN_EN_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK            ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_FILTER_MEDIAN_EN_OFFSET))
 /** Median raw count filter mode mask */
-#define CY_CAPSENSE_RC_FILTER_MEDIAN_MODE_MASK          ((uint16_t)((uint16_t)0x0003u << CY_CAPSENSE_RC_FILTER_MEDIAN_MODE_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_MEDIAN_MODE_MASK          ((uint32_t)(0x0003uL << CY_CAPSENSE_RC_FILTER_MEDIAN_MODE_OFFSET))
 /** IIR raw count filter enable mask */
-#define CY_CAPSENSE_RC_FILTER_IIR_EN_MASK               ((uint16_t)((uint16_t)0x0001u << CY_CAPSENSE_RC_FILTER_IIR_EN_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_IIR_EN_MASK               ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_FILTER_IIR_EN_OFFSET))
 /** IIR raw count filter mode mask */
-#define CY_CAPSENSE_RC_FILTER_IIR_MODE_MASK             ((uint16_t)((uint16_t)0x0003u << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_IIR_MODE_MASK             ((uint32_t)(0x0003uL << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
 /** Average raw count filter enable mask */
-#define CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK           ((uint16_t)((uint16_t)0x0001u << CY_CAPSENSE_RC_FILTER_AVERAGE_EN_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_AVERAGE_EN_MASK           ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_FILTER_AVERAGE_EN_OFFSET))
 /** Average raw count filter mode mask */
-#define CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_MASK         ((uint16_t)((uint16_t)0x0003u << CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_MASK         ((uint32_t)(0x0003uL << CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_OFFSET))
 /** Raw count HW IIR filter enable mask */
-#define CY_CAPSENSE_RC_HW_IIR_FILTER_EN_MASK            ((uint16_t)((uint16_t)0x0001u << CY_CAPSENSE_RC_HW_IIR_FILTER_EN_OFFSET))
+#define CY_CAPSENSE_RC_HW_IIR_FILTER_EN_MASK            ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_HW_IIR_FILTER_EN_OFFSET))
 /** Raw count CM filter enable mask */
-#define CY_CAPSENSE_RC_FILTER_CM_EN_MASK                ((uint16_t)((uint16_t)0x0001u << CY_CAPSENSE_RC_FILTER_CM_EN_OFFSET))
+#define CY_CAPSENSE_RC_FILTER_CM_EN_MASK                ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_FILTER_CM_EN_OFFSET))
+/** Raw count ALP filter enable mask */
+#define CY_CAPSENSE_RC_FILTER_ALP_EN_MASK               ((uint32_t)(0x0001uL << CY_CAPSENSE_RC_FILTER_ALP_EN_OFFSET))
 /** All raw count filters enable mask */
 #define CY_CAPSENSE_RC_FILTER_ALL_EN_MASK               (CY_CAPSENSE_RC_FILTER_MEDIAN_EN_MASK |\
                                                          CY_CAPSENSE_RC_FILTER_IIR_EN_MASK |\
                                                          CY_CAPSENSE_RC_FILTER_AVERAGE_EN_OFFSET)
 /** Raw count IIR filter mode standard */
-#define CY_CAPSENSE_IIR_FILTER_STANDARD                 ((uint16_t)((uint16_t)1u << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
+#define CY_CAPSENSE_IIR_FILTER_STANDARD                 ((uint32_t)(1uL << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
 /** Raw count IIR filter mode performance */
-#define CY_CAPSENSE_IIR_FILTER_PERFORMANCE              ((uint16_t)((uint16_t)2u << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
+#define CY_CAPSENSE_IIR_FILTER_PERFORMANCE              ((uint32_t)(2uL << CY_CAPSENSE_RC_FILTER_IIR_MODE_OFFSET))
 /** Raw count average filter mode */
-#define CY_CAPSENSE_AVERAGE_FILTER_LEN_4                ((uint16_t)((uint16_t)2u << CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_OFFSET))
+#define CY_CAPSENSE_AVERAGE_FILTER_LEN_4                ((uint32_t)(2uL << CY_CAPSENSE_RC_FILTER_AVERAGE_MODE_OFFSET))
 /** \} */
 
 /* Slot configuration */
@@ -768,6 +811,12 @@ extern "C" {
 /** Liquid level tuning and machine learning complete mask */
 #define CY_CAPSENSE_LLW_READY_MASK                      ((CY_CAPSENSE_LLW_TUNING_COMPLETED_MASK) | \
                                                          (CY_CAPSENSE_LLW_LEARNING_COMPLETED_MASK))
+/** Liquid level multi level mask */
+#define CY_CAPSENSE_LLW_MULTI_LEVEL_MASK                (0x1800u)
+/** Liquid level multi level position */
+#define CY_CAPSENSE_LLW_MULTI_LEVEL_POS                 (11u)
+/** Finger type detection enable mask */
+#define CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK          (0x2000u)
 
 /******************************************************************************/
 /** \addtogroup group_capsense_macros_touch *//** \{ */
@@ -784,6 +833,11 @@ extern "C" {
 #define CY_CAPSENSE_POSITION_MULTIPLE                   (0xFFu)
 /** Maximum possible centroid number */
 #define CY_CAPSENSE_MAX_CENTROIDS                       (3u)
+/** Invalid value returned by \ref Cy_CapSense_GetLiquidWidgetPosition,
+ *  \ref Cy_CapSense_GetLiquidPresenceLevel, and Cy_CapSense_GetFoamWidgetPosition()
+ *  when a wrong widgetId is specified or the widget is not of the expected
+ *  liquid level or liquid presence type */
+#define CY_CAPSENSE_LLS_INVALID                         (0xFFFFu)
 /** Maximum number of peaks in CSX Touchpad */
 #define CY_CAPSENSE_CSX_TOUCHPAD_MAX_PEAKS              (5u)
 /** Maximum age of a touch */
@@ -806,6 +860,32 @@ extern "C" {
 #define CY_CAPSENSE_CSX_TOUCHPAD_AGE_MASK               (0xFF00u)
 /** Debounce mask */
 #define CY_CAPSENSE_CSX_TOUCHPAD_DEBOUNCE_MASK          (0xFF00u)
+/** \} */
+
+/******************************************************************************/
+/** \addtogroup group_capsense_macros_liquid_presence *//** \{ */
+/******************************************************************************/
+/** No liquid presence level detected */
+#define CY_CAPSENSE_LIQUID_PRESENCE_LEVEL_NONE           (0u)
+/** Liquid presence level 1 detected */
+#define CY_CAPSENSE_LIQUID_PRESENCE_LEVEL1               (1u)
+/** Liquid presence level 2 detected */
+#define CY_CAPSENSE_LIQUID_PRESENCE_LEVEL2               (2u)
+/** Liquid presence level 3 detected */
+#define CY_CAPSENSE_LIQUID_PRESENCE_LEVEL3               (3u)
+/** \} */
+
+/******************************************************************************/
+/** \addtogroup group_capsense_macros_finger_type *//** \{ */
+/******************************************************************************/
+/** Finger type not detected */
+#define CY_CAPSENSE_FINGER_TYPE_NONE                    (0u)
+/** Normal finger type */
+#define CY_CAPSENSE_FINGER_TYPE_NORMAL                  (1u)
+/** Fat finger type */
+#define CY_CAPSENSE_FINGER_TYPE_FAT                     (2u)
+/** Large object finger type */
+#define CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT            (3u)
 /** \} */
 
 /******************************************************************************/

@@ -1,39 +1,39 @@
 /***************************************************************************//**
 * \file cy_capsense.h
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file includes all the header files of the CAPSENSE&trade; middleware.
 *
 ********************************************************************************
 * \copyright
- * (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2018-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 /**
@@ -318,19 +318,19 @@
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool</td>
-*     <td>10.10.0</td>
+*     <td>11.0.0</td>
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool</td>
-*     <td>10.10.0</td>
+*     <td>11.0.0</td>
 *   </tr>
 *   <tr>
 *     <td>CAT1 Peripheral Driver Library (PDL)</td>
-*     <td>3.17.0</td>
+*     <td>3.22.0</td>
 *   </tr>
 *   <tr>
 *     <td>CAT2 Peripheral Driver Library (PDL)</td>
-*     <td>2.20.0</td>
+*     <td>2.21.0</td>
 *   </tr>
 *   <tr>
 *     <td>GCC Compiler</td>
@@ -718,6 +718,26 @@
 *         Refer to a device datasheet to get the proper Cmod capacitors assignment for a desired device.
 *     </td>
 *   </tr>
+*   <tr>
+*     <td>20083</td>
+*     <td>
+*         CAPSENSE™ middleware has the Beta Version of the Liquid Level sensing feature, 
+*         which might have an impact on the performance.
+*     </td>
+*     <td>
+*         There is no workaround. This will be addressed in a future update.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>20238</td>
+*     <td>
+*         Under specific foam conditions near the sensors, when the foam is disturbed, 
+*         differentiation between the liquid reference line and the foam level may be reduced.
+*     </td>
+*     <td>
+*         There is no workaround. This will be addressed in a future update.
+*     </td>
+*   </tr>
 * </table>
 *
 * \note Refer to the "Errata" section of the device datasheet to get information
@@ -729,6 +749,61 @@
 *
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td rowspan="6">10.0.0</td>
+*     <td colspan="2"><i><b>
+*       This version is compatible with v9.0.0,
+*       but due to switching to MTB 3.7, new Device-DB, PDL, etc.
+*       a migration of projects created with a past version might be
+*       not possible. In this case a project should be newly created.
+*       Also, if you use the CAPSENSE&trade; middleware v10.0.0, you must use
+*       the CAPSENSE&trade; Configurator v11.0.0 or later. This MW version
+*       is not compatible with the previous CAPSENSE&trade; Configurator versions.
+*     </b></i>
+*   </tr>
+*   <tr>
+*     <td> 
+*         Added LLW multi-point presence/absence detection.
+*     </td>
+*     <td>
+*         New feature support.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td> 
+*         Expanded slider widget functionality. Added 5x5 centroid calculation,
+*         fat finger detection, palm rejection, etc.
+*     </td>
+*     <td>
+*         New feature support.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td> 
+*         Added advanced low-pass (ALP) filter.
+*     </td>
+*     <td>
+*         New feature support.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td> 
+*         Improved the algorithm for the 4- and more segment Liquid Level widget.
+*     </td>
+*     <td>
+*         Improved functionality.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td> 
+*         Changed the Cy_CapSense_IsTankRemoved() function prototype:
+*         replaced the widget context pointer argument with widgetId
+*         and CAPSENSE&trade; context pointer for API uniformity.
+*     </td>
+*     <td>
+*         API uniformity improvement.
+*     </td>
+*   </tr>
 *   <tr>
 *     <td rowspan="3">9.10.0</td>
 *     <td colspan="2"><i><b>
@@ -1595,23 +1670,29 @@
 *   * <a href="https:/\/infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/index.html">
 *   <b>CAT2 PDL API Reference</b></a>
 *
-*   * <a href="http:/\/www.infineon.com/cms/en/search.html#!term=AN210781&view=downloads"><b>AN210781 Getting Started with
+*   * <a href="https:/\/documentation.infineon.com/psoc6/docs/rkg1651145413836">
+*   <b>PSOC&trade; 6 Documentation</b></a>
+*
+*   * <a href="https:/\/documentation.infineon.com/psoc4/">
+*   <b>PSOC&trade; 4 Documentation</b></a>
+*
+*   * <a href="https:/\/www.infineon.com/row/public/documents/30/42/infineon-an210781-getting-started-with-psoc-6-mcu-with-bluetooth-low-energy-ble-connectivity-applicationnotes-en.pdf"><b>AN210781 Getting Started with
 *   PSOC&trade; 6 MCU with Bluetooth Low Energy (BLE) Connectivity</b></a>
 *
-*   * <a href="http:/\/www.infineon.com/row/public/documents/30/42/infineon-an215671-psoc-6-mcu-firmware-design-for-ble-applications-applicationnotes-en.pdf"><b>AN215671 PSOC&trade; 6 MCU
+*   * <a href="https:/\/www.infineon.com/row/public/documents/30/42/infineon-an215671-psoc-6-mcu-firmware-design-for-ble-applications-applicationnotes-en.pdf"><b>AN215671 PSOC&trade; 6 MCU
 *   firmware design for BLE applications</b></a>
 *
-*   * <a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%206%20TRM&view=downloads">
+*   * <a href="https:/\/www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Architecture_Technical_Reference_Manual-AdditionalTechnicalInformation-v11_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0f946fea01ca">
 *   <b>PSOC&trade; 6 Technical Reference Manual</b></a>
 *
-*   * <a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%204000S%20TRM&view=downloads">
+*   * <a href="https:/\/www.infineon.com/dgdl/Infineon-PSoC_6_MCU_PSoC_63_with_BLE_Datasheet_Programmable_System-on-Chip_(PSoC)-DataSheet-v16_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee4efe46c37">
+*   <b>PSOC&trade; 63 with BLE Datasheet Programmable System-on-Chip datasheet</b></a>
+*
+*   * <a href="https:/\/www.infineon.com/assets/row/public/documents/30/57/infineon-psoc4000s-architecture-trm-additionaltechnicalinformation-en.pdf?fileId=8ac78c8c7d0d8da4017d0f915c737eb7">
 *   <b>PSOC&trade; 4000S Family: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a>
 *
-*   * <a href="https:/\/www.infineon.com/cms/en/search.html#!term=psoc%204100S%20TRM&view=downloads">
+*   * <a href="https:/\/www.infineon.com/row/public/documents/30/57/infineon-psoc-4100s-and-psoc-4100s-plus-architecture-trm-additionaltechnicalinformation-en.pdf">
 *   <b>PSOC&trade; 4100S and PSOC&trade; 4100S Plus: PSOC&trade; 4 Architecture Technical Reference Manual (TRM)</b></a>
-*
-*   * <a href="http:/\/www.infineon.com/cms/en/search.html#!term=PSOC%2063%20datasheet&view=downloads">
-*   <b>PSOC&trade; 63 with BLE Datasheet Programmable System-on-Chip datasheet</b></a>
 *
 *   * <a href="https:/\/github.com/Infineon"><b> Infineon Technologies GitHub</b></a>
 *

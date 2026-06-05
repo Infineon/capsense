@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 9.10.0: cy_stc_capsense_widget_config_t Struct Reference</title>
+<title>CAPSENSE™ Middleware Library 10.0.0: cy_stc_capsense_widget_config_t Struct Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -28,9 +28,9 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr style="height: 56px;">
-  <td id="projectlogo"><a href="http://www.cypress.com/"><img alt="Logo" src="IFX.png"/></a></td>
+  <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 9.10.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -138,7 +138,7 @@ const uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el"
 <tr class="memdesc:a6224ab7605e28404d786633b2c1c1f6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the diplex table used for Linear slider when Diplex option is enabled. <br /></td></tr>
 <tr class="separator:a6224ab7605e28404d786633b2c1c1f6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad2825a42c272b5c46dbcb15a21ec913f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#ad2825a42c272b5c46dbcb15a21ec913f">centroidConfig</a></td></tr>
-<tr class="memdesc:ad2825a42c272b5c46dbcb15a21ec913f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask defining centroid configuration including centroid type, number of touches, diplexing, foam rejection, edge correction, etc.  <a href="#ad2825a42c272b5c46dbcb15a21ec913f">More...</a><br /></td></tr>
+<tr class="memdesc:ad2825a42c272b5c46dbcb15a21ec913f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit mask defining centroid configuration including centroid type, number of touches, diplexing, Foam Detection, edge correction, etc.  <a href="#ad2825a42c272b5c46dbcb15a21ec913f">More...</a><br /></td></tr>
 <tr class="separator:ad2825a42c272b5c46dbcb15a21ec913f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adfae2ef0d4316555d1e3c54e39c4aeb5"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#adfae2ef0d4316555d1e3c54e39c4aeb5">xResolution</a></td></tr>
 <tr class="memdesc:adfae2ef0d4316555d1e3c54e39c4aeb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps maximum position value.  <a href="#adfae2ef0d4316555d1e3c54e39c4aeb5">More...</a><br /></td></tr>
@@ -203,18 +203,10 @@ uint16_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href
 uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a477c8db37f2ff589fa1967272d1f5260">posFilterConfig</a></td></tr>
 <tr class="memdesc:a477c8db37f2ff589fa1967272d1f5260"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position filters configuration. <br /></td></tr>
 <tr class="separator:a477c8db37f2ff589fa1967272d1f5260"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67d55b8afd94b5ff3de3587a4241c628"><td class="memItemLeft" align="right" valign="top"><a id="a67d55b8afd94b5ff3de3587a4241c628"></a>
-uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a67d55b8afd94b5ff3de3587a4241c628">rawFilterConfig</a></td></tr>
-<tr class="memdesc:a67d55b8afd94b5ff3de3587a4241c628"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw count filters configuration. <br /></td></tr>
-<tr class="separator:a67d55b8afd94b5ff3de3587a4241c628"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20577f58bdc9fb2f719e92e9146c007b"><td class="memItemLeft" align="right" valign="top"><a id="a20577f58bdc9fb2f719e92e9146c007b"></a>
-uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a20577f58bdc9fb2f719e92e9146c007b">alpOnThreshold</a></td></tr>
-<tr class="memdesc:a20577f58bdc9fb2f719e92e9146c007b"><td class="mdescLeft">&#160;</td><td class="mdescRight">ALP Filter ON threshold. <br /></td></tr>
-<tr class="separator:a20577f58bdc9fb2f719e92e9146c007b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6592a3b822fe251c28fd54ddc75d11b9"><td class="memItemLeft" align="right" valign="top"><a id="a6592a3b822fe251c28fd54ddc75d11b9"></a>
-uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a6592a3b822fe251c28fd54ddc75d11b9">alpOffThreshold</a></td></tr>
-<tr class="memdesc:a6592a3b822fe251c28fd54ddc75d11b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">ALP Filter OFF threshold. <br /></td></tr>
-<tr class="separator:a6592a3b822fe251c28fd54ddc75d11b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af57c6935faca5a8ca988d5d2e96acb5a"><td class="memItemLeft" align="right" valign="top"><a id="af57c6935faca5a8ca988d5d2e96acb5a"></a>
+uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#af57c6935faca5a8ca988d5d2e96acb5a">rawFilterConfig</a></td></tr>
+<tr class="memdesc:af57c6935faca5a8ca988d5d2e96acb5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw count filters configuration. <br /></td></tr>
+<tr class="separator:af57c6935faca5a8ca988d5d2e96acb5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af30581269d29471c11870fb1c024cf1f"><td class="memItemLeft" align="right" valign="top"><a id="af30581269d29471c11870fb1c024cf1f"></a>
 uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#af30581269d29471c11870fb1c024cf1f">cmfThreshold</a></td></tr>
 <tr class="memdesc:af30581269d29471c11870fb1c024cf1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">CMF threshold. <br /></td></tr>
@@ -223,7 +215,7 @@ uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="
 <tr class="memdesc:ab76c9c7585fcdee65af8c7b13ea27233"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit-mask for widget CDAC configuration:  <a href="#ab76c9c7585fcdee65af8c7b13ea27233">More...</a><br /></td></tr>
 <tr class="separator:ab76c9c7585fcdee65af8c7b13ea27233"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b7c2929e9128c81c59b4c494a71a744"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a0b7c2929e9128c81c59b4c494a71a744">foamCoefficient</a></td></tr>
-<tr class="memdesc:a0b7c2929e9128c81c59b4c494a71a744"><td class="mdescLeft">&#160;</td><td class="mdescRight">Foam rejection coefficient.  <a href="#a0b7c2929e9128c81c59b4c494a71a744">More...</a><br /></td></tr>
+<tr class="memdesc:a0b7c2929e9128c81c59b4c494a71a744"><td class="mdescLeft">&#160;</td><td class="mdescRight">Foam Detection coefficient.  <a href="#a0b7c2929e9128c81c59b4c494a71a744">More...</a><br /></td></tr>
 <tr class="separator:a0b7c2929e9128c81c59b4c494a71a744"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9c81adf7c1ef9ca5fd778cb242a300e7"><td class="memItemLeft" align="right" valign="top"><a id="a9c81adf7c1ef9ca5fd778cb242a300e7"></a>
 uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a9c81adf7c1ef9ca5fd778cb242a300e7">wbxResistorBridge</a></td></tr>
@@ -277,6 +269,9 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="s
 uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#ada23d4220601b06f83220c334f7e4082">wbxCorrectionEn</a></td></tr>
 <tr class="memdesc:ada23d4220601b06f83220c334f7e4082"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enables sensitivity correction to address the sensitivity variation across part to part. <br /></td></tr>
 <tr class="separator:ada23d4220601b06f83220c334f7e4082"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36d889e62b729c8451351cbfc640e0f0"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcy__stc__capsense__widget__config__t.html#a36d889e62b729c8451351cbfc640e0f0">cRefSource</a></td></tr>
+<tr class="memdesc:a36d889e62b729c8451351cbfc640e0f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reference capacitor source selection:  <a href="#a36d889e62b729c8451351cbfc640e0f0">More...</a><br /></td></tr>
+<tr class="separator:a36d889e62b729c8451351cbfc640e0f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Field Documentation</h2>
 <a id="a872610c19b274d4daa48c9d29990f7cc"></a>
@@ -325,7 +320,7 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="s
       </table>
 </div><div class="memdoc">
 
-<p>Bit mask defining centroid configuration including centroid type, number of touches, diplexing, foam rejection, edge correction, etc. </p>
+<p>Bit mask defining centroid configuration including centroid type, number of touches, diplexing, Foam Detection, edge correction, etc. </p>
 
 </div>
 </div>
@@ -475,7 +470,7 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="s
       </table>
 </div><div class="memdoc">
 
-<p>Foam rejection coefficient. </p>
+<p>Foam Detection coefficient. </p>
 <p>This decides the scanning cycle for foam sensing mechanism. </p><dl class="section note"><dt>Note</dt><dd>This field is available for the fifth-generation low power CAPSENSE&trade;. </dd></dl>
 
 </div>
@@ -714,13 +709,34 @@ uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="s
 
 </div>
 </div>
+<a id="a36d889e62b729c8451351cbfc640e0f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36d889e62b729c8451351cbfc640e0f0">&#9670;&nbsp;</a></span>cRefSource</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t cy_stc_capsense_widget_config_t::cRefSource</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reference capacitor source selection: </p>
+<ul>
+<li>0 (CY_CAPSENSE_CREF_SOURCE_INTERNAL) - Use internal CDAC (default)</li>
+<li>1 (CY_CAPSENSE_CREF_SOURCE_EXTERNAL) - Use external capacitor <dl class="section note"><dt>Note</dt><dd>This field is available only for the fifth-generation CAPSENSE&trade; PSOC&trade; 4 HVMS devices. </dd></dl>
+</li>
+</ul>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 9.10.0</b> by <b>Cypress Semiconductor Corporation</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

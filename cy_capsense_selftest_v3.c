@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_selftest_v3.c
-* \version 9.10.0
+* \version 10.0.0
 *
 * \brief
 * This file provides the source code to the Built-in Self-test (BIST)
@@ -8,33 +8,33 @@
 *
 ********************************************************************************
 * \copyright
- * (c) 2021-2026, Infineon Technologies AG, or an affiliate of Infineon
- * Technologies AG. All rights reserved.
- * This software, associated documentation and materials ("Software") is
- * owned by Infineon Technologies AG or one of its affiliates ("Infineon")
- * and is protected by and subject to worldwide patent protection, worldwide
- * copyright laws, and international treaty provisions. Therefore, you may use
- * this Software only as provided in the license agreement accompanying the
- * software package from which you obtained this Software. If no license
- * agreement applies, then any use, reproduction, modification, translation, or
- * compilation of this Software is prohibited without the express written
- * permission of Infineon.
- *
- * Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
- * IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
- * THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
- * SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
- * Infineon reserves the right to make changes to the Software without notice.
- * You are responsible for properly designing, programming, and testing the
- * functionality and safety of your intended application of the Software, as
- * well as complying with any legal requirements related to its use. Infineon
- * does not guarantee that the Software will be free from intrusion, data theft
- * or loss, or other breaches ("Security Breaches"), and Infineon shall have
- * no liability arising out of any Security Breaches. Unless otherwise
- * explicitly approved by Infineon, the Software may not be used in any
- * application where a failure of the Product or any consequences of the use
- * thereof can reasonably be expected to result in personal injury.
+* (c) 2021-2026, Infineon Technologies AG, or an affiliate of Infineon
+* Technologies AG. All rights reserved.
+* This software, associated documentation and materials ("Software") is
+* owned by Infineon Technologies AG or one of its affiliates ("Infineon")
+* and is protected by and subject to worldwide patent protection, worldwide
+* copyright laws, and international treaty provisions. Therefore, you may use
+* this Software only as provided in the license agreement accompanying the
+* software package from which you obtained this Software. If no license
+* agreement applies, then any use, reproduction, modification, translation, or
+* compilation of this Software is prohibited without the express written
+* permission of Infineon.
+*
+* Disclaimer: UNLESS OTHERWISE EXPRESSLY AGREED WITH INFINEON, THIS SOFTWARE
+* IS PROVIDED AS-IS, WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+* INCLUDING, BUT NOT LIMITED TO, ALL WARRANTIES OF NON-INFRINGEMENT OF
+* THIRD-PARTY RIGHTS AND IMPLIED WARRANTIES SUCH AS WARRANTIES OF FITNESS FOR A
+* SPECIFIC USE/PURPOSE OR MERCHANTABILITY.
+* Infineon reserves the right to make changes to the Software without notice.
+* You are responsible for properly designing, programming, and testing the
+* functionality and safety of your intended application of the Software, as
+* well as complying with any legal requirements related to its use. Infineon
+* does not guarantee that the Software will be free from intrusion, data theft
+* or loss, or other breaches ("Security Breaches"), and Infineon shall have
+* no liability arising out of any Security Breaches. Unless otherwise
+* explicitly approved by Infineon, the Software may not be used in any
+* application where a failure of the Product or any consequences of the use
+* thereof can reasonably be expected to result in personal injury.
 *******************************************************************************/
 
 
@@ -90,6 +90,19 @@
 #define CY_CAPSENSE_BIST_CP_MAX_VALUE                           (200000u)
 #define CY_CAPSENSE_BIST_CSH_MAX_VALUE                          (1600000u)
 #define CY_CAPSENSE_BIST_PROMILLE_FACTOR                        (1000u)
+
+/* Helper macros for BIST swSelCswFunc template entries that depend on ext cref configuration */
+#if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX    CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE    (0x00uL)
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX    CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE    (CY_CAPSENSE_SM_REG_SW_SEL_CSW6_VDDA2_VALUE)
+#else
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX    CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF0
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE    (CY_CAPSENSE_EXT_CREF0_SW_SEL_CSW_VALUE)
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX    CY_CAPSENSE_CTRLMUX_PIN_STATE_EXT_CREF1
+    #define CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE    (CY_CAPSENSE_EXT_CREF1_SW_SEL_CSW_VALUE)
+#endif
 
 /** Initialization of sensing method template variable */
 #define CY_CAPSENSE_BIST_SENSING_METHOD_BASE_TEMPLATE   \
@@ -225,12 +238,12 @@
         { \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_RX] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW0_RX_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_TX] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW1_TX_VALUE), \
-            [CY_CAPSENSE_CTRLMUX_PIN_STATE_TX_NEGATIVE] = 0x00uL, \
+            [CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_INDEX] = CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC4_VALUE, \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_GND] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW4_GND_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_SNS] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW3_SNS_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW5_HIGH_Z_VALUE), \
             [CY_CAPSENSE_CTRLMUX_PIN_STATE_SHIELD] = 0x00uL, \
-            [CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2] = (CY_CAPSENSE_SM_REG_SW_SEL_CSW6_VDDA2_VALUE), \
+            [CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_INDEX] = CY_CAPSENSE_BIST_TEMPLATE_SW_SEL_CSW_FUNC7_VALUE, \
         }, \
         .mode = \
         { \
@@ -1891,6 +1904,8 @@ void Cy_CapSense_BistSetAllCmodPinsState(
 *
 * \note
 * This function is available only for the fifth-generation CAPSENSE&trade;.
+* Widgets configured with External Cref are excluded from the Cp measurement
+* and the CY_CAPSENSE_BIST_BAD_PARAM_E result is returned for such widgets.
 *
 * \param widgetId
 * Specifies the ID number of the widget.
@@ -1944,55 +1959,61 @@ cy_en_capsense_bist_status_t Cy_CapSense_MeasureCapacitanceSensorElectrode_V3(
     {
         if ((uint32_t)context->ptrCommonConfig->numWd > widgetId)
         {
-            /* Get the total widget electrode number: for CSX it is numRows + numCols, for CSD it is totalNumSns */
-            if ((uint8_t)CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[widgetId].senseMethod)
+            #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                /* Skip Cp measurement for widgets using external Cref — not supported */
+                if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL != context->ptrWdConfig[widgetId].cRefSource)
+            #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
             {
-                /* For CSX widgets, get the sum of Rx and Tx electrode numbers */
-                numWdgtElectrodes = context->ptrWdConfig[widgetId].numRows +
-                          (uint32_t)context->ptrWdConfig[widgetId].numCols;
-                context->ptrBistContext->currentISC = context->ptrBistContext->intrEltdCapCsxISC;
-                context->ptrActiveScanSns[0u].currentSenseMethod = CY_CAPSENSE_CSX_GROUP;
-            }
-            else
-            {
-                numWdgtElectrodes = context->ptrWdConfig[widgetId].numSns;
-                context->ptrBistContext->currentISC = context->ptrBistContext->intrEltdCapCsdISC;
-                context->ptrActiveScanSns[0u].currentSenseMethod = CY_CAPSENSE_CSD_GROUP;
-            }
-            if (numWdgtElectrodes > eltdId)
-            {
-                if (CY_CAPSENSE_NOT_BUSY == Cy_CapSense_IsBusy(context))
+                /* Get the total widget electrode number: for CSX it is numRows + numCols, for CSD it is totalNumSns */
+                if ((uint8_t)CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[widgetId].senseMethod)
                 {
-                    /* Set the BUSY status */
-                    context->ptrCommonContext->status = CY_CAPSENSE_BUSY | CY_CAPSENSE_MW_STATE_BIST_MASK;
-                    (void)Cy_CapSense_SwitchHwConfiguration(CY_CAPSENSE_HW_CONFIG_BIST_FUNCTIONALITY, context);
-                    /* Find the pointer to the electrode pin configuration and the electrode channel */
-                    ptrEltdCfg = &context->ptrWdConfig[widgetId].ptrEltdConfig[eltdId];
-                    /* Store the necessary values to the Bist context structure */
-                    context->ptrBistContext->curPtrEltdCfg = ptrEltdCfg;
-                    context->ptrBistContext->curBistChId = ptrEltdCfg->chId;
-                    context->ptrBistContext->skipChannelMask = ~(1u << ptrEltdCfg->chId);
-                    context->ptrBistContext->curBistWdId = (uint16_t)widgetId;
-                    /* Switch the HW resource configuration to the sensor element capacitance measurement */
-                    Cy_CapSense_BistSwitchHwConfig(CY_CAPSENSE_BIST_HW_ELTD_CAP_E,
-                                                   CY_CAPSENSE_CSD_GROUP,
-                                                   CY_CAPSENSE_BIST_CAP_ELTD_SCAN,
-                                                   context);
-                    #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_AMUX_SENSOR_CONNECTION_METHOD)
-                        Cy_CapSense_BistConnectEltd(ptrEltdCfg, context);
-                    #endif
-                    result = Cy_CapSense_BistMeasureCapacitanceSensor(
-                                &context->ptrWdConfig[widgetId].ptrEltdCapacitance[eltdId],
-                                context);
-                    #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_AMUX_SENSOR_CONNECTION_METHOD)
-                        Cy_CapSense_BistDisconnectEltd(ptrEltdCfg, context->ptrBistContext->currentISC, context);
-                    #endif
-                    /* Clear the BUSY flag */
-                    context->ptrCommonContext->status = CY_CAPSENSE_NOT_BUSY;
+                    /* For CSX widgets, get the sum of Rx and Tx electrode numbers */
+                    numWdgtElectrodes = context->ptrWdConfig[widgetId].numRows +
+                            (uint32_t)context->ptrWdConfig[widgetId].numCols;
+                    context->ptrBistContext->currentISC = context->ptrBistContext->intrEltdCapCsxISC;
+                    context->ptrActiveScanSns[0u].currentSenseMethod = CY_CAPSENSE_CSX_GROUP;
                 }
                 else
                 {
-                    result = CY_CAPSENSE_BIST_HW_BUSY_E;
+                    numWdgtElectrodes = context->ptrWdConfig[widgetId].numSns;
+                    context->ptrBistContext->currentISC = context->ptrBistContext->intrEltdCapCsdISC;
+                    context->ptrActiveScanSns[0u].currentSenseMethod = CY_CAPSENSE_CSD_GROUP;
+                }
+                if (numWdgtElectrodes > eltdId)
+                {
+                    if (CY_CAPSENSE_NOT_BUSY == Cy_CapSense_IsBusy(context))
+                    {
+                        /* Set the BUSY status */
+                        context->ptrCommonContext->status = CY_CAPSENSE_BUSY | CY_CAPSENSE_MW_STATE_BIST_MASK;
+                        (void)Cy_CapSense_SwitchHwConfiguration(CY_CAPSENSE_HW_CONFIG_BIST_FUNCTIONALITY, context);
+                        /* Find the pointer to the electrode pin configuration and the electrode channel */
+                        ptrEltdCfg = &context->ptrWdConfig[widgetId].ptrEltdConfig[eltdId];
+                        /* Store the necessary values to the Bist context structure */
+                        context->ptrBistContext->curPtrEltdCfg = ptrEltdCfg;
+                        context->ptrBistContext->curBistChId = ptrEltdCfg->chId;
+                        context->ptrBistContext->skipChannelMask = ~(1u << ptrEltdCfg->chId);
+                        context->ptrBistContext->curBistWdId = (uint16_t)widgetId;
+                        /* Switch the HW resource configuration to the sensor element capacitance measurement */
+                        Cy_CapSense_BistSwitchHwConfig(CY_CAPSENSE_BIST_HW_ELTD_CAP_E,
+                                                    CY_CAPSENSE_CSD_GROUP,
+                                                    CY_CAPSENSE_BIST_CAP_ELTD_SCAN,
+                                                    context);
+                        #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_AMUX_SENSOR_CONNECTION_METHOD)
+                            Cy_CapSense_BistConnectEltd(ptrEltdCfg, context);
+                        #endif
+                        result = Cy_CapSense_BistMeasureCapacitanceSensor(
+                                    &context->ptrWdConfig[widgetId].ptrEltdCapacitance[eltdId],
+                                    context);
+                        #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_AMUX_SENSOR_CONNECTION_METHOD)
+                            Cy_CapSense_BistDisconnectEltd(ptrEltdCfg, context->ptrBistContext->currentISC, context);
+                        #endif
+                        /* Clear the BUSY flag */
+                        context->ptrCommonContext->status = CY_CAPSENSE_NOT_BUSY;
+                    }
+                    else
+                    {
+                        result = CY_CAPSENSE_BIST_HW_BUSY_E;
+                    }
                 }
             }
         }
@@ -2039,6 +2060,17 @@ static cy_en_capsense_bist_status_t Cy_CapSense_MeasureCapacitanceAllSensors(
     /* Loop through all the slots */
     for (slotId = 0u; slotId < CY_CAPSENSE_SLOT_COUNT; slotId++)
     {
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        {
+            uint32_t wdIdx = context->ptrScanSlots[slotId].wdId;
+            /* Skip slots containing widgets using external Cref */
+            if ((CY_CAPSENSE_SLOT_SHIELD_ONLY > wdIdx) &&
+                (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == context->ptrWdConfig[wdIdx].cRefSource))
+            {
+                continue;
+            }
+        }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
         if (CY_CAPSENSE_BIST_SUCCESS_E != Cy_CapSense_MeasureCapacitanceSlotSensors_V3(slotId, 0u, context))
         {
             if (CY_CAPSENSE_BIST_SUCCESS_E == result)
@@ -2090,6 +2122,13 @@ static cy_en_capsense_bist_status_t Cy_CapSense_MeasureCapacitanceAllElectrodes(
     /* Loop through all the widgets */
     for (widgetId = 0u; widgetId < context->ptrCommonConfig->numWd; widgetId++)
     {
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+            /* Skip widgets using external Cref — Cp measurement not supported */
+            if (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == context->ptrWdConfig[widgetId].cRefSource)
+            {
+                continue;
+            }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
         /* Get a total number of the widget elements: for CSX, it is numRows + numCols, for CSD, it is totalNumSns */
         if (CY_CAPSENSE_CSX_GROUP == context->ptrWdConfig[widgetId].senseMethod)
         {
@@ -2192,6 +2231,9 @@ static cy_en_capsense_bist_status_t Cy_CapSense_MeasureCapacitanceAllElectrodes(
 *
 * \note
 * This function is available only for the fifth-generation CAPSENSE&trade;.
+* Slots belonging to widgets configured with External Cref are excluded from
+* the measurement and the CY_CAPSENSE_BIST_BAD_PARAM_E result is returned
+* for such slots.
 *
 * \param slotId
 * Specifies the ID number of the slot to measure sensor capacitance.
@@ -2301,6 +2343,18 @@ cy_en_capsense_bist_status_t Cy_CapSense_MeasureCapacitanceSlotSensors_V3(
                         snsIndex = context->ptrScanSlots[scanSlotIndexValid].snsId;
                         Cy_CapSense_InitActivePtr(curChIndex, wdIndex, snsIndex, context);
                     }
+                }
+                if (CY_CAPSENSE_BIST_BAD_CONFIG_E != result)
+                {
+                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+                        /* Skip Cp measurement for slots containing widgets using external Cref */
+                        wdIndex = context->ptrScanSlots[slotId].wdId;
+                        if ((CY_CAPSENSE_SLOT_SHIELD_ONLY > wdIndex) &&
+                            (CY_CAPSENSE_CREF_SOURCE_EXTERNAL == context->ptrWdConfig[wdIndex].cRefSource))
+                        {
+                            result = CY_CAPSENSE_BIST_BAD_CONFIG_E;
+                        }
+                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
                 }
                 if (CY_CAPSENSE_BIST_BAD_CONFIG_E != result)
                 {
@@ -3012,6 +3066,21 @@ static void Cy_CapSense_BistGenerateBaseConfig(
             }
         #endif /* ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_EN) &&\
                    (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_SHIELD_EN)) */
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+            if (NULL != context->ptrExtCrefPinConfig)
+            {
+                if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                {
+                    cswFuncMode |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                }
+                if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                {
+                    cswFuncMode |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                }
+            }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
         ptrBaseCfg->CSW_CTL = cswFuncMode;
     #endif /* (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD) */
     /* Check for modClk divider value */
@@ -3052,7 +3121,7 @@ static void Cy_CapSense_BistGenerateBaseConfig(
         {
             ptrBaseCfg->INIT_CTL1 |= (uint32_t)context->ptrBistContext->eltdCapNumCoarseInitChargeCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_RAIL_CYCLES_Pos;
             ptrBaseCfg->INIT_CTL1 |= (uint32_t)context->ptrBistContext->eltdCapNumCoarseInitSettleCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_SHORT_CYCLES_Pos;
-            ptrBaseCfg->INIT_CTL3 |= CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
+            ptrBaseCfg->INIT_CTL3 |= (uint32_t)CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
         }
     #else
         /* PSOC4-HVMS-128K Devices */
@@ -3061,7 +3130,7 @@ static void Cy_CapSense_BistGenerateBaseConfig(
             /* First Cmod pair in use. Clears second pair */
             ptrBaseCfg->INIT_CTL1 |= (uint32_t)context->ptrBistContext->eltdCapNumCoarseInitChargeCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_RAIL_CYCLES_Pos;
             ptrBaseCfg->INIT_CTL1 |= (uint32_t)context->ptrBistContext->eltdCapNumCoarseInitSettleCycles << MSC_INIT_CTL1_NUM_INIT_CMOD_12_SHORT_CYCLES_Pos;
-            ptrBaseCfg->INIT_CTL3 |= CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
+            ptrBaseCfg->INIT_CTL3 |= (uint32_t)CY_CAPSENSE_CMOD12_PAIR_SELECTION << MSC_INIT_CTL3_CMOD_SEL_Pos;
         }
         else 
         {
@@ -3119,7 +3188,9 @@ static void Cy_CapSense_BistGenerateSensorConfig(
         uint32_t i;
         const cy_stc_capsense_electrode_config_t * ptrEltdCfg;
         uint32_t padMask = 0u;
-        uint32_t mode = 0u;
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
+            uint32_t mode = 0u;
+        #endif
         uint32_t cswFuncNum;
         uint32_t slotStcWdgtIdx;
         if (CY_CAPSENSE_BIST_CAP_SLOT_SCAN == context->ptrBistContext->eltdCapScanMode)
@@ -3167,7 +3238,8 @@ static void Cy_CapSense_BistGenerateSensorConfig(
     {
         ptrSensorCfg[CY_CAPSENSE_SNS_CTL_INDEX] |= (1u << MSC_SNS_CTL_SENSE_MODE_SEL_Pos);
 
-        #if (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD)
+        #if ((CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD) && \
+             (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE))
             mode = 1u;
         #endif
     }
@@ -3196,6 +3268,7 @@ static void Cy_CapSense_BistGenerateSensorConfig(
         {
             cswFuncNum = CY_CAPSENSE_CTRLMUX_PIN_STATE_SHIELD;
         }
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE)
         else if (CY_CAPSENSE_BIST_IO_VDDA2_E == context->ptrBistContext->currentISC)
         {
             cswFuncNum = CY_CAPSENSE_CTRLMUX_PIN_STATE_VDDA2;
@@ -3204,12 +3277,33 @@ static void Cy_CapSense_BistGenerateSensorConfig(
             context->ptrCommonConfig->ptrChConfig[chIndex].ptrHwBase->MODE[mode].SW_SEL_SH =
                                                                 CY_CAPSENSE_FW_CSX_VDDA2_CTLMUX_MODE_SW_SEL_SH_VALUE;
         }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_DISABLE) */
         else
         {
             /* Do nothing */
         }
         /* Set the control mux switch registers for inactive pins */
         Cy_CapSense_CalculateMaskRegisters(padMask, cswFuncNum, ptrSensorCfg);
+
+        #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+            /* Set inactive ext cref pads to HIGH_Z to disconnect from sense bus */
+            if (NULL != context->ptrExtCrefPinConfig)
+            {
+                padMask = 0u;
+                if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].chId)
+                {
+                    padMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].padNumber);
+                }
+                if ((chIndex + context->ptrCommonConfig->channelOffset) ==
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].chId)
+                {
+                    padMask |= (uint32_t)(0x01uL << (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].padNumber);
+                }
+                Cy_CapSense_CalculateMaskRegisters(padMask, CY_CAPSENSE_CTRLMUX_PIN_STATE_HIGH_Z, ptrSensorCfg);
+            }
+        #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
+
         /* Check for active electrodes */
         if (0u == ((1u << (chIndex + context->ptrCommonConfig->channelOffset)) &
                     context->ptrBistContext->skipChannelMask))
@@ -3727,6 +3821,23 @@ void Cy_CapSense_BistDisableMode(cy_stc_capsense_context_t * context)
         Cy_CapSense_BistSwitchAllShieldPinState(CY_CAPSENSE_BIST_IO_STRONG_E, context);
     #endif
     Cy_CapSense_BistSwitchAllExternalCapPinState(CY_CAPSENSE_BIST_IO_STRONG_E, context);
+    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
+        if (NULL != context->ptrExtCrefPinConfig)
+        {
+            Cy_CapSense_SsConfigPinRegisters(
+                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
+                CY_CAPSENSE_DM_GPIO_STRONG_IN_OFF, CY_CAPSENSE_HSIOM_SEL_GPIO);
+            Cy_GPIO_Clr(context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber);
+            Cy_CapSense_SsConfigPinRegisters(
+                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
+                CY_CAPSENSE_DM_GPIO_STRONG_IN_OFF, CY_CAPSENSE_HSIOM_SEL_GPIO);
+            Cy_GPIO_Clr(context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber);
+        }
+    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 
     context->ptrBistContext->hwConfig = CY_CAPSENSE_BIST_HW_UNDEFINED_E;
     context->ptrBistContext->currentISC = CY_CAPSENSE_BIST_IO_UNDEFINED_E;
