@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_centroid.c
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the source code for the centroid calculation methods
@@ -59,6 +59,11 @@
 #define CY_CAPSENSE_CSX_TOUCHPAD_CENTROID_CENTER        (1u)
 #define CY_CAPSENSE_CSX_TOUCHPAD_CENTROID_NEXT          (2u)
 #define CY_CAPSENSE_LINEAR_SLIDER_MIN_SNS_COUNT         (2u)
+
+/* Max position-filter history entries per Linear Slider touch (median 2 +
+ * IIR 1 + adaptive IIR 1 + average 1 + jitter 1), used when moving filter
+ * history between touch slots in Cy_CapSense_DpCentroidLinear(). */
+#define CY_CAPSENSE_SLIDER_ID_MAX_FILTER_BLOCK          (6u)
 
 /* Minimum valid age */
 #define CY_CAPSENSE_CSX_TOUCHPAD_AGE_START              (0x0100u)
@@ -168,9 +173,12 @@ void Cy_CapSense_DpCentroidDiplex(
                 cy_stc_capsense_touch_t * newTouch,
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
+    uint16_t diffLocal;
     uint32_t sum;
     uint32_t diffM;
     uint32_t diffP;
+    uint32_t diffCenter;
+    uint32_t zeroSum;
     uint32_t snsIndex;
     const cy_stc_capsense_sensor_context_t * ptrSnsCxt;
     const uint8_t * ptrDpxTable;
@@ -180,6 +188,7 @@ void Cy_CapSense_DpCentroidDiplex(
     uint32_t maxDiff = 0u;
     uint32_t maxIndex = CY_CAPSENSE_NO_LOCAL_MAX;
     uint32_t threshold = ptrWdConfig->ptrWdContext->fingerTh;
+    uint32_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
     int32_t numerator = 0;
     int32_t denominator = 0;
     uint32_t multiplier;
@@ -206,11 +215,30 @@ void Cy_CapSense_DpCentroidDiplex(
         /* Potential maximum */
         if (maxDiff == ptrSnsCxt[ptrDpxTable[snsIndex]].diff)
         {
-            /* Get sum of differences around maximum */
+            /* Diplex-specific threshold gate: uses original diff values before the
+             * calcTh correction below overwrites diffM/diffP */
             diffM = (snsIndex > 0u) ? ptrSnsCxt[ptrDpxTable[snsIndex - 1u]].diff : 0u;
             diffP = (snsIndex < ((snsCount << 1u) - 1u)) ? ptrSnsCxt[ptrDpxTable[snsIndex + 1u]].diff : 0u;
-            sum = ptrSnsCxt[ptrDpxTable[snsIndex]].diff + diffM + diffP;
-            if ((diffM < threshold) && (diffP < threshold))
+            zeroSum = ((diffM < threshold) && (diffP < threshold)) ? 1u : 0u;
+
+            /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+             * before the centroid calculation */
+            diffLocal = (snsIndex > 0u) ?
+                ((ptrSnsCxt[ptrDpxTable[snsIndex - 1u]].raw > ptrSnsCxt[ptrDpxTable[snsIndex - 1u]].bsln) ?
+                (uint16_t)(ptrSnsCxt[ptrDpxTable[snsIndex - 1u]].raw - ptrSnsCxt[ptrDpxTable[snsIndex - 1u]].bsln) : (uint16_t)0u) : (uint16_t)0u;
+            diffM = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+            diffLocal = (snsIndex < ((snsCount << 1u) - 1u)) ?
+                ((ptrSnsCxt[ptrDpxTable[snsIndex + 1u]].raw > ptrSnsCxt[ptrDpxTable[snsIndex + 1u]].bsln) ?
+                (uint16_t)(ptrSnsCxt[ptrDpxTable[snsIndex + 1u]].raw - ptrSnsCxt[ptrDpxTable[snsIndex + 1u]].bsln) : (uint16_t)0u) : (uint16_t)0u;
+            diffP = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+            diffLocal = (ptrSnsCxt[ptrDpxTable[snsIndex]].raw > ptrSnsCxt[ptrDpxTable[snsIndex]].bsln) ?
+                (uint16_t)(ptrSnsCxt[ptrDpxTable[snsIndex]].raw - ptrSnsCxt[ptrDpxTable[snsIndex]].bsln) : (uint16_t)0u;
+            diffCenter = (ptrSnsCxt[ptrDpxTable[snsIndex]].diff > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+            sum = diffCenter + diffM + diffP;
+            if (1u == zeroSum)
             {
                 sum = 0u;
             }
@@ -273,8 +301,17 @@ void Cy_CapSense_DpCentroidDiplex(
 * 4. Calculates the touch position using a three-sensor centroid for a normal
 *    finger or a weighted centroid across the entire touch zone for a fat finger.
 *
-* This function does not detect two or more touches.
-* 
+* When the advanced (5x) centroid algorithm is enabled, this function can
+* report up to CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED simultaneous touches
+* (one per detected peak). If the widget has gestures enabled, the number of
+* reported touches is capped to what the configured gestures expect (1 for
+* one-finger-only gestures, 2 if any two-finger gesture is enabled), keeping
+* the strongest touches and dropping the weakest ones.
+*
+* Each reported touch is also assigned a .id (matched to the closest touch
+* from the previous scan by position) so it keeps the same ID for as long as
+* it stays on the slider, regardless of other touches being added or removed.
+*
 * \param newTouch
 * The pointer to the touch structure where the found position is stored.
 *
@@ -287,22 +324,54 @@ void Cy_CapSense_DpCentroidLinear(
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
     #if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
-        /* Improved slider centroid algorithm variables. */
         cy_capsense_advanced_slider_t advSlider = {0};
         uint16_t touchZoneWidth;
         uint8_t idxPeak;
         uint16_t pos = 0u;
         uint16_t fatFingerTh;
         uint16_t largeObjTh;
+        uint8_t outIdx;
+        uint32_t aggregateFingerType;
+        uint32_t peakLimit;
+        uint8_t fingerTypeDetectionActive;
+        uint8_t gestureTouchCap;
+        uint8_t maxTouchCap;
+        uint8_t peakExcluded[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED];
+        uint8_t idxWeakest;
+        uint8_t idxExclude;
         uint32_t lastFingerType = (ptrWdConfig->ptrWdContext->status & CY_CAPSENSE_WD_FINGER_TYPE_MASK) >> CY_CAPSENSE_WD_FINGER_TYPE_POS;
 
+        #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_POSITION_FILTER_EN)
+            uint32_t oldSlotForNewTouch[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED];
+            uint32_t filterSize;
+            cy_stc_capsense_position_t oldFilterHistory[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED *
+                                                          CY_CAPSENSE_SLIDER_ID_MAX_FILTER_BLOCK];
+            uint32_t idxElem;
+            uint32_t elemCount;
+            uint32_t oldNumForFilter;
+        #endif
+        const cy_stc_capsense_position_t * ptrOldPosition;
+        uint32_t oldNum;
+        uint8_t oldMatched[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED] = {0u};
+        uint8_t idUsed[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED] = {0u};
+        uint32_t matchedOldSlot[CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED];
+        uint32_t maxJump;
+        uint32_t idxNew;
+        uint32_t idxOldCandidate;
+        uint32_t idxOldSel;
+        uint32_t oldId;
+        uint32_t diff;
+        uint32_t diffBest;
+        uint32_t newId;
+
     #else
-        /* Legacy three-sensor centroid algorithm variables. */
+        uint16_t diffLocal;
         uint32_t snsIndex = 0u;
         uint32_t snsCount = ptrWdConfig->numSns;
 
         uint32_t diffM;
         uint32_t diffP;
+        uint32_t diffCenter;
         uint32_t sum = 0u;
         uint32_t maxSum = 0u;
         uint32_t maxDiff = 0u;
@@ -312,6 +381,7 @@ void Cy_CapSense_DpCentroidLinear(
         int32_t denominator = 0;
         uint32_t multiplier;
         uint32_t offset;
+        uint32_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
     #endif
 
     #if (CY_CAPSENSE_SLIDER_CENTROID_5X_EN)
@@ -366,51 +436,291 @@ void Cy_CapSense_DpCentroidLinear(
             }
             else
             {
-                /* Determine touch object type. */
-                for (idxPeak = advSlider.peakNum; idxPeak-- != 0u;)
+                /* Determine touch object type and calculate position for each detected peak. */
+                outIdx = 0u;
+                aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_NONE;
+                peakLimit = advSlider.peakNum;
+                gestureTouchCap = (uint8_t)advSlider.peakNum;
+
+                for (idxPeak = 0u; idxPeak < advSlider.peakNum; idxPeak++)
                 {
-                    touchZoneWidth = advSlider.lastZoneIdx[idxPeak] - advSlider.firstZoneIdx[idxPeak] + 1u;
-                    
-                    /* Check if touch is large object. */
-                    if (touchZoneWidth >= largeObjTh)
+                    peakExcluded[idxPeak] = 0u;
+                }
+
+                #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_EN)
+                    if ((NULL != ptrWdConfig->ptrGestureConfig) &&
+                        (0u != (ptrWdConfig->ptrGestureConfig->gestureEnableMask & CY_CAPSENSE_GESTURE_ALL_GESTURES_MASK)))
                     {
-                        if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK))
+                        gestureTouchCap = 1u;
+                        if (0u != (ptrWdConfig->ptrGestureConfig->gestureEnableMask &
+                                   (CY_CAPSENSE_GESTURE_TWO_FNGR_SINGLE_CLICK_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_DOUBLE_CLICK_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_LONG_PRESS_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_SCROLL_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_FLICK_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_EDGE_SWIPE_MASK |
+                                    CY_CAPSENSE_GESTURE_TWO_FNGR_ZOOM_MASK)))
                         {
-                            /* Feature is disabled, report finger type normal and calculate position as fat finger */
-                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                            gestureTouchCap = 2u;
+                        }
+                    }
+                #endif
+
+                maxTouchCap = (uint8_t)(ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_NUMBER_MASK);
+
+                if ((0u == maxTouchCap) || (maxTouchCap > CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED))
+                {
+                    maxTouchCap = CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED;
+                }
+                if (gestureTouchCap > maxTouchCap)
+                {
+                    gestureTouchCap = maxTouchCap;
+                }
+
+                if (advSlider.peakNum > gestureTouchCap)
+                {
+                    /* Exclude the weakest peaks (lowest diff) one at a time until only
+                     * gestureTouchCap strongest touches remain. */
+                    for (idxExclude = gestureTouchCap; idxExclude < advSlider.peakNum; idxExclude++)
+                    {
+                        idxWeakest = 0u;
+                        for (idxPeak = 0u; idxPeak < advSlider.peakNum; idxPeak++)
+                        {
+                            if (0u == peakExcluded[idxPeak])
+                            {
+                                idxWeakest = idxPeak;
+                            }
+                        }
+                        for (idxPeak = 0u; idxPeak < advSlider.peakNum; idxPeak++)
+                        {
+                            if ((0u == peakExcluded[idxPeak]) &&
+                                (ptrWdConfig->ptrSnsContext[advSlider.peakIdx[idxPeak]].diff <
+                                 ptrWdConfig->ptrSnsContext[advSlider.peakIdx[idxWeakest]].diff))
+                            {
+                                idxWeakest = idxPeak;
+                            }
+                        }
+                        peakExcluded[idxWeakest] = 1u;
+                    }
+                    peakLimit = gestureTouchCap;
+                }
+
+                fingerTypeDetectionActive = 0u;
+                if ((0u != (ptrWdConfig->centroidConfig & CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK)) &&
+                    (1u >= peakLimit))
+                {
+                    fingerTypeDetectionActive = 1u;
+                }
+
+                for (idxPeak = 0u; idxPeak < advSlider.peakNum; idxPeak++)
+                {
+                    if (0u == peakExcluded[idxPeak])
+                    {
+                        touchZoneWidth = advSlider.lastZoneIdx[idxPeak] - advSlider.firstZoneIdx[idxPeak] + 1u;
+
+                        /* Check if touch is large object. */
+                        if (touchZoneWidth >= largeObjTh)
+                        {
+                            if (0u == fingerTypeDetectionActive)
+                            {
+                                /* Feature is disabled (or multiple touches make the status ambiguous),
+                                 * report finger type normal and calculate position as fat finger */
+                                if (aggregateFingerType < CY_CAPSENSE_FINGER_TYPE_NORMAL)
+                                {
+                                    aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_NORMAL;
+                                }
+                                pos = Cy_Capsense_SliderCalculatePositionFatFinger(idxPeak, &advSlider, ptrWdConfig);
+                                newTouch->ptrPosition[outIdx].x = pos;
+                                outIdx++;
+                            }
+                            else
+                            {
+                                /* Reject this peak as an unwanted large object, no position is reported for it. */
+                                if (aggregateFingerType < CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT)
+                                {
+                                    aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT;
+                                }
+                            }
+                        }
+                        /* Check if touch is fat finger. */
+                        else if (touchZoneWidth >= fatFingerTh)
+                        {
                             pos = Cy_Capsense_SliderCalculatePositionFatFinger(idxPeak, &advSlider, ptrWdConfig);
+
+                            if (0u == fingerTypeDetectionActive)
+                            {
+                                /* Feature is disabled (or multiple touches make the status ambiguous),
+                                 * report finger type normal */
+                                if (aggregateFingerType < CY_CAPSENSE_FINGER_TYPE_NORMAL)
+                                {
+                                    aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_NORMAL;
+                                }
+                            }
+                            else
+                            {
+                                if (aggregateFingerType < CY_CAPSENSE_FINGER_TYPE_FAT)
+                                {
+                                    aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_FAT;
+                                }
+                            }
+                            newTouch->ptrPosition[outIdx].x = pos;
+                            outIdx++;
                         }
+                        /* Touch is normal finger. */
                         else
                         {
-                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_LARGE_OBJECT << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                            if (aggregateFingerType < CY_CAPSENSE_FINGER_TYPE_NORMAL)
+                            {
+                                aggregateFingerType = CY_CAPSENSE_FINGER_TYPE_NORMAL;
+                            }
+                            pos = Cy_Capsense_SliderCalculatePositionNormalFinger(idxPeak, &advSlider, ptrWdConfig);
+                            newTouch->ptrPosition[outIdx].x = pos;
+                            outIdx++;
                         }
                     }
-                    /* Check if touch is fat finger. */
-                    else if (touchZoneWidth >= fatFingerTh)
+                }
+
+                /* Report the dominant (worst-case) finger type detected across all peaks in this scan. */
+                ptrWdConfig->ptrWdContext->status |= (aggregateFingerType << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+
+                /* Report a number of positions equal to a number of peaks that produced a valid position
+                 * (bounded by CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED, which matches
+                 * CY_CAPSENSE_POSITION_ONE/TWO/THREE numeric values).
+                 */
+                newTouch->numPosition = outIdx;
+
+                ptrOldPosition = ptrWdConfig->ptrWdContext->wdTouch.ptrPosition;
+                oldNum = ptrWdConfig->ptrWdContext->wdTouch.numPosition;
+                maxJump = ((uint32_t)ptrWdConfig->xResolution + 1u) / 4u;
+
+                if (oldNum > CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED)
+                {
+                    /* CY_CAPSENSE_POSITION_MULTIPLE or any other unexpected value: nothing valid to match against. */
+                    oldNum = 0u;
+                }
+
+                /* Pass 1: match each new touch to its nearest unmatched old touch
+                 * (by position), without assigning IDs yet. This only records the
+                 * match; it must not let a brand-new touch claim an ID before a
+                 * continuing (matched) touch has had a chance to reclaim its own. */
+                for (idxNew = 0u; idxNew < outIdx; idxNew++)
+                {
+                    idxOldSel = oldNum;
+                    diffBest = 0xFFFFu;
+
+                    for (idxOldCandidate = 0u; idxOldCandidate < oldNum; idxOldCandidate++)
                     {
-                        pos = Cy_Capsense_SliderCalculatePositionFatFinger(idxPeak, &advSlider, ptrWdConfig);
-                        
-                        if (0u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_FINGER_TYPE_DETECTION_MASK))
+                        if (0u == oldMatched[idxOldCandidate])
                         {
-                            /* Feature is disabled, report finger type normal */
-                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
+                            diff = (newTouch->ptrPosition[idxNew].x > ptrOldPosition[idxOldCandidate].x) ?
+                                    (uint32_t)(newTouch->ptrPosition[idxNew].x - ptrOldPosition[idxOldCandidate].x) :
+                                    (uint32_t)(ptrOldPosition[idxOldCandidate].x - newTouch->ptrPosition[idxNew].x);
+
+                            if ((diff < diffBest) && (diff <= maxJump))
+                            {
+                                diffBest = diff;
+                                idxOldSel = idxOldCandidate;
+                            }
                         }
-                        else
-                        {
-                            ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_FAT << CY_CAPSENSE_WD_FINGER_TYPE_POS);
-                        }
-                        newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
-                    }
-                    /* Touch is normal finger. */
-                    else
-                    {
-                        ptrWdConfig->ptrWdContext->status |= ((uint32_t)CY_CAPSENSE_FINGER_TYPE_NORMAL << CY_CAPSENSE_WD_FINGER_TYPE_POS);
-                        pos = Cy_Capsense_SliderCalculatePositionNormalFinger(idxPeak, &advSlider, ptrWdConfig);
-                        newTouch->numPosition = CY_CAPSENSE_POSITION_ONE;
                     }
 
-                    newTouch->ptrPosition[0u].x = pos;
+                    #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_POSITION_FILTER_EN)
+                        oldSlotForNewTouch[idxNew] = idxOldSel;
+                    #endif
+
+                    matchedOldSlot[idxNew] = idxOldSel;
+                    if (idxOldSel < oldNum)
+                    {
+                        oldMatched[idxOldSel] = 1u;
+                    }
                 }
+
+                /* Pass 2: continuing touches reclaim their own previous ID first,
+                 * so a new touch (pass 3) can never steal an ID that is still in use. */
+                for (idxNew = 0u; idxNew < outIdx; idxNew++)
+                {
+                    idxOldSel = matchedOldSlot[idxNew];
+                    if (idxOldSel < oldNum)
+                    {
+                        oldId = ptrOldPosition[idxOldSel].id;
+                        if (oldId >= CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED)
+                        {
+                            oldId = 0u;
+                        }
+                        newTouch->ptrPosition[idxNew].id = (uint16_t)oldId;
+                        idUsed[oldId] = 1u;
+                    }
+                }
+
+                /* Pass 3: brand-new (unmatched) touches get the lowest ID not
+                 * already claimed by a continuing touch above. */
+                for (idxNew = 0u; idxNew < outIdx; idxNew++)
+                {
+                    if (!(matchedOldSlot[idxNew] < oldNum))
+                    {
+                        newId = 0u;
+                        while ((newId < CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED) && (0u != idUsed[newId]))
+                        {
+                            newId++;
+                        }
+                        newTouch->ptrPosition[idxNew].id = (uint16_t)newId;
+                        idUsed[newId] = 1u;
+                    }
+                }
+
+                #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_POSITION_FILTER_EN)
+                    /* Carry each touch's position-filter history to the slot it occupies this
+                     * scan (matching the ID assignment above), instead of resetting it whenever
+                     * the touch count changes: a touch that stays keeps its filter running
+                     * uninterrupted, only a genuinely new touch gets a cold filter start.
+                     */
+                    if (0u != (ptrWdConfig->posFilterConfig & CY_CAPSENSE_POSITION_FILTERS_MASK))
+                    {
+                        filterSize = (ptrWdConfig->posFilterConfig & CY_CAPSENSE_POSITION_FILTERS_SIZE_MASK) >>
+                                     CY_CAPSENSE_POSITION_FILTERS_SIZE_OFFSET;
+                        oldNumForFilter = ptrWdConfig->ptrPosFilterHistory->numPosition;
+
+                        if (filterSize > CY_CAPSENSE_SLIDER_ID_MAX_FILTER_BLOCK)
+                        {
+                            filterSize = CY_CAPSENSE_SLIDER_ID_MAX_FILTER_BLOCK;
+                        }
+                        if (oldNumForFilter > CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED)
+                        {
+                            oldNumForFilter = 0u;
+                        }
+
+                        /* Snapshot the old history (by old slot) before it gets overwritten below. */
+                        elemCount = filterSize * CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED;
+                        for (idxElem = 0u; idxElem < elemCount; idxElem++)
+                        {
+                            oldFilterHistory[idxElem] = ptrWdConfig->ptrPosFilterHistory->ptrPosition[idxElem];
+                        }
+
+                        for (idxNew = 0u; idxNew < outIdx; idxNew++)
+                        {
+                            idxOldSel = oldSlotForNewTouch[idxNew];
+
+                            if (idxOldSel < oldNumForFilter)
+                            {
+                                /* Existing touch: carry its filter history to the new slot. */
+                                for (idxElem = 0u; idxElem < filterSize; idxElem++)
+                                {
+                                    ptrWdConfig->ptrPosFilterHistory->ptrPosition[(idxNew * filterSize) + idxElem] =
+                                        oldFilterHistory[(idxOldSel * filterSize) + idxElem];
+                                }
+                            }
+                            else
+                            {
+                                /* New touch: cold-start its filter history only (not the others). */
+                                Cy_CapSense_InitPositionFilters(ptrWdConfig->posFilterConfig,
+                                                                 &newTouch->ptrPosition[idxNew],
+                                                                 &ptrWdConfig->ptrPosFilterHistory->ptrPosition[idxNew * filterSize]);
+                            }
+                        }
+                    }
+
+                    ptrWdConfig->ptrPosFilterHistory->numPosition = (uint8_t)newTouch->numPosition;
+                #endif
             }
         }
     #else
@@ -442,10 +752,18 @@ void Cy_CapSense_DpCentroidLinear(
                     /* Potential maximum */
                     if (maxDiff == ptrSnsCxt->diff)
                     {
-                        /* Get sum of differences around maximum */
-                        diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : 0u;
-                        diffP = (snsIndex < (snsCount - 1u)) ? (ptrSnsCxt + 1u)->diff : 0u;
-                        sum = ptrSnsCxt->diff + diffM + diffP;
+                        /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+                         * before the centroid calculation */
+                        diffLocal = ((ptrSnsCxt - 1u)->raw > (ptrSnsCxt - 1u)->bsln) ? (uint16_t)((ptrSnsCxt - 1u)->raw - (ptrSnsCxt - 1u)->bsln) : (uint16_t)0u;
+                        diffLocal = (snsIndex > 0u) ? diffLocal : 0u;
+                        diffM = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                        diffLocal = ((ptrSnsCxt + 1u)->raw > (ptrSnsCxt + 1u)->bsln) ? (uint16_t)((ptrSnsCxt + 1u)->raw - (ptrSnsCxt + 1u)->bsln) : (uint16_t)0u;
+                        diffLocal = (snsIndex < (snsCount - 1u)) ? diffLocal : 0u;
+                        diffP = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                        diffLocal = (ptrSnsCxt->raw > ptrSnsCxt->bsln) ? (uint16_t)(ptrSnsCxt->raw - ptrSnsCxt->bsln) : (uint16_t)0u;
+                        diffCenter = (ptrSnsCxt->diff > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+                        sum = diffCenter + diffM + diffP;
                         if (maxSum < sum)
                         {
                             /* New maximum */
@@ -520,9 +838,11 @@ void Cy_CapSense_DpCentroidRadial(
                 cy_stc_capsense_touch_t * newTouch,
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
+    uint16_t diffLocal;
     uint32_t snsIndex = 0u;
     uint32_t snsCount = ptrWdConfig->numSns;
     
+    uint32_t diffCenter;
     uint32_t diffM;
     uint32_t diffP;
     uint32_t sum = 0u;
@@ -530,9 +850,12 @@ void Cy_CapSense_DpCentroidRadial(
     uint32_t maxDiff = 0u;
     uint32_t maxIndex = CY_CAPSENSE_NO_LOCAL_MAX;
     const cy_stc_capsense_sensor_context_t * ptrSnsCxt;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCxtM;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCxtP;
     int32_t numerator = 0;
     int32_t denominator = 0;
     uint32_t multiplier;
+    uint32_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
     
     if (1u == (ptrWdConfig->centroidConfig & CY_CAPSENSE_CENTROID_NUMBER_MASK))
     {
@@ -554,10 +877,20 @@ void Cy_CapSense_DpCentroidRadial(
             /* Potential maximum */
             if (maxDiff == ptrSnsCxt->diff)
             {
-                /* Get sum of differences around maximum */
-                diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : ptrWdConfig->ptrSnsContext[snsCount - 1u].diff;
-                diffP = (snsIndex < (snsCount - 1u)) ? (ptrSnsCxt + 1u)->diff : ptrWdConfig->ptrSnsContext[0u].diff;
-                sum = ptrSnsCxt->diff + diffM + diffP;
+                /* Get neighbor sensors */
+                ptrSnsCxtM = (snsIndex > 0u) ? (ptrSnsCxt - 1u) : &ptrWdConfig->ptrSnsContext[snsCount - 1u];
+                ptrSnsCxtP = (snsIndex < (snsCount - 1u)) ? (ptrSnsCxt + 1u) : &ptrWdConfig->ptrSnsContext[0u];
+
+                /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+                 * before the centroid calculation */
+                diffLocal = (ptrSnsCxtM->raw > ptrSnsCxtM->bsln) ? (uint16_t)(ptrSnsCxtM->raw - ptrSnsCxtM->bsln) : (uint16_t)0u;
+                diffM = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                diffLocal = (ptrSnsCxtP->raw > ptrSnsCxtP->bsln) ? (uint16_t)(ptrSnsCxtP->raw - ptrSnsCxtP->bsln) : (uint16_t)0u;
+                diffP = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                diffLocal = (ptrSnsCxt->raw > ptrSnsCxt->bsln) ? (uint16_t)(ptrSnsCxt->raw - ptrSnsCxt->bsln) : (uint16_t)0u;
+                diffCenter = (ptrSnsCxt->diff > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+                sum = diffCenter + diffM + diffP;
                 if (maxSum < sum)
                 {
                     /* New maximum */
@@ -623,11 +956,13 @@ void Cy_CapSense_DpCentroidTouchpad(
                 cy_stc_capsense_touch_t * newTouch,
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
+    uint16_t diffLocal;
     uint32_t snsIndex = 0u;
     uint32_t snsCount = ptrWdConfig->numSns;
     uint32_t colCount = ptrWdConfig->numCols;
     uint32_t rowCount = ptrWdConfig->numRows;
 
+    uint32_t diffCenter;
     uint32_t diffM;
     uint32_t diffP;
     uint32_t sum = 0u;
@@ -635,10 +970,13 @@ void Cy_CapSense_DpCentroidTouchpad(
     uint32_t maxDiff = 0u;
     uint32_t maxIndex = CY_CAPSENSE_NO_LOCAL_MAX;
     const cy_stc_capsense_sensor_context_t * ptrSnsCxt;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCxtM;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCxtP;
     int32_t numerator = 0;
     int32_t denominator = 0;
     uint32_t multiplier;
     uint32_t offset;
+    uint32_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
 
     if (CY_CAPSENSE_TOUCHPAD_MIN_SNS_NUMBER > colCount)
     {
@@ -675,10 +1013,22 @@ void Cy_CapSense_DpCentroidTouchpad(
             /* Potential maximum */
             if (maxDiff == ptrSnsCxt->diff)
             {
-                /* Get sum of differences around maximum */
-                diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : 0u;
-                diffP = (snsIndex < (colCount - 1u)) ? (ptrSnsCxt + 1u)->diff : 0u;
-                sum = ptrSnsCxt->diff + diffM + diffP;
+                /* Get neighbor sensors */
+                ptrSnsCxtM = (snsIndex > 0u) ? (ptrSnsCxt - 1u) : ptrSnsCxt;
+                ptrSnsCxtP = (snsIndex < (colCount - 1u)) ? (ptrSnsCxt + 1u) : ptrSnsCxt;
+
+                /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+                 * before the centroid calculation */
+                diffLocal = (snsIndex > 0u) ?
+                    ((ptrSnsCxtM->raw > ptrSnsCxtM->bsln) ? (uint16_t)(ptrSnsCxtM->raw - ptrSnsCxtM->bsln) : (uint16_t)0u) : (uint16_t)0u;
+                diffM = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                diffLocal = (snsIndex < (colCount - 1u)) ?
+                    ((ptrSnsCxtP->raw > ptrSnsCxtP->bsln) ? (uint16_t)(ptrSnsCxtP->raw - ptrSnsCxtP->bsln) : (uint16_t)0u) : (uint16_t)0u;
+                diffP = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                diffLocal = (ptrSnsCxt->raw > ptrSnsCxt->bsln) ? (uint16_t)(ptrSnsCxt->raw - ptrSnsCxt->bsln) : (uint16_t)0u;
+                diffCenter = (ptrSnsCxt->diff > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+                sum = diffCenter + diffM + diffP;
                 /* Check whether this sum is maximum sum */
                 if (maxSum < sum)
                 {
@@ -744,10 +1094,22 @@ void Cy_CapSense_DpCentroidTouchpad(
                 /* Potential maximum */
                 if (maxDiff == ptrSnsCxt->diff)
                 {
-                    /* Get sum of differences around maximum */
-                    diffM = (snsIndex > 0u) ? (ptrSnsCxt - 1u)->diff : 0u;
-                    diffP = (snsIndex < (rowCount - 1u)) ? (ptrSnsCxt + 1u)->diff : 0u;
-                    sum = ptrSnsCxt->diff + diffM + diffP;
+                    /* Get neighbor sensors */
+                    ptrSnsCxtM = (snsIndex > 0u) ? (ptrSnsCxt - 1u) : ptrSnsCxt;
+                    ptrSnsCxtP = (snsIndex < (rowCount - 1u)) ? (ptrSnsCxt + 1u) : ptrSnsCxt;
+
+                    /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+                     * before the centroid calculation */
+                    diffLocal = (snsIndex > 0u) ?
+                        ((ptrSnsCxtM->raw > ptrSnsCxtM->bsln) ? (uint16_t)(ptrSnsCxtM->raw - ptrSnsCxtM->bsln) : (uint16_t)0u) : (uint16_t)0u;
+                    diffM = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                    diffLocal = (snsIndex < (rowCount - 1u)) ?
+                        ((ptrSnsCxtP->raw > ptrSnsCxtP->bsln) ? (uint16_t)(ptrSnsCxtP->raw - ptrSnsCxtP->bsln) : (uint16_t)0u) : (uint16_t)0u;
+                    diffP = (diffLocal > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+                    diffLocal = (ptrSnsCxt->raw > ptrSnsCxt->bsln) ? (uint16_t)(ptrSnsCxt->raw - ptrSnsCxt->bsln) : (uint16_t)0u;
+                    diffCenter = (ptrSnsCxt->diff > calcThreshold) ? (diffLocal - calcThreshold) : 0u;
+
+                    sum = diffCenter + diffM + diffP;
                     /* Check if this sum is maximum sum */
                     if (maxSum < sum)
                     {
@@ -1041,14 +1403,17 @@ void Cy_CapSense_DpCalcTouchPadCentroid(
                 const cy_stc_capsense_widget_config_t * ptrWdConfig)
 {
     const cy_stc_capsense_sensor_context_t * ptrSnsCxt =  ptrWdConfig->ptrSnsContext;
+    const cy_stc_capsense_sensor_context_t * ptrSnsCxtCell;
     uint8_t number;
     uint8_t i;
     uint8_t j;
     uint32_t lastRx = (uint32_t)ptrWdConfig->numCols - 1u;
     uint32_t lastTx = (uint32_t)ptrWdConfig->numRows - 1u;
     uint16_t centroid[3u][3u];
-    int32_t weightedSumX;
-    int32_t weightedSumY;
+    uint16_t diffLocal;
+    uint32_t calcThreshold = ptrWdConfig->ptrWdContext->calcTh;
+    int64_t weightedSumX;
+    int64_t weightedSumY;
     uint32_t totalSum;
     uint32_t multiplierX;
     uint32_t offsetX;
@@ -1098,7 +1463,11 @@ void Cy_CapSense_DpCalcTouchPadCentroid(
                     }
                     else
                     {
-                        centroid[j][i] = (uint16_t)(ptrSnsCxt + (((i - 1u) * ptrWdConfig->numRows) + (j - 1u)))->diff; //MISRA?
+                        /* Recalculate diff as raw - bsln and subtract calcTh to remove baseline noise
+                         * before the 3x3 centroid calculation */
+                        ptrSnsCxtCell = ptrSnsCxt + (((i - 1u) * ptrWdConfig->numRows) + (j - 1u));
+                        diffLocal = (ptrSnsCxtCell->raw > ptrSnsCxtCell->bsln) ? (uint16_t)(ptrSnsCxtCell->raw - ptrSnsCxtCell->bsln) : (uint16_t)0u;
+                        centroid[j][i] = (ptrSnsCxtCell->diff > calcThreshold) ? (uint16_t)(diffLocal - calcThreshold) : (uint16_t)0u;
                     }
                 }
             }
@@ -1114,8 +1483,8 @@ void Cy_CapSense_DpCalcTouchPadCentroid(
             for (j = 0u; j < CY_CAPSENSE_CSX_TOUCHPAD_CENTROID_LENGTH; j++)
             {
                 totalSum += centroid[i][j];
-                weightedSumX += (int32_t)centroid[i][j] * ((int32_t)j - 1);
-                weightedSumY += (int32_t)centroid[i][j] * ((int32_t)i - 1);
+                weightedSumX += (int64_t)centroid[i][j] * ((int64_t)j - 1);
+                weightedSumY += (int64_t)centroid[i][j] * ((int64_t)i - 1);
             }
         }
 
@@ -1144,8 +1513,8 @@ void Cy_CapSense_DpCalcTouchPadCentroid(
             offsetY = multiplierY >> 1u;
         }
 
-        weightedSumX = ((weightedSumX * (int32_t)multiplierX) / (int32_t)totalSum) +
-                        ((((int32_t)ptrNewPeak->x) * (int32_t)multiplierX) + (int32_t)offsetX);
+        weightedSumX = ((weightedSumX * (int64_t)multiplierX) / (int64_t)totalSum) +
+                        ((((int64_t)ptrNewPeak->x) * (int64_t)multiplierX) + (int64_t)offsetX);
 
         /* The X position is rounded to the nearest integer value and normalized to the resolution range */
         ptrNewPeak->x = (uint16_t)(((uint32_t)weightedSumX + CY_CAPSENSE_CENTROID_ROUND_VALUE) >> 8u);
@@ -1155,8 +1524,8 @@ void Cy_CapSense_DpCalcTouchPadCentroid(
         * CY_CAPSENSE_TOUCHPAD0_Y_RESOLUTION * 256u) / (CY_CAPSENSE_TOUCHPAD0_NUM_TX - CONFIG))
         * where CONFIG = 0 or 1 depends on TouchpadMultiplerMethod parameter
         */
-        weightedSumY = ((weightedSumY * (int32_t)multiplierY) / (int32_t)totalSum) +
-                        ((((int32_t)ptrNewPeak->y) * (int32_t)multiplierY) + (int32_t)offsetY);
+        weightedSumY = ((weightedSumY * (int64_t)multiplierY) / (int64_t)totalSum) +
+                        ((((int64_t)ptrNewPeak->y) * (int64_t)multiplierY) + (int64_t)offsetY);
 
         /* The Y position is rounded to the nearest integer value and normalized to the resolution range */
         ptrNewPeak->y = (uint16_t)(((uint32_t)weightedSumY + CY_CAPSENSE_CENTROID_ROUND_VALUE) >> 8u);
@@ -2530,7 +2899,11 @@ static void Cy_Capsense_SliderPeakDetect(
 
     /* Calculate the number of local maxima and find their indexes. */
     /* A < B >= C */
-    for (snsIndex = 0u; snsIndex < snsCount; snsIndex++)
+    /* The search is limited to CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED peaks to avoid
+     * an overflow of the peakIdx/firstZoneIdx/lastZoneIdx arrays in case of noise or
+     * an unexpected number of local maxima on the slider.
+     */
+    for (snsIndex = 0u; (snsIndex < snsCount) && (ptrAdvSlider->peakNum < CY_CAPSENSE_MAX_FINGER_NUMBER_SUPPORTED); snsIndex++)
     {
         if (ptrWdConfig->ptrSnsContext[snsIndex].diff > touchTh)
         {
@@ -2591,8 +2964,6 @@ static void Cy_Capsense_SliderDetectTouchZone(
     uint16_t idxPeak1;
     uint8_t peakNumLocal;
     uint8_t temp;
-    uint8_t strongestPeakIdx = 0u;
-    uint16_t strongestPeakDiff;
 
     /* Delete false peaks */
     for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)
@@ -2663,24 +3034,6 @@ static void Cy_Capsense_SliderDetectTouchZone(
         }
     }
     ptrAdvSlider->peakNum = peakNumLocal;
-
-    /* Keep only the strongest peak (single-touch) */
-    if (peakNumLocal > 1u)
-    {
-        strongestPeakDiff = ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[0u]].diff;
-
-        for (idxPeak = 1u; idxPeak < peakNumLocal; idxPeak++)
-        {
-            if (ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff > strongestPeakDiff)
-            {
-                strongestPeakDiff = ptrWdConfig->ptrSnsContext[ptrAdvSlider->peakIdx1[idxPeak]].diff;
-                strongestPeakIdx = (uint8_t)idxPeak;
-            }
-        }
-
-        ptrAdvSlider->peakIdx1[0u] = ptrAdvSlider->peakIdx1[strongestPeakIdx];
-        ptrAdvSlider->peakNum = 1u;
-    }
 
     /* Determine touch zone. */
     for (idxPeak = 0; idxPeak < ptrAdvSlider->peakNum; idxPeak++)

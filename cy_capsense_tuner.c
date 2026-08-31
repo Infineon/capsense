@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_tuner.c
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the source code for the Tuner module functions.
@@ -203,6 +203,11 @@ void Cy_CapSense_TuInitialize(cy_stc_capsense_context_t * context)
 * initialization and before the main loop to eliminate the issue:
 *
 *    \snippet capsense/snippet/main.c snippet_Cy_CapSense_Tuner_Delay
+*
+* An example of writing custom user data into the cy_capsense_tuner.customData
+* array, which is visible to the CAPSENSE&trade; Tuner PC tool:
+*
+*    \snippet capsense/snippet/main.c snippet_Cy_CapSense_CustomData
 *
 *******************************************************************************/
 uint32_t Cy_CapSense_RunTuner(cy_stc_capsense_context_t * context)

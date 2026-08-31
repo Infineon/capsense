@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_control.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the function prototypes of the Control module.
@@ -107,6 +107,12 @@ cy_capsense_status_t Cy_CapSense_RegisterCallback(
 cy_capsense_status_t Cy_CapSense_UnRegisterCallback(
                 cy_en_capsense_callback_event_t callbackType,
                 cy_stc_capsense_context_t * context);
+
+#if (CY_CAPSENSE_LIQUID_LEVEL_EN)
+uint8_t Cy_CapSense_IsLlwCalibrationValid (
+                uint32_t widgetId,
+                cy_stc_capsense_context_t * context);
+#endif
 /** \} */
 
 /******************************************************************************/
@@ -134,12 +140,6 @@ void Cy_CapSense_WriteWidgetCdacParam(
 void Cy_CapSense_SetWidgetCalibrationState(
                 uint32_t widgetId, 
                 uint32_t state,
-                cy_stc_capsense_context_t * context);
-#endif
-
-#if (CY_CAPSENSE_LIQUID_LEVEL_EN)
-uint8_t Cy_CapSense_IsLlwCalibrationValid (
-                uint32_t widgetId,
                 cy_stc_capsense_context_t * context);
 #endif
 /** \} */

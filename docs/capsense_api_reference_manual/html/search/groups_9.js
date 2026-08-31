@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['settings_20macros',['Settings Macros',['../group__group__capsense__macros__settings.html',1,'']]],
-  ['status_20macros',['Status Macros',['../group__group__capsense__macros__status.html',1,'']]],
-  ['structures',['Structures',['../group__group__capsense__structures.html',1,'']]]
+  ['pin_2drelated_20macros',['Pin-related Macros',['../group__group__capsense__macros__pin.html',1,'']]],
+  ['processing_20macros',['Processing Macros',['../group__group__capsense__macros__process.html',1,'']]]
 ];

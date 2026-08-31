@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_common.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the common CAPSENSE&trade; middleware definitions.
@@ -131,13 +131,13 @@ extern "C" {
 /** \addtogroup group_capsense_macros_general *//** \{ */
 /******************************************************************************/
 /** Middleware major version */
-#define CY_CAPSENSE_MW_VERSION_MAJOR                    (10)
+#define CY_CAPSENSE_MW_VERSION_MAJOR                    (11)
 /** Middleware minor version */
 #define CY_CAPSENSE_MW_VERSION_MINOR                    (0)
 /** Middleware patch version */
 #define CY_CAPSENSE_MW_VERSION_PATCH                    (0)
 /** Middleware version */
-#define CY_CAPSENSE_MW_VERSION                          (1000)
+#define CY_CAPSENSE_MW_VERSION                          (1100)
 
 #if (CY_CAPSENSE_PSOC6_FOURTH_GEN)
     /** Defined supported CSD driver version */

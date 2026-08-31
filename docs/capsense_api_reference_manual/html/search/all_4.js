@@ -34,5 +34,6 @@ var searchData=
   ['extcapvrefgain',['extCapVrefGain',['../structcy__stc__capsense__bist__context__t.html#af41b354a7c567232a7572a73ed0bc5b9',1,'cy_stc_capsense_bist_context_t']]],
   ['extcapvrefmv',['extCapVrefMv',['../structcy__stc__capsense__bist__context__t.html#a64ff2a0e0441bb1d7c9c1062283e897b',1,'cy_stc_capsense_bist_context_t']]],
   ['extcapwdt',['extCapWDT',['../structcy__stc__capsense__bist__context__t.html#a71c6e39161ae61c940eb57c948efbf3c',1,'cy_stc_capsense_bist_context_t']]],
-  ['enumerated_20types',['Enumerated Types',['../group__group__capsense__enums.html',1,'']]]
+  ['enumerated_20types',['Enumerated Types',['../group__group__capsense__enums.html',1,'']]],
+  ['external_20cref_20macros',['External Cref Macros',['../group__group__capsense__macros__ext__cref.html',1,'']]]
 ];

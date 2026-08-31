@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing_v3.c
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file contains the source of functions common for different scanning
@@ -2536,6 +2536,26 @@ void Cy_CapSense_SetIOsInDefaultState(
         Cy_GPIO_Clr(ptrPinCfg->pcPtr, (uint32_t)ptrPinCfg->pinNumber);
         ptrPinCfg++;
     }
+
+    #if ((CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) && \
+         (CY_CAPSENSE_SENSOR_CONNECTION_MODE == CY_CAPSENSE_CTRLMUX_SENSOR_CONNECTION_METHOD))
+        if (NULL != context->ptrExtCrefPinConfig)
+        {
+            Cy_CapSense_SsConfigPinRegisters(
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                    (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
+                    CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_GPIO);
+            Cy_GPIO_Clr(context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
+                    (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber);
+
+            Cy_CapSense_SsConfigPinRegisters(
+                    context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                    (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
+                    CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_GPIO);
+            Cy_GPIO_Clr(context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
+                    (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber);
+        }
+    #endif
 }
 
 
@@ -4547,25 +4567,12 @@ cy_capsense_status_t Cy_CapSense_SwitchHwConfiguration(
                     break;
                 case CY_CAPSENSE_HW_CONFIG_REGULAR_SCANNING:
                     Cy_CapSense_SetModClkDivider(context->ptrInternalContext->modClk, context);
+                    /* Puts all CAPSENSE pins (including the external Cref pins) into the
+                     * default GPIO/analog state required for the CTRL_MUX control mux. */
                     Cy_CapSense_SetIOsInDefaultState(context);
                     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_SHIELD_EN)
                         Cy_CapSense_SetShieldPinsInDefaultState(context);
                     #endif
-                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
-                        /* Set ext cref pins HSIOM to CSD_SENSE once during HW configuration.
-                         * Per-slot activation is handled by function mode mask registers. */
-                        if (NULL != context->ptrExtCrefPinConfig)
-                        {
-                            Cy_CapSense_SsConfigPinRegisters(
-                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
-                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
-                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
-                            Cy_CapSense_SsConfigPinRegisters(
-                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
-                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
-                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
-                        }
-                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 
                     #if (CY_CAPSENSE_SCAN_MODE_DMA_DRIVEN == CY_CAPSENSE_SCAN_MODE)
                         (void)Cy_CapSense_InitializeDmaResource(context);
@@ -4606,20 +4613,6 @@ cy_capsense_status_t Cy_CapSense_SwitchHwConfiguration(
                     #if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_CSD_SHIELD_EN)
                         Cy_CapSense_SetShieldPinsInDefaultState(context);
                     #endif
-                    #if (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE)
-                        /* Set ext cref pins HSIOM to CSD_SENSE for BIST mode */
-                        if (NULL != context->ptrExtCrefPinConfig)
-                        {
-                            Cy_CapSense_SsConfigPinRegisters(
-                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pcPtr,
-                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF0].pinNumber,
-                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
-                            Cy_CapSense_SsConfigPinRegisters(
-                                context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pcPtr,
-                                (uint32_t)context->ptrExtCrefPinConfig[CY_CAPSENSE_PIN_IDX_EXT_CREF1].pinNumber,
-                                CY_CAPSENSE_DM_GPIO_ANALOG, CY_CAPSENSE_HSIOM_SEL_CSD_SENSE);
-                        }
-                    #endif /* (CY_CAPSENSE_EXT_CREF_EN == CY_CAPSENSE_ENABLE) */
 
                     for (curChIndex = 0u; curChIndex < context->ptrCommonConfig->numChannels; curChIndex++)
                     {

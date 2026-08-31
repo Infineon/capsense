@@ -164,6 +164,7 @@ var group__group__capsense__structures =
       [ "bslnCoeff", "structcy__stc__capsense__widget__context__t.html#abc22672d34d27dc281a8401b7b94544f", null ],
       [ "status", "structcy__stc__capsense__widget__context__t.html#a8bd8d454fe37be266869684aba951282", null ],
       [ "wdTouch", "structcy__stc__capsense__widget__context__t.html#a8278c09fe62e33e5e460f3064b90e614", null ],
+      [ "calcTh", "structcy__stc__capsense__widget__context__t.html#a9f3170731161fb82f8795e396b12e4e9", null ],
       [ "numSubConversions", "structcy__stc__capsense__widget__context__t.html#a722c7050783603a3796dc6e3ea6ed994", null ],
       [ "cdacRef", "structcy__stc__capsense__widget__context__t.html#a1ca9544ef549d7fc214f7703efc596c7", null ],
       [ "rowCdacRef", "structcy__stc__capsense__widget__context__t.html#a86df00e59d6d922a0e229694d24f7288", null ],

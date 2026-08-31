@@ -5,7 +5,6 @@ var group__group__capsense__low__level =
     [ "Cy_CapSense_ReadWidgetCdacParam", "group__group__capsense__low__level.html#ga9282e8184026228ec7b8e1cf22829e55", null ],
     [ "Cy_CapSense_WriteWidgetCdacParam", "group__group__capsense__low__level.html#ga95c9816b8cb62a2c555ee3398558cf38", null ],
     [ "Cy_CapSense_SetWidgetCalibrationState", "group__group__capsense__low__level.html#ga2b6d787bf68eea9a889d8c7eec40af78", null ],
-    [ "Cy_CapSense_IsLlwCalibrationValid", "group__group__capsense__low__level.html#ga3b8f58a0d6db406bca0c7caf94379854", null ],
     [ "Cy_CapSense_InitializeAllBaselines", "group__group__capsense__low__level.html#gaa35b107fb94a8c8ff6d53463c62d0481", null ],
     [ "Cy_CapSense_InitializeWidgetBaseline", "group__group__capsense__low__level.html#ga6dd0e7c6db3f269948623d2e0fa0c2d7", null ],
     [ "Cy_CapSense_InitializeSensorBaseline", "group__group__capsense__low__level.html#ga723aa8ba790fcc07ca42611aba99fb88", null ],
@@ -53,8 +52,5 @@ var group__group__capsense__low__level =
     [ "Cy_CapSense_SetParam", "group__group__capsense__low__level.html#ga6049654627a08e866ebe5e93ac414177", null ],
     [ "Cy_CapSense_GetCRC", "group__group__capsense__low__level.html#ga2de812825cd421ee05fec733206e157a", null ],
     [ "Cy_CapSense_SetWidgetStatus", "group__group__capsense__low__level.html#ga2ad536f018dd41e585fdd27107355a47", null ],
-    [ "Cy_CapSense_IsWidgetEnabled", "group__group__capsense__low__level.html#gad1ce2644b0e056f861befcf8180de138", null ],
-    [ "Cy_CapSense_IsSlotEnabled", "group__group__capsense__low__level.html#ga4fbab9345b72bd9fe35d7f6084feed52", null ],
-    [ "Cy_CapSense_IsTankRemoved", "group__group__capsense__low__level.html#ga9461e94078eb60eb4847c3d4a24304cb", null ],
     [ "Cy_Capsense_GetFingerType", "group__group__capsense__low__level.html#gab2afa2142ef46d9fdcb4e01f771596cb", null ]
 ];

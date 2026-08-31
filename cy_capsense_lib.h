@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_lib.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * The file contains application programming interface to the CAPSENSE&trade; library.
@@ -217,9 +217,7 @@ typedef struct
                                                     *    </tr>
                                                     *    <tr align="center">
                                                     *      <td>Linear slider</td>
-                                                    *      <td>Single touch <br> detected</td>
-                                                    *      <td>N/A</td>
-                                                    *      <td>N/A</td>
+                                                    *      <td colspan="3">Number of touches <br> (up to 3)</td>
                                                     *      <td>N/A</td>
                                                     *    </tr>
                                                     *    <tr align="center">
@@ -254,9 +252,7 @@ typedef struct
                                                     *    </tr>
                                                     *    <tr align="center">
                                                     *      <td>Linear slider</td>
-                                                    *      <td>Single touch <br> detected</td>
-                                                    *      <td>N/A</td>
-                                                    *      <td>N/A</td>
+                                                    *      <td colspan="3">Number of touches <br> (up to 3)</td>
                                                     *      <td>N/A</td>
                                                     *    </tr>
                                                     *    <tr align="center">

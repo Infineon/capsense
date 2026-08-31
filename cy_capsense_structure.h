@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_structure.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the top-level declarations of the CAPSENSE&trade; data
@@ -437,9 +437,12 @@ typedef struct
                                                                 */
     cy_stc_capsense_touch_t wdTouch;                            /**< Widget touch structure used for Matrix Buttons, Sliders, and Touchpads */
 
-    #if (CY_CAPSENSE_LINEAR_SLIDER_EN)         
-        uint16_t calcTh;                                        /**< Value subtracted from each Diff count in the 5-sensor window before centroid calculation for normal fingers. 
+    #if (CY_CAPSENSE_LINEAR_SLIDER_EN || CY_CAPSENSE_DIPLEX_SLIDER_EN || CY_CAPSENSE_CSD_RADIAL_SLIDER_EN || CY_CAPSENSE_CSD_TOUCHPAD_EN || CY_CAPSENSE_CSX_TOUCHPAD_EN)
+        uint16_t calcTh;                                        /**< Value subtracted from each Diff count in the centroid window (3-sensor legacy Linear, Diplex, Radial, or CSD Touchpad axis; or 3x3 window for CSX Touchpad; or 5-sensor advanced Linear) before centroid calculation for normal fingers. 
                                                                  * Suppresses small/noisy signals so that only meaningful signal contributes to the position calculation. */
+    #endif
+
+    #if (CY_CAPSENSE_LINEAR_SLIDER_EN)         
         uint16_t offsetOuterEdge;                               /**< Offset applied to the centroid weights when the peak is at the outermost sensors (index 0 or N–1). 
                                                                  * Used to improve position linearity and accuracy at the physical ends of the slider. */
         uint16_t offsetInnerEdge;                              /**< Offset applied to the centroid weights when the peak is at inner-edge sensors (index 1 or N–2). 
@@ -2140,6 +2143,19 @@ uint32_t Cy_CapSense_IsSensorActive(
                     uint32_t sensorId,
                     const cy_stc_capsense_context_t * context);
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_CSD_PROXIMITY_EN) */
+uint32_t Cy_CapSense_IsWidgetEnabled(
+                uint32_t widgetId,
+                const cy_stc_capsense_context_t * context);
+#if ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP))
+    uint32_t Cy_CapSense_IsSlotEnabled(
+                    uint32_t slotId,
+                    const cy_stc_capsense_context_t * context);
+#endif /* ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)) */
+#if (CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN)
+uint8_t Cy_CapSense_IsTankRemoved(
+                uint32_t widgetId,
+                cy_stc_capsense_context_t * context);
+#endif
 #if ((CY_CAPSENSE_ENABLE == CY_CAPSENSE_TOUCHPAD_EN) || \
      (CY_CAPSENSE_ENABLE == CY_CAPSENSE_MATRIX_EN) || \
      (CY_CAPSENSE_ENABLE == CY_CAPSENSE_SLIDER_EN) || \
@@ -2189,19 +2205,6 @@ cy_capsense_status_t Cy_CapSense_SetWidgetStatus(
                 uint32_t mode,
                 uint32_t value,
                 cy_stc_capsense_context_t * context);
-uint32_t Cy_CapSense_IsWidgetEnabled(
-                uint32_t widgetId,
-                const cy_stc_capsense_context_t * context);
-#if ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP))
-    uint32_t Cy_CapSense_IsSlotEnabled(
-                    uint32_t slotId,
-                    const cy_stc_capsense_context_t * context);
-#endif /* ((CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN) || (CY_CAPSENSE_PLATFORM_BLOCK_FIFTH_GEN_LP)) */
-#if (CY_CAPSENSE_LIQUID_LEVEL_TANK_REMOVAL_DETECTION_EN)
-uint8_t Cy_CapSense_IsTankRemoved(
-                uint32_t widgetId,
-                cy_stc_capsense_context_t * context);
-#endif
 
 uint8_t Cy_Capsense_GetFingerType(cy_stc_capsense_context_t * context, uint32_t widgetId);
 

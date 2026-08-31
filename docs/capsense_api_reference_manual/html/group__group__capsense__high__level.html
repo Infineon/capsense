@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 10.0.0: High-level Functions</title>
+<title>CAPSENSE™ Middleware Library 11.0.0: High-level Functions</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -30,7 +30,7 @@
  <tr style="height: 56px;">
   <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 11.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -132,6 +132,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gaf43b3cdfce7a3e8c0e5622f42e0a6319"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__group__capsense__structures.html#gadb42bb859316b21e708ad01184fba9c7">cy_capsense_status_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#gaf43b3cdfce7a3e8c0e5622f42e0a6319">Cy_CapSense_UnRegisterCallback</a> (<a class="el" href="group__group__capsense__enums.html#gabfbff81b8b80d4ee1a1d53c1fe0c9a11">cy_en_capsense_callback_event_t</a> callbackType, <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:gaf43b3cdfce7a3e8c0e5622f42e0a6319"><td class="mdescLeft">&#160;</td><td class="mdescRight">This function unregisters a previously registered user's callback function in the CAPSENSE&trade; middleware.  <a href="#gaf43b3cdfce7a3e8c0e5622f42e0a6319">More...</a><br /></td></tr>
 <tr class="separator:gaf43b3cdfce7a3e8c0e5622f42e0a6319"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga3b8f58a0d6db406bca0c7caf94379854"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga3b8f58a0d6db406bca0c7caf94379854">Cy_CapSense_IsLlwCalibrationValid</a> (uint32_t widgetId, <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga3b8f58a0d6db406bca0c7caf94379854"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the status of the liquid level calibration the widget, by validating the one-time calibration and the liquid level calibration states.  <a href="#ga3b8f58a0d6db406bca0c7caf94379854">More...</a><br /></td></tr>
+<tr class="separator:ga3b8f58a0d6db406bca0c7caf94379854"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gaa51945c9546b31d798dae574ae949a35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#gaa51945c9546b31d798dae574ae949a35">Cy_CapSense_DecodeWidgetGestures</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:gaa51945c9546b31d798dae574ae949a35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs decoding of all gestures for the specified widget.  <a href="#gaa51945c9546b31d798dae574ae949a35">More...</a><br /></td></tr>
 <tr class="separator:gaa51945c9546b31d798dae574ae949a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -198,6 +201,15 @@ Functions</h2></td></tr>
 <tr class="memitem:ga96509342c580a9c5f6e17bdf8c74e53a"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga96509342c580a9c5f6e17bdf8c74e53a">Cy_CapSense_IsProximitySensorActive</a> (uint32_t widgetId, uint32_t sensorId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga96509342c580a9c5f6e17bdf8c74e53a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the status of the specified proximity widget/sensor.  <a href="#ga96509342c580a9c5f6e17bdf8c74e53a">More...</a><br /></td></tr>
 <tr class="separator:ga96509342c580a9c5f6e17bdf8c74e53a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gad1ce2644b0e056f861befcf8180de138"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#gad1ce2644b0e056f861befcf8180de138">Cy_CapSense_IsWidgetEnabled</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:gad1ce2644b0e056f861befcf8180de138"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns widget enable/working status.  <a href="#gad1ce2644b0e056f861befcf8180de138">More...</a><br /></td></tr>
+<tr class="separator:gad1ce2644b0e056f861befcf8180de138"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga4fbab9345b72bd9fe35d7f6084feed52">Cy_CapSense_IsSlotEnabled</a> (uint32_t slotId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns slot enable/working status.  <a href="#ga4fbab9345b72bd9fe35d7f6084feed52">More...</a><br /></td></tr>
+<tr class="separator:ga4fbab9345b72bd9fe35d7f6084feed52"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9461e94078eb60eb4847c3d4a24304cb"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga9461e94078eb60eb4847c3d4a24304cb">Cy_CapSense_IsTankRemoved</a> (uint32_t widgetId, <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga9461e94078eb60eb4847c3d4a24304cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the presence or absence status of a physical tank connected to the device.  <a href="#ga9461e94078eb60eb4847c3d4a24304cb">More...</a><br /></td></tr>
+<tr class="separator:ga9461e94078eb60eb4847c3d4a24304cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga6192ba34167662ac9573c0a4cd71682f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structcy__stc__capsense__touch__t.html">cy_stc_capsense_touch_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__high__level.html#ga6192ba34167662ac9573c0a4cd71682f">Cy_CapSense_GetTouchInfo</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga6192ba34167662ac9573c0a4cd71682f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reports the details of touch position detected on the specified touchpad, matrix buttons, slider or liquid level widgets.  <a href="#ga6192ba34167662ac9573c0a4cd71682f">More...</a><br /></td></tr>
 <tr class="separator:ga6192ba34167662ac9573c0a4cd71682f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -743,6 +755,53 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ga3b8f58a0d6db406bca0c7caf94379854"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga3b8f58a0d6db406bca0c7caf94379854">&#9670;&nbsp;</a></span>Cy_CapSense_IsLlwCalibrationValid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Cy_CapSense_IsLlwCalibrationValid </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the status of the liquid level calibration the widget, by validating the one-time calibration and the liquid level calibration states. </p>
+<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade;.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the status of the calibration.</dd></dl>
+<dl class="section user"><dt>Function Usage</dt><dd></dd></dl>
+<p>The function is used for one-time calibration. Full example:</p>
+<ol type="1">
+<li>Add EEPROM configuration: <div class="fragment"><div class="line"></div><div class="line"><span class="preprocessor">    #define CY_ASSERT_FAILED                (0u)</span></div><div class="line"></div><div class="line">    <span class="comment">/* Emulated EEPROM Configuration details. All the sizes mentioned are in bytes.</span></div><div class="line"><span class="comment">    * For details on how to configure these values refer to cy_em_eeprom.h. The</span></div><div class="line"><span class="comment">    * middleware documentation is provided in Emulated EEPROM API Reference Manual.</span></div><div class="line"><span class="comment">    * The user can access it from the Documentation section in the Quick Panel.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define WD_CDAC_PARMS_SIZE              (1u+ 1u +1u +2u) // Status+CRef+CFine+CComp_div</span></div><div class="line"><span class="preprocessor">    #define TOTAL_WD_CDAC_PARMS_SIZE        (CY_CAPSENSE_TOTAL_WIDGET_COUNT * WD_CDAC_PARMS_SIZE)</span></div><div class="line"><span class="preprocessor">    #define SNS_CDAC_PARMS_SIZE             (CY_CAPSENSE_SENSOR_COUNT * 1u) // CComp</span></div><div class="line"><span class="preprocessor">    #define TOTAL_CDAC_PARMS_SIZE           (TOTAL_WD_CDAC_PARMS_SIZE + SNS_CDAC_PARMS_SIZE)</span></div><div class="line"></div><div class="line">    <span class="comment">/* Logical Size of Emulated EEPROM in bytes */</span></div><div class="line"><span class="preprocessor">    #define LOGICAL_EM_EEPROM_SIZE          TOTAL_CDAC_PARMS_SIZE</span></div><div class="line"><span class="preprocessor">    #define LOGICAL_EM_EEPROM_START         (0u)</span></div><div class="line"></div><div class="line"><span class="preprocessor">    #define EEPROM_VALID                    (1u)</span></div><div class="line"><span class="preprocessor">    #define EEPROM_STATE_OFFSET             (0u)</span></div><div class="line"><span class="preprocessor">    #define EEPROM_DATA_OFFSET              (1u)</span></div><div class="line"></div><div class="line">    cy_stc_eeprom_context_t em_eeprom_context;</div><div class="line">    uint8_t eeprom_data[LOGICAL_EM_EEPROM_SIZE];</div><div class="line"></div><div class="line">    <span class="comment">/*If enabled (1 - enabled, 0 - disabled), a checksum (stored in a row) is calculated on each row of data,</span></div><div class="line"><span class="comment">    * while a redundant copy of Em_EEPROM is stored in another location.</span></div><div class="line"><span class="comment">    * When data is read, first the checksum is checked. If that checksum is bad,</span></div><div class="line"><span class="comment">    and the redundant copy&#39;s checksum is good, the copy is restored.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define REDUNDANT_COPY              (1u)</span></div><div class="line"></div><div class="line">    <span class="comment">/*If enabled (1 - enabled, 0 - disabled), the blocking writes to nvm are used in the design.</span></div><div class="line"><span class="comment">    * Otherwise, non-blocking nvm writes are used. From the user&#39;s perspective,</span></div><div class="line"><span class="comment">    * the behavior of blocking and non-blocking writes are the same - the difference is that</span></div><div class="line"><span class="comment">    * the non-blocking writes do not block the interrupts.</span></div><div class="line"><span class="comment">    Note</span></div><div class="line"><span class="comment">    Non-blocking nvm write is only supported by PSoC 6.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define BLOCKING_WRITE              (1u)</span></div><div class="line"></div><div class="line">    <span class="comment">/*The higher the factor is, the more nvm is used, but a higher number of erase/write cycles can be done on Em_EEPROM.</span></div><div class="line"><span class="comment">    * Multiply this number by the datasheet write endurance spec to determine the max of write cycles.</span></div><div class="line"><span class="comment">    * The amount of wear leveling from 1 to 10. 1 means no wear leveling is used.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define WEAR_LEVELLING_FACTOR       (2u)</span></div><div class="line"></div><div class="line">    <span class="comment">/*Simple mode, when enabled (1 - enabled, 0 - disabled),</span></div><div class="line"><span class="comment">    * means no additional service information is stored by the Em_EEPROM middleware</span></div><div class="line"><span class="comment">    * like checksums, headers, a number of writes, etc.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define SIMPLE_MODE                 (0u)</span></div><div class="line"></div><div class="line"><span class="preprocessor">    #define EM_EEPROM_SIZE   ((TOTAL_CDAC_PARMS_SIZE % CY_EM_EEPROM_FLASH_SIZEOF_ROW) ? ((TOTAL_CDAC_PARMS_SIZE / CY_EM_EEPROM_FLASH_SIZEOF_ROW) + 1) * CY_EM_EEPROM_FLASH_SIZEOF_ROW  : (TOTAL_CDAC_PARMS_SIZE / CY_EM_EEPROM_FLASH_SIZEOF_ROW) *  CY_EM_EEPROM_FLASH_SIZEOF_ROW)</span></div><div class="line"><span class="preprocessor">    #define EM_EEPROM_PHYSICAL_SIZE     (CY_EM_EEPROM_GET_PHYSICAL_SIZE(EM_EEPROM_SIZE, SIMPLE_MODE, WEAR_LEVELLING_FACTOR, REDUNDANT_COPY))</span></div><div class="line"></div><div class="line">    cy_stc_eeprom_context_t em_eeprom_context;</div><div class="line"></div><div class="line">    <span class="keyword">static</span> cy_stc_eeprom_config_t em_eeprom_config = { .eepromSize = EM_EEPROM_SIZE, <span class="comment">/* 256 bytes */</span></div><div class="line">    .blockingWrite = BLOCKING_WRITE, <span class="comment">/* Blocking writes enabled */</span></div><div class="line">    .redundantCopy = REDUNDANT_COPY, <span class="comment">/* Redundant copy enabled */</span></div><div class="line">    .wearLevelingFactor = WEAR_LEVELLING_FACTOR, <span class="comment">/* Wear levelling factor of 2 */</span></div><div class="line">    .simpleMode = SIMPLE_MODE, <span class="comment">/* Simple mode disabled */</span></div><div class="line">    };</div><div class="line"></div><div class="line">    <span class="comment">/* EEPROM storage Emulated EEPROM flash. */</span></div><div class="line">    CY_ALIGN( CY_EM_EEPROM_FLASH_SIZEOF_ROW)</div><div class="line">    <span class="keyword">const</span> uint8_t em_eeprom_storage[EM_EEPROM_PHYSICAL_SIZE] = { 0u };</div><div class="line"></div></div><!-- fragment --></li>
+<li>Add EEPROM initialization: <div class="fragment"><div class="line">    cy_en_em_eeprom_status_t em_eeprom_status;</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the flash start address in Emulated EEPROM configuration structure*/</span></div><div class="line">    em_eeprom_config.userFlashStartAddr = (uint32_t)em_eeprom_storage;</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize Emulated EEPROM */</span></div><div class="line">    em_eeprom_status = Cy_Em_EEPROM_Init(&amp;em_eeprom_config, &amp;em_eeprom_context);</div><div class="line"></div><div class="line">    <span class="comment">/* Emulated EEPROM init failed. Stop program execution */</span></div><div class="line">    <span class="keywordflow">if</span> (em_eeprom_status != CY_EM_EEPROM_SUCCESS)</div><div class="line">    {</div><div class="line">        CY_ASSERT(CY_ASSERT_FAILED);</div><div class="line">    }</div></div><!-- fragment --></li>
+<li>Liquid level one-time calibration: <div class="fragment"><div class="line">    uint8_t *ptr_eeprom_data = 0;</div><div class="line">    uint32_t wd_id;</div><div class="line"></div><div class="line">    <a class="code" href="group__group__capsense__high__level.html#ga19b3aa9e14a04b76188f917c0dc004f5">Cy_CapSense_Init</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize interrupt */</span></div><div class="line">    Cy_SysInt_Init(&amp;CapSense_ISR_cfg, &amp;CapSense_InterruptHandler);</div><div class="line">    NVIC_ClearPendingIRQ(CapSense_ISR_cfg.intrSrc);</div><div class="line">    NVIC_EnableIRQ(CapSense_ISR_cfg.intrSrc);</div><div class="line"></div><div class="line">    <span class="comment">/* Read the factory calibrated values from EEPROM*/</span></div><div class="line">    Cy_Em_EEPROM_Read(LOGICAL_EM_EEPROM_START, eeprom_data,</div><div class="line">    LOGICAL_EM_EEPROM_SIZE, &amp;em_eeprom_context);</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (wd_id = 0u; wd_id &lt; CY_CAPSENSE_WIDGET_COUNT; wd_id++)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Get the EEPROM pointer location of the widget*/</span></div><div class="line">        ptr_eeprom_data = &amp;eeprom_data[get_eeprom_buffer_position(wd_id)];</div><div class="line"></div><div class="line">        <span class="comment">/* Set the status flag to ready state before writing into EEPROM.*/</span></div><div class="line">        <a class="code" href="group__group__capsense__low__level.html#ga2b6d787bf68eea9a889d8c7eec40af78">Cy_CapSense_SetWidgetCalibrationState</a>(wd_id,</div><div class="line">        ptr_eeprom_data[EEPROM_STATE_OFFSET], &amp;cy_capsense_context);</div><div class="line"></div><div class="line">        <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__high__level.html#ga3b8f58a0d6db406bca0c7caf94379854">Cy_CapSense_IsLlwCalibrationValid</a>(wd_id, &amp;cy_capsense_context) &amp;&amp;</div><div class="line">            (EEPROM_VALID == ptr_eeprom_data[EEPROM_STATE_OFFSET]))</div><div class="line">        {</div><div class="line">            <span class="comment">/* Update CDAC parameters with the factory calibrated values read from EEPROM */</span></div><div class="line">            <a class="code" href="group__group__capsense__low__level.html#ga95c9816b8cb62a2c555ee3398558cf38">Cy_CapSense_WriteWidgetCdacParam</a>(&amp;ptr_eeprom_data[EEPROM_DATA_OFFSET], wd_id,</div><div class="line">                    &amp;cy_capsense_context);</div><div class="line">        }</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the CAPSENSE firmware modules. This will skip the calibration of the LLS widget */</span></div><div class="line">    status = <a class="code" href="group__group__capsense__high__level.html#gade28f1f915ce6b97f13399074a819c0d">Cy_CapSense_Enable</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (wd_id = 0u; wd_id &lt; CY_CAPSENSE_WIDGET_COUNT; wd_id++)</div><div class="line">    {</div><div class="line">        <span class="comment">/* Get the EEPROM pointer location of the widget*/</span></div><div class="line">        ptr_eeprom_data = &amp;eeprom_data[get_eeprom_buffer_position(wd_id)];</div><div class="line"></div><div class="line">        <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__high__level.html#ga3b8f58a0d6db406bca0c7caf94379854">Cy_CapSense_IsLlwCalibrationValid</a>(wd_id, &amp;cy_capsense_context) &amp;&amp;</div><div class="line">            (0u == ptr_eeprom_data[EEPROM_STATE_OFFSET]))</div><div class="line">        {</div><div class="line">            <span class="comment">/* Reads the calibrated values from context to eeprom buffer*/</span></div><div class="line">            <a class="code" href="group__group__capsense__low__level.html#ga9282e8184026228ec7b8e1cf22829e55">Cy_CapSense_ReadWidgetCdacParam</a>(&amp;ptr_eeprom_data[EEPROM_DATA_OFFSET], wd_id,</div><div class="line">                    &amp;cy_capsense_context);</div><div class="line"></div><div class="line">            <span class="comment">/* Set the status flag to valid before writing into EEPROM*/</span></div><div class="line">            ptr_eeprom_data[EEPROM_STATE_OFFSET] = EEPROM_VALID; </div><div class="line"></div><div class="line">            <span class="comment">/* Update the local calibration status flag */</span></div><div class="line">            <a class="code" href="group__group__capsense__low__level.html#ga2b6d787bf68eea9a889d8c7eec40af78">Cy_CapSense_SetWidgetCalibrationState</a>(wd_id,</div><div class="line">            ptr_eeprom_data[EEPROM_STATE_OFFSET], &amp;cy_capsense_context);</div><div class="line"></div><div class="line">            <span class="comment">/* Write the factory calibrated values to EEPROM*/</span></div><div class="line">            Cy_Em_EEPROM_Write(LOGICAL_EM_EEPROM_START, eeprom_data,</div><div class="line">            LOGICAL_EM_EEPROM_SIZE, &amp;em_eeprom_context);</div><div class="line">        }</div><div class="line">    }</div><div class="line"></div></div><!-- fragment --></li>
+<li>Add API to get buffer posiiton in EEPROM: <div class="fragment"><div class="line"><span class="keyword">static</span> uint32_t get_eeprom_buffer_position(uint32_t wd_id)</div><div class="line">{</div><div class="line">    uint32_t wd_index;</div><div class="line">    uint32_t ptr_index = 0;</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (wd_index = 0u; wd_index &lt; wd_id; wd_index++)</div><div class="line">    {</div><div class="line">        ptr_index += (WD_CDAC_PARMS_SIZE</div><div class="line">                + cy_capsense_context.ptrWdConfig[wd_index].numSns);</div><div class="line">    }</div><div class="line">    <span class="keywordflow">return</span> ptr_index;</div><div class="line">}</div></div><!-- fragment --></li>
+</ol>
+
+</div>
+</div>
 <a id="gaa51945c9546b31d798dae574ae949a35"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gaa51945c9546b31d798dae574ae949a35">&#9670;&nbsp;</a></span>Cy_CapSense_DecodeWidgetGestures()</h2>
 
@@ -1054,7 +1113,7 @@ This function is available when self-test library is enabled.</dd></dl>
 <p>For fifth-generation low power CAPSENSE&trade; the function initiates only Active widget scans. The initiation of a Low Power widget scan uses the <a class="el" href="group__group__capsense__high__level.html#ga58bfe5217c430a4694cc9376c05d9bf9" title="Initiates a non-blocking scan for all low power widgets/sensors. ">Cy_CapSense_ScanAllLpWidgets()</a> function.</p>
 <p>This function initiates a scan only for the first sensor in the first widget for the fourth-generation CAPSENSE&trade; or a scan for the first slot for the fifth-generation CAPSENSE&trade; and fifth-generation low power CAPSENSE&trade; and then exits the function. The scan for the remaining sensors(slots) are initiated in the interrupt-driven mode in the interrupt service routine (part of middleware) triggered at the end of each scan completion or by DMA controllers in the DMA mode for the fifth-generation CAPSENSE&trade;. For the fifth-generation low power CAPSENSE&trade; the remaining sensor scans depend on the ACTIVE sensor quantity, for details see the <a class="el" href="group__group__capsense__high__level.html#ga045f3f46ff4e43c4f4dbe087c0156f56" title="Initiates the non-blocking scan of all Active slots and then exits. ">Cy_CapSense_ScanAllSlots()</a> function description.</p>
 <p>If the middleware is busy, do not initiate a new scan or set up widgets. Use the <a class="el" href="group__group__capsense__high__level.html#ga7f8739755bba6b51c274f45b569b9ba0" title="This function returns a status whether MW executes HW scanning at a particular moment. ">Cy_CapSense_IsBusy()</a> function to check HW busyness at a particular moment. Use the <a class="el" href="group__group__capsense__high__level.html#ga1530a032b2c5239f7efde29fa23d1793" title="Returns a detailed state of the CAPSENSE™ middleware and MSC and MSCLP HW blocks in Single- or Multi...">Cy_CapSense_MwState()</a> function to verify if MW executes any firmware tasks related to initialization, scanning, and processing at a particular moment. The application program should wait until the current frame scan is finished prior to start a next scan by using the function.</p>
-<p>To get widget enable/working status the <a class="el" href="group__group__capsense__low__level.html#gad1ce2644b0e056f861befcf8180de138" title="Returns widget enable/working status. ">Cy_CapSense_IsWidgetEnabled()</a> and <a class="el" href="group__group__capsense__low__level.html#ga4fbab9345b72bd9fe35d7f6084feed52" title="Returns slot enable/working status. ">Cy_CapSense_IsSlotEnabled()</a> functions should be used. This status can be configured with <a class="el" href="group__group__capsense__low__level.html#ga2ad536f018dd41e585fdd27107355a47" title="Performs configuring of the selected widget. ">Cy_CapSense_SetWidgetStatus()</a> function.</p>
+<p>To get widget enable/working status the <a class="el" href="group__group__capsense__high__level.html#gad1ce2644b0e056f861befcf8180de138" title="Returns widget enable/working status. ">Cy_CapSense_IsWidgetEnabled()</a> and <a class="el" href="group__group__capsense__high__level.html#ga4fbab9345b72bd9fe35d7f6084feed52" title="Returns slot enable/working status. ">Cy_CapSense_IsSlotEnabled()</a> functions should be used. This status can be configured with <a class="el" href="group__group__capsense__low__level.html#ga2ad536f018dd41e585fdd27107355a47" title="Performs configuring of the selected widget. ">Cy_CapSense_SetWidgetStatus()</a> function.</p>
 <dl class="section note"><dt>Note</dt><dd>For the fifth-generation CAPSENSE&trade; and fifth-generation low power CAPSENSE&trade; it is recommended to use the <a class="el" href="group__group__capsense__high__level.html#ga045f3f46ff4e43c4f4dbe087c0156f56" title="Initiates the non-blocking scan of all Active slots and then exits. ">Cy_CapSense_ScanAllSlots()</a> function instead for compatibility with further CAPSENSE&trade; middleware versions.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1753,6 +1812,133 @@ This function is available only for the fifth-generation low power CAPSENSE&trad
 
 </div>
 </div>
+<a id="gad1ce2644b0e056f861befcf8180de138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad1ce2644b0e056f861befcf8180de138">&#9670;&nbsp;</a></span>Cy_CapSense_IsWidgetEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t Cy_CapSense_IsWidgetEnabled </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns widget enable/working status. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">widgetId</td><td>Specifies the widget ID number. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the status of the widget:<ul>
+<li>Zero - The specified widget is disabled and / or non-working or the specified parameter is invalid.</li>
+<li>Non-zero - The specified widget is enabled and working. </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="ga4fbab9345b72bd9fe35d7f6084feed52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4fbab9345b72bd9fe35d7f6084feed52">&#9670;&nbsp;</a></span>Cy_CapSense_IsSlotEnabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t Cy_CapSense_IsSlotEnabled </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>slotId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns slot enable/working status. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">slotId</td><td>Specifies the slot ID number.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the status of the specified slot:<ul>
+<li>Zero - The specified slot has disabled and / or non-working widgets on all channels or the specified parameter is invalid.</li>
+<li>Non-zero - The specified slot has at least one widget enabled and working. </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
+<a id="ga9461e94078eb60eb4847c3d4a24304cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9461e94078eb60eb4847c3d4a24304cb">&#9670;&nbsp;</a></span>Cy_CapSense_IsTankRemoved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t Cy_CapSense_IsTankRemoved </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>widgetId</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the presence or absence status of a physical tank connected to the device. </p>
+<dl class="section note"><dt>Note</dt><dd>This function is available only for the fifth-generation low power CAPSENSE&trade;. It is applicable for Liquid Level and Liquid Presence widgets when the tank removal detection feature is enabled.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns the presence or absence status of a physical tank:<ul>
+<li>1 - Tank is detected (present).</li>
+<li>0 - Tank is not detected (absent). </li>
+</ul>
+</dd></dl>
+
+</div>
+</div>
 <a id="ga6192ba34167662ac9573c0a4cd71682f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga6192ba34167662ac9573c0a4cd71682f">&#9670;&nbsp;</a></span>Cy_CapSense_GetTouchInfo()</h2>
 
@@ -1949,7 +2135,8 @@ This function is available only for the fifth-generation low power CAPSENSE&trad
 <li>Configure UART RX ring buffer and register Send and Receive callbacks as a part of the main.c FW flow: <div class="fragment"><div class="line">    <span class="comment">/*...*/</span></div><div class="line"></div><div class="line">    <span class="comment">/* Define UART ring buffer size to hold extra tuner command packets.</span></div><div class="line"><span class="comment">    *  Additional byte is required by the UART ring buffer implementation.</span></div><div class="line"><span class="comment">    */</span></div><div class="line"><span class="preprocessor">    #define UART_RINGBUFFER_SIZE (CY_CAPSENSE_COMMAND_PACKET_SIZE * 2u + 1u)</span></div><div class="line"></div><div class="line">    <span class="keyword">static</span> uint8_t uartRingBuffer[UART_RINGBUFFER_SIZE];</div><div class="line"></div><div class="line">    <span class="keyword">const</span> cy_stc_sysint_t uart_intr_config =</div><div class="line">    {</div><div class="line">        .intrSrc = UART_IRQ,</div><div class="line">        .intrPriority = 2u,</div><div class="line">    };</div><div class="line"></div><div class="line">    <span class="comment">/* Register communication callbacks */</span></div><div class="line">    cy_capsense_context.ptrInternalContext-&gt;ptrTunerSendCallback = TunerSend;</div><div class="line">    cy_capsense_context.ptrInternalContext-&gt;ptrTunerReceiveCallback = TunerReceive;</div><div class="line"></div><div class="line">    <span class="comment">/* Configure and enable UART communication */</span></div><div class="line">    Cy_SCB_UART_Init(UART_HW, &amp;UART_config, &amp;UART_context);</div><div class="line">    Cy_SysInt_Init(&amp;uart_intr_config, UART_Interrupt);</div><div class="line">    NVIC_EnableIRQ(uart_intr_config.intrSrc);</div><div class="line">    Cy_SCB_UART_StartRingBuffer(UART_HW, uartRingBuffer, UART_RINGBUFFER_SIZE, &amp;UART_context);</div><div class="line">    Cy_SCB_UART_Enable(UART_HW);</div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the firmware modules. */</span></div><div class="line">    <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__status.html#ga83824bf450f79f26a70da2b619cd07c7">CY_CAPSENSE_STATUS_SUCCESS</a> != <a class="code" href="group__group__capsense__high__level.html#gade28f1f915ce6b97f13399074a819c0d">Cy_CapSense_Enable</a>(&amp;cy_capsense_context))</div><div class="line">    {</div><div class="line">        <span class="comment">/* Insert the error handle code here, for instance as below */</span></div><div class="line">        CY_ASSERT(0u);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (;;)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__mw__state.html#ga1bd45eed2be393b7f53c20f1bae2814e">CY_CAPSENSE_NOT_BUSY</a> == <a class="code" href="group__group__capsense__high__level.html#ga7f8739755bba6b51c274f45b569b9ba0">Cy_CapSense_IsBusy</a>(&amp;cy_capsense_context))</div><div class="line">        {</div><div class="line">            <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__status.html#ga83824bf450f79f26a70da2b619cd07c7">CY_CAPSENSE_STATUS_SUCCESS</a> != <a class="code" href="group__group__capsense__high__level.html#ga2a185db228d5cae975fbc92bd3bc6367">Cy_CapSense_ProcessAllWidgets</a>(&amp;cy_capsense_context))</div><div class="line">            {</div><div class="line">                <span class="comment">/* Insert the error handle code here, for instance as below */</span></div><div class="line">                CY_ASSERT(0u);</div><div class="line">            }</div><div class="line">            <span class="comment">/*</span></div><div class="line"><span class="comment">            * Cy_CapSense_RunTuner() calls periodically communication callbacks</span></div><div class="line"><span class="comment">            * for hence the Tuner tool are able to monitor sensor signals/statuses</span></div><div class="line"><span class="comment">            * and change the parameters for easy tuning.</span></div><div class="line"><span class="comment">            */</span></div><div class="line">            (void)<a class="code" href="group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4">Cy_CapSense_RunTuner</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">            <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__status.html#ga83824bf450f79f26a70da2b619cd07c7">CY_CAPSENSE_STATUS_SUCCESS</a> != <a class="code" href="group__group__capsense__high__level.html#ga50e6ef42f2834083715abe86d8a85b48">Cy_CapSense_ScanAllWidgets</a>(&amp;cy_capsense_context))</div><div class="line">            {</div><div class="line">                <span class="comment">/* Insert the error handle code here, for instance as below */</span></div><div class="line">                CY_ASSERT(0u);</div><div class="line">            }</div><div class="line">        }</div><div class="line">    }</div><div class="line">    <span class="comment">/*...*/</span></div><div class="line"></div></div><!-- fragment --> Refer to the <a class="el" href="group__group__capsense__callbacks.html">Callbacks</a> section for details.</li>
 </ol>
 <dl class="section note"><dt>Note</dt><dd>For the fifth-generation Low Power CAPSENSE&trade; you may encounter issue with the Tuner tool connection establishment for both EZI2C and UART interfaces. This may happen due to usage of the Sleep or Deep Sleep power modes during the scan operation. Depending on the project configuration, scan length may exceed the Tuner tool connection timeout. Since the Tuner tool resets the device during the connection establishment, you can add following code to your application after the communication interface initialization and before the main loop to eliminate the issue:</dd></dl>
-<div class="fragment"><div class="line"></div><div class="line">    <span class="comment">/* Communication interface initialization */</span></div><div class="line"></div><div class="line">    <span class="comment">/*...*/</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the firmware modules. */</span></div><div class="line">    <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__status.html#ga83824bf450f79f26a70da2b619cd07c7">CY_CAPSENSE_STATUS_SUCCESS</a> != <a class="code" href="group__group__capsense__high__level.html#gade28f1f915ce6b97f13399074a819c0d">Cy_CapSense_Enable</a>(&amp;cy_capsense_context))</div><div class="line">    {</div><div class="line">        <span class="comment">/* Insert the error handle code here, for instance as below */</span></div><div class="line">        CY_ASSERT(0u);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Delay to allow the device to receive the command from the Tuner Tool.</span></div><div class="line"><span class="comment">    *  The delay time depends on the configuration and the device initialization time.</span></div><div class="line"><span class="comment">    */</span></div><div class="line">    Cy_SysLib_Delay(100u);</div><div class="line"></div><div class="line">    <span class="comment">/* Process first received command, if available */</span></div><div class="line">    (void)<a class="code" href="group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4">Cy_CapSense_RunTuner</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (;;)</div><div class="line">    {</div><div class="line">        <span class="comment">/*...*/</span></div></div><!-- fragment -->
+<div class="fragment"><div class="line"></div><div class="line">    <span class="comment">/* Communication interface initialization */</span></div><div class="line"></div><div class="line">    <span class="comment">/*...*/</span></div><div class="line"></div><div class="line">    <span class="comment">/* Initialize the firmware modules. */</span></div><div class="line">    <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__status.html#ga83824bf450f79f26a70da2b619cd07c7">CY_CAPSENSE_STATUS_SUCCESS</a> != <a class="code" href="group__group__capsense__high__level.html#gade28f1f915ce6b97f13399074a819c0d">Cy_CapSense_Enable</a>(&amp;cy_capsense_context))</div><div class="line">    {</div><div class="line">        <span class="comment">/* Insert the error handle code here, for instance as below */</span></div><div class="line">        CY_ASSERT(0u);</div><div class="line">    }</div><div class="line"></div><div class="line">    <span class="comment">/* Delay to allow the device to receive the command from the Tuner Tool.</span></div><div class="line"><span class="comment">    *  The delay time depends on the configuration and the device initialization time.</span></div><div class="line"><span class="comment">    */</span></div><div class="line">    Cy_SysLib_Delay(100u);</div><div class="line"></div><div class="line">    <span class="comment">/* Process first received command, if available */</span></div><div class="line">    (void)<a class="code" href="group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4">Cy_CapSense_RunTuner</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (;;)</div><div class="line">    {</div><div class="line">        <span class="comment">/*...*/</span></div></div><!-- fragment --><p> An example of writing custom user data into the cy_capsense_tuner.customData array, which is visible to the CAPSENSE&trade; Tuner PC tool:</p>
+<div class="fragment"><div class="line"></div><div class="line">    <span class="comment">/* Define a packed structure that maps exactly onto the customData byte array.</span></div><div class="line"><span class="comment">    * The layout must match what the CAPSENSE&amp;trade; Tuner PC tool expects.</span></div><div class="line"><span class="comment">    * Total size must not exceed sizeof(cy_capsense_tuner.customData).</span></div><div class="line"><span class="comment">    *</span></div><div class="line"><span class="comment">    * Example memory map:</span></div><div class="line"><span class="comment">    *   Offset  0 : var1[10]  (10 bytes)</span></div><div class="line"><span class="comment">    *   Offset 10 : var2      (2 bytes)</span></div><div class="line"><span class="comment">    *   Offset 12 : var3      (4 bytes)</span></div><div class="line"><span class="comment">    */</span></div><div class="line">    <span class="keyword">typedef</span> __PACKED_STRUCT</div><div class="line">    {</div><div class="line">        uint8_t  var1[10u]; </div><div class="line">        uint16_t var2;      </div><div class="line">        uint32_t var3;      </div><div class="line">    } customDataStruct_t;</div><div class="line"></div><div class="line">    uint8_t i;</div><div class="line"></div><div class="line">    <span class="comment">/* First scan */</span></div><div class="line">    <a class="code" href="group__group__capsense__high__level.html#ga50e6ef42f2834083715abe86d8a85b48">Cy_CapSense_ScanAllWidgets</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">    <span class="keywordflow">for</span> (;;)</div><div class="line">    {</div><div class="line">        <span class="keywordflow">if</span> (<a class="code" href="group__group__capsense__macros__mw__state.html#ga1bd45eed2be393b7f53c20f1bae2814e">CY_CAPSENSE_NOT_BUSY</a> == <a class="code" href="group__group__capsense__high__level.html#ga7f8739755bba6b51c274f45b569b9ba0">Cy_CapSense_IsBusy</a>(&amp;cy_capsense_context))</div><div class="line">        {</div><div class="line">            <span class="comment">/* Process raw scan data: update baselines, filters, and widget status */</span></div><div class="line">            <a class="code" href="group__group__capsense__high__level.html#ga2a185db228d5cae975fbc92bd3bc6367">Cy_CapSense_ProcessAllWidgets</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">            <span class="comment">/* Write custom data to the tuner buffer via the CY_CAPSENSE_CUSTOM_DATA_VALUE macro,</span></div><div class="line"><span class="comment">            * which expands to cy_capsense_tuner.customData */</span></div><div class="line">            <span class="keywordflow">for</span> (i = 0u; i &lt; <span class="keyword">sizeof</span>(((customDataStruct_t *)CY_CAPSENSE_CUSTOM_DATA_VALUE)-&gt;var1); i++)</div><div class="line">            {</div><div class="line">                <span class="comment">/* Example: Copy the status of the first sensor of the first widget into var1 array */</span></div><div class="line">                ((customDataStruct_t *)CY_CAPSENSE_CUSTOM_DATA_VALUE)-&gt;var1[i] = cy_capsense_context.ptrWdConfig[0u].ptrSnsContext[0u].status;</div><div class="line">            }</div><div class="line"></div><div class="line">            ((customDataStruct_t *)CY_CAPSENSE_CUSTOM_DATA_VALUE)-&gt;var2 = cy_capsense_context.ptrWdConfig[0u].ptrSnsContext[0u].raw;</div><div class="line">            ((customDataStruct_t *)CY_CAPSENSE_CUSTOM_DATA_VALUE)-&gt;var3 = cy_capsense_context.ptrWdContext[0u].status;</div><div class="line"></div><div class="line">            <span class="comment">/* Synchronize the tuner buffer with the CAPSENSE&amp;trade; Tuner PC tool */</span></div><div class="line">            <a class="code" href="group__group__capsense__high__level.html#ga0c613df550388c119fdab4e50341a6b4">Cy_CapSense_RunTuner</a>(&amp;cy_capsense_context);</div><div class="line"></div><div class="line">            <span class="comment">/* Start the next scan */</span></div><div class="line">            <a class="code" href="group__group__capsense__high__level.html#ga50e6ef42f2834083715abe86d8a85b48">Cy_CapSense_ScanAllWidgets</a>(&amp;cy_capsense_context);</div><div class="line">        }</div><div class="line">    }</div><div class="line"></div></div><!-- fragment -->
 </div>
 </div>
 <a id="ga1f0fdedcec1ad936f5e9e4ae28f17274"></a>
@@ -2016,7 +2203,7 @@ This function is available only for the fifth-generation low power CAPSENSE&trad
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 11.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

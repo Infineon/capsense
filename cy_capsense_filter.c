@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_filter.c
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file contains the source code of all filters implementation.

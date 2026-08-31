@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file includes all the header files of the CAPSENSE&trade; middleware.
@@ -290,11 +290,11 @@
 *   </tr>
 *   <tr>
 *     <td>ModusToolbox&trade; Software Environment</td>
-*     <td>3.7.0</td>
+*     <td>3.8.0</td>
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; Device Configurator tool</td>
-*     <td>5.50</td>
+*     <td>5.80</td>
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; MSC Superblock Personality for PSOC&trade; 4 devices in the Device Configurator tool</td>
@@ -318,15 +318,15 @@
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool</td>
-*     <td>11.0.0</td>
+*     <td>12.0.0</td>
 *   </tr>
 *   <tr>
 *     <td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool</td>
-*     <td>11.0.0</td>
+*     <td>12.0.0</td>
 *   </tr>
 *   <tr>
 *     <td>CAT1 Peripheral Driver Library (PDL)</td>
-*     <td>3.22.0</td>
+*     <td>3.24.0</td>
 *   </tr>
 *   <tr>
 *     <td>CAT2 Peripheral Driver Library (PDL)</td>
@@ -750,7 +750,71 @@
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason for Change</th></tr>
 *   <tr>
-*     <td rowspan="6">10.0.0</td>
+*     <td rowspan="7">11.0.0</td>
+*     <td colspan="2"><i><b>
+*       This version is compatible with v10.0.0,
+*       but due to switching to MTB 3.8, new Device-DB, PDL, etc.
+*       a migration of projects created with a past version might be
+*       not possible. In this case a project should be newly created.
+*       Also, if you use the CAPSENSE&trade; middleware v11.0.0, you must use
+*       the CAPSENSE&trade; Configurator v12.0.0 or later. This MW version
+*       is not compatible with the previous CAPSENSE&trade; Configurator versions.
+*     </b></i>
+*   </tr>
+*   <tr>
+*     <td>
+*         Improved linearity for the 4+ electrode Liquid Level widget.
+*     </td>
+*     <td>
+*         Improved functionality.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Added support for custom data in the capsense_tuner structure.
+*     </td>
+*     <td>
+*         New feature support.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Fixed non-linearity in the legacy 3-sensor centroid algorithm used
+*         for the Linear Slider, Diplex Slider, Radial Slider, and CSD/CSX
+*         Touchpad position calculation.
+*     </td>
+*     <td>
+*         Defect fixing.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Added multi-touch support for the Linear Slider widget.
+*     </td>
+*     <td>
+*         New feature support.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Fixed the 32-bit overflow in the touchpad centroid calculation for
+*         high resolution and low sensor count configurations.
+*     </td>
+*     <td>
+*         Defect fixing.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Fixed the corrupted scan waveform caused by Cref not properly
+*         charging CMOD.
+*     </td>
+*     <td>
+*         Defect fixing.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td rowspan="7">10.0.0</td>
 *     <td colspan="2"><i><b>
 *       This version is compatible with v9.0.0,
 *       but due to switching to MTB 3.7, new Device-DB, PDL, etc.
@@ -802,6 +866,19 @@
 *     </td>
 *     <td>
 *         API uniformity improvement.
+*     </td>
+*   </tr>
+*   <tr>
+*     <td>
+*         Updated the API Reference Manual layout: added the missing
+*         External Cref, Liquid Presence and Finger Type macro subgroups
+*         under the Macros parent group, and moved the
+*         Cy_CapSense_IsLlwCalibrationValid(), Cy_CapSense_IsWidgetEnabled(),
+*         Cy_CapSense_IsSlotEnabled() and Cy_CapSense_IsTankRemoved() functions
+*         to the High-level Functions group.
+*     </td>
+*     <td>
+*         Documentation fix.
 *     </td>
 *   </tr>
 *   <tr>
@@ -1734,6 +1811,9 @@
 * \defgroup group_capsense_macros_settings          Settings Macros
 *   \ingroup group_capsense_macros
 *   \brief Settings macros
+* \defgroup group_capsense_macros_ext_cref          External Cref Macros
+*   \ingroup group_capsense_macros
+*   \brief External Cref-related macros
 * \defgroup group_capsense_macros_pin               Pin-related Macros
 *   \ingroup group_capsense_macros
 *   \brief Pin-related macros
@@ -1743,6 +1823,12 @@
 * \defgroup group_capsense_macros_touch             Touch-related Macros
 *   \ingroup group_capsense_macros
 *   \brief Touch-related macros
+* \defgroup group_capsense_macros_liquid_presence   Liquid Presence Macros
+*   \ingroup group_capsense_macros
+*   \brief Liquid presence macros
+* \defgroup group_capsense_macros_finger_type       Finger Type Macros
+*   \ingroup group_capsense_macros
+*   \brief Finger-type macros
 * \defgroup group_capsense_macros_gesture           Gesture Macros
 *   \ingroup group_capsense_macros
 *   \brief Gesture macros

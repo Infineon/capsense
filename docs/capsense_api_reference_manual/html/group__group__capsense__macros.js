@@ -4,9 +4,12 @@ var group__group__capsense__macros =
     [ "Middleware State Macros", "group__group__capsense__macros__mw__state.html", "group__group__capsense__macros__mw__state" ],
     [ "Status Macros", "group__group__capsense__macros__status.html", "group__group__capsense__macros__status" ],
     [ "Settings Macros", "group__group__capsense__macros__settings.html", "group__group__capsense__macros__settings" ],
+    [ "External Cref Macros", "group__group__capsense__macros__ext__cref.html", "group__group__capsense__macros__ext__cref" ],
     [ "Pin-related Macros", "group__group__capsense__macros__pin.html", "group__group__capsense__macros__pin" ],
     [ "Processing Macros", "group__group__capsense__macros__process.html", "group__group__capsense__macros__process" ],
     [ "Touch-related Macros", "group__group__capsense__macros__touch.html", "group__group__capsense__macros__touch" ],
+    [ "Liquid Presence Macros", "group__group__capsense__macros__liquid__presence.html", "group__group__capsense__macros__liquid__presence" ],
+    [ "Finger Type Macros", "group__group__capsense__macros__finger__type.html", "group__group__capsense__macros__finger__type" ],
     [ "Gesture Macros", "group__group__capsense__macros__gesture.html", "group__group__capsense__macros__gesture" ],
     [ "Miscellaneous Macros", "group__group__capsense__macros__miscellaneous.html", "group__group__capsense__macros__miscellaneous" ],
     [ "Built-in Self-test Macros", "group__group__capsense__macros__bist.html", "group__group__capsense__macros__bist" ]

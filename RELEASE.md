@@ -1,4 +1,4 @@
-# CAPSENSE™ Middleware Library 10.0.0
+# CAPSENSE™ Middleware Library 11.0.0
 
 ### What is Included?
 For a complete description of the CAPSENSE™ middleware, refer to [README.md](./README.md) and [API Reference Guide](https://infineon.github.io/capsense/capsense_api_reference_manual/html/index.html).
@@ -18,15 +18,15 @@ This version of the CAPSENSE™ middleware was validated for compatibility with 
 
 | Software and tools                                                                                | Version |
 | :---                                                                                              | :----:  |
-| ModusToolbox™ Software Environment                                                                | 3.7.0   |
-| - ModusToolbox™ Device Configurator                                                               | 5.50    |
+| ModusToolbox™ Software Environment                                                                | 3.8.0   |
+| - ModusToolbox™ Device Configurator                                                               | 5.80    |
 | - ModusToolbox™ MSC Superblock Personality for PSOC™ 4 devices in the Device Configurator         | 1.0     |
 | - ModusToolbox™ MSCLP Personality for PSOC™ 4 devices in the Device Configurator                  | 3.0     |
 | - ModusToolbox™ MSC Personality for PSOC™ 4 devices in the Device Configurator                    | 1.1     |
 | - ModusToolbox™ CSD Personality for PSOC™ 4 devices in the Device Configurator                    | 2.0     |
 | - ModusToolbox™ CSD Personality for PSOC™ 6 devices in the Device Configurator                    | 3.0     |
-| - ModusToolbox™ CAPSENSE™ Configurator / Tuner                                                    | 11.0.0  |
-| CAT1 Peripheral Driver Library (PDL)                                                              | 3.22.0  |
+| - ModusToolbox™ CAPSENSE™ Configurator / Tuner                                                    | 12.0.0  |
+| CAT1 Peripheral Driver Library (PDL)                                                              | 3.24.0  |
 | CAT2 Peripheral Driver Library (PDL)                                                              | 2.21.0  |
 | GCC Compiler                                                                                      | 14.2    |
 | IAR Compiler                                                                                      | 9.50.2  |

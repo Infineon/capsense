@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_selftest_lp.h
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the function prototypes of the BIST module.

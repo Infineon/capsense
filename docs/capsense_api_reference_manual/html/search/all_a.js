@@ -1,6 +1,7 @@
 var searchData=
 [
   ['low_2dlevel_20functions',['Low-level Functions',['../group__group__capsense__low__level.html',1,'']]],
+  ['liquid_20presence_20macros',['Liquid Presence Macros',['../group__group__capsense__macros__liquid__presence.html',1,'']]],
   ['largemovth',['largeMovTh',['../structcy__stc__capsense__adaptive__filter__config__t.html#a61cd3ed526985b0b9d6c2a8a10e15c45',1,'cy_stc_capsense_adaptive_filter_config_t']]],
   ['lfsrbits',['lfsrBits',['../structcy__stc__capsense__widget__context__t.html#a722806ceec62995188beb928c08fa6f2',1,'cy_stc_capsense_widget_context_t']]],
   ['lfsrbitsval',['lfsrBitsVal',['../structcy__stc__capsense__widget__crc__data__t.html#a5dfcc2690d1c7a388d985703914a5755',1,'cy_stc_capsense_widget_crc_data_t']]],

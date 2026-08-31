@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_processing.c
-* \version 10.0.0
+* \version 11.0.0
 *
 * \brief
 * This file provides the source code for the Data Processing module functions.

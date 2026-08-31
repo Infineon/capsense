@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 10.0.0: Main Page</title>
+<title>CAPSENSE™ Middleware Library 11.0.0: Main Page</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -30,7 +30,7 @@
  <tr style="height: 56px;">
   <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 10.0.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 11.0.0</div>
   </td>
  </tr>
  </tbody>
@@ -81,7 +81,7 @@ $(document).ready(function(){initNavTree('index.html','');});
 
 <div class="header">
   <div class="headertitle">
-<div class="title">CAPSENSE™ Middleware Library 10.0.0 Documentation</div>  </div>
+<div class="title">CAPSENSE™ Middleware Library 11.0.0 Documentation</div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p>CAPSENSE&trade; is a capacitive sensing solution from Infineon Technologies AG. Capacitive sensing can be used in a variety of applications and products where conventional mechanical buttons can be replaced with sleek human interfaces to transform the way users interact with electronic systems. These include home appliances, and automotive, IoT, and industrial applications. CAPSENSE&trade; supports multiple interfaces (widgets) using CSD, CSX, and ISX sensing methods with robust performance.</p>
@@ -201,9 +201,9 @@ Supported Software and Tools</h1>
 <tr>
 <th>Software and Tools </th><th>Version  </th></tr>
 <tr>
-<td>ModusToolbox&trade; Software Environment </td><td>3.7.0  </td></tr>
+<td>ModusToolbox&trade; Software Environment </td><td>3.8.0  </td></tr>
 <tr>
-<td>- ModusToolbox&trade; Device Configurator tool </td><td>5.50  </td></tr>
+<td>- ModusToolbox&trade; Device Configurator tool </td><td>5.80  </td></tr>
 <tr>
 <td>- ModusToolbox&trade; MSC Superblock Personality for PSOC&trade; 4 devices in the Device Configurator tool </td><td>1.0  </td></tr>
 <tr>
@@ -215,11 +215,11 @@ Supported Software and Tools</h1>
 <tr>
 <td>- ModusToolbox&trade; CSD Personality for PSOC&trade; 6 devices in the Device Configurator tool </td><td>3.0  </td></tr>
 <tr>
-<td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool </td><td>11.0.0  </td></tr>
+<td>- ModusToolbox&trade; CAPSENSE&trade; Configurator tool </td><td>12.0.0  </td></tr>
 <tr>
-<td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool </td><td>11.0.0  </td></tr>
+<td>- ModusToolbox&trade; CAPSENSE&trade; Tuner tool </td><td>12.0.0  </td></tr>
 <tr>
-<td>CAT1 Peripheral Driver Library (PDL) </td><td>3.22.0  </td></tr>
+<td>CAT1 Peripheral Driver Library (PDL) </td><td>3.24.0  </td></tr>
 <tr>
 <td>CAT2 Peripheral Driver Library (PDL) </td><td>2.21.0  </td></tr>
 <tr>
@@ -442,7 +442,21 @@ Changelog</h1>
 <tr>
 <th>Version</th><th>Changes</th><th>Reason for Change </th></tr>
 <tr>
-<td rowspan="6">10.0.0 </td><td colspan="2"><em><b> This version is compatible with v9.0.0, but due to switching to MTB 3.7, new Device-DB, PDL, etc. a migration of projects created with a past version might be not possible. In this case a project should be newly created. Also, if you use the CAPSENSE&trade; middleware v10.0.0, you must use the CAPSENSE&trade; Configurator v11.0.0 or later. This MW version is not compatible with the previous CAPSENSE&trade; Configurator versions. </b></em>  </td></tr>
+<td rowspan="7">11.0.0 </td><td colspan="2"><em><b> This version is compatible with v10.0.0, but due to switching to MTB 3.8, new Device-DB, PDL, etc. a migration of projects created with a past version might be not possible. In this case a project should be newly created. Also, if you use the CAPSENSE&trade; middleware v11.0.0, you must use the CAPSENSE&trade; Configurator v12.0.0 or later. This MW version is not compatible with the previous CAPSENSE&trade; Configurator versions. </b></em>  </td></tr>
+<tr>
+<td>Improved linearity for the 4+ electrode Liquid Level widget.  </td><td>Improved functionality.   </td></tr>
+<tr>
+<td>Added support for custom data in the capsense_tuner structure.  </td><td>New feature support.   </td></tr>
+<tr>
+<td>Fixed non-linearity in the legacy 3-sensor centroid algorithm used for the Linear Slider, Diplex Slider, Radial Slider, and CSD/CSX Touchpad position calculation.  </td><td>Defect fixing.   </td></tr>
+<tr>
+<td>Added multi-touch support for the Linear Slider widget.  </td><td>New feature support.   </td></tr>
+<tr>
+<td>Fixed the 32-bit overflow in the touchpad centroid calculation for high resolution and low sensor count configurations.  </td><td>Defect fixing.   </td></tr>
+<tr>
+<td>Fixed the corrupted scan waveform caused by Cref not properly charging CMOD.  </td><td>Defect fixing.   </td></tr>
+<tr>
+<td rowspan="7">10.0.0 </td><td colspan="2"><em><b> This version is compatible with v9.0.0, but due to switching to MTB 3.7, new Device-DB, PDL, etc. a migration of projects created with a past version might be not possible. In this case a project should be newly created. Also, if you use the CAPSENSE&trade; middleware v10.0.0, you must use the CAPSENSE&trade; Configurator v11.0.0 or later. This MW version is not compatible with the previous CAPSENSE&trade; Configurator versions. </b></em>  </td></tr>
 <tr>
 <td>Added LLW multi-point presence/absence detection.  </td><td>New feature support.   </td></tr>
 <tr>
@@ -452,7 +466,9 @@ Changelog</h1>
 <tr>
 <td>Improved the algorithm for the 4- and more segment Liquid Level widget.  </td><td>Improved functionality.   </td></tr>
 <tr>
-<td>Changed the <a class="el" href="group__group__capsense__low__level.html#ga9461e94078eb60eb4847c3d4a24304cb" title="Returns the presence or absence status of a physical tank connected to the device. ">Cy_CapSense_IsTankRemoved()</a> function prototype: replaced the widget context pointer argument with widgetId and CAPSENSE&trade; context pointer for API uniformity.  </td><td>API uniformity improvement.   </td></tr>
+<td>Changed the <a class="el" href="group__group__capsense__high__level.html#ga9461e94078eb60eb4847c3d4a24304cb" title="Returns the presence or absence status of a physical tank connected to the device. ">Cy_CapSense_IsTankRemoved()</a> function prototype: replaced the widget context pointer argument with widgetId and CAPSENSE&trade; context pointer for API uniformity.  </td><td>API uniformity improvement.   </td></tr>
+<tr>
+<td>Updated the API Reference Manual layout: added the missing External Cref, Liquid Presence and Finger Type macro subgroups under the Macros parent group, and moved the <a class="el" href="group__group__capsense__high__level.html#ga3b8f58a0d6db406bca0c7caf94379854" title="Returns the status of the liquid level calibration the widget, by validating the one-time calibration...">Cy_CapSense_IsLlwCalibrationValid()</a>, <a class="el" href="group__group__capsense__high__level.html#gad1ce2644b0e056f861befcf8180de138" title="Returns widget enable/working status. ">Cy_CapSense_IsWidgetEnabled()</a>, <a class="el" href="group__group__capsense__high__level.html#ga4fbab9345b72bd9fe35d7f6084feed52" title="Returns slot enable/working status. ">Cy_CapSense_IsSlotEnabled()</a> and <a class="el" href="group__group__capsense__high__level.html#ga9461e94078eb60eb4847c3d4a24304cb" title="Returns the presence or absence status of a physical tank connected to the device. ">Cy_CapSense_IsTankRemoved()</a> functions to the High-level Functions group.  </td><td>Documentation fix.   </td></tr>
 <tr>
 <td rowspan="3">9.10.0 </td><td colspan="2"><em><b> This version is compatible with v9.0.0. Also, if you use the CAPSENSE&trade; middleware v9.10.0, you must use the CAPSENSE&trade; Configurator v10.10.0 or later. </b></em>  </td></tr>
 <tr>
@@ -773,7 +789,7 @@ More Information</h1>
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 10.0.0</b> by <b>Infineon Technologies AG</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 11.0.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>
