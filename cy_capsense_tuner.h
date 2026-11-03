@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_tuner.h
-* \version 11.0.0
+* \version 11.10.0
 *
 * \brief
 * This file provides CAPSENSE&trade; MW Tuner module function prototypes.

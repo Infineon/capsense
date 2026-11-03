@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_csx_v2.c
-* \version 11.0.0
+* \version 11.10.0
 *
 * \brief
 * This file defines the data structure global variables and provides

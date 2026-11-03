@@ -1,13 +1,10 @@
-# CAPSENSE™ Middleware Library 11.0.0
+# CAPSENSE™ Middleware Library 11.10.0
 
 ### What is Included?
 For a complete description of the CAPSENSE™ middleware, refer to [README.md](./README.md) and [API Reference Guide](https://infineon.github.io/capsense/capsense_api_reference_manual/html/index.html).
 The revision history of the CAPSENSE™ middleware is also available at [API Reference Guide Changelog](https://infineon.github.io/capsense/capsense_api_reference_manual/html/index.html#section_capsense_changelog).
 The new support added in this release:
-* Added LLW multi-point presence/absence detection (1, 2, or 3 levels).
-* Expanded slider widget functionality: added 5x5 centroid calculation, fat finger detection, and palm rejection.
-* Added advanced low-pass (ALP) filter.
-* Improved the algorithm for the 4- and more segment Liquid Level widget.
+* Fixed the two-finger double-click gesture.
 
 ### Known issues
 This section lists the known problems with the CAPSENSE™ middleware.

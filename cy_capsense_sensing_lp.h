@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing_lp.h
-* \version 11.0.0
+* \version 11.10.0
 *
 * \brief
 * This file provides the function prototypes specific to the scanning module.

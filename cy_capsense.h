@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense.h
-* \version 11.0.0
+* \version 11.10.0
 *
 * \brief
 * This file includes all the header files of the CAPSENSE&trade; middleware.
@@ -749,6 +749,17 @@
 *
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td>11.10.0</td>
+*     <td>
+*         Fixed gesture operation:
+*            * Two-finger double-click gesture
+*            * Two-finger single-click gesture
+*     </td>
+*     <td>
+*         Defect fixing.
+*     </td>
+*   </tr>
 *   <tr>
 *     <td rowspan="7">11.0.0</td>
 *     <td colspan="2"><i><b>
