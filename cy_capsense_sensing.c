@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing.c
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file consists of common parts for different supported platforms

@@ -1,10 +1,10 @@
-# CAPSENSE™ Middleware Library 11.10.0
+# CAPSENSE™ Middleware Library 11.20.0
 
 ### What is Included?
 For a complete description of the CAPSENSE™ middleware, refer to [README.md](./README.md) and [API Reference Guide](https://infineon.github.io/capsense/capsense_api_reference_manual/html/index.html).
 The revision history of the CAPSENSE™ middleware is also available at [API Reference Guide Changelog](https://infineon.github.io/capsense/capsense_api_reference_manual/html/index.html#section_capsense_changelog).
 The new support added in this release:
-* Fixed the two-finger double-click gesture.
+* Optimized flash memory consumption of the gesture feature.
 
 ### Known issues
 This section lists the known problems with the CAPSENSE™ middleware.
@@ -22,7 +22,7 @@ This version of the CAPSENSE™ middleware was validated for compatibility with 
 | - ModusToolbox™ MSC Personality for PSOC™ 4 devices in the Device Configurator                    | 1.1     |
 | - ModusToolbox™ CSD Personality for PSOC™ 4 devices in the Device Configurator                    | 2.0     |
 | - ModusToolbox™ CSD Personality for PSOC™ 6 devices in the Device Configurator                    | 3.0     |
-| - ModusToolbox™ CAPSENSE™ Configurator / Tuner                                                    | 12.0.0  |
+| - ModusToolbox™ CAPSENSE™ Configurator / Tuner                                                    | 12.30.0 |
 | CAT1 Peripheral Driver Library (PDL)                                                              | 3.24.0  |
 | CAT2 Peripheral Driver Library (PDL)                                                              | 2.21.0  |
 | GCC Compiler                                                                                      | 14.2    |

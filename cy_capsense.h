@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense.h
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file includes all the header files of the CAPSENSE&trade; middleware.
@@ -749,6 +749,24 @@
 *
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td rowspan="2">11.20.0</td>
+*     <td colspan="2"><i><b>
+*       This version is compatible with v11.10.0.
+*       Also, if you use the CAPSENSE&trade; middleware v11.20.0 and gesture
+*       feature, you must use the CAPSENSE&trade; Configurator v12.30.0 or later.
+*       With the previous CAPSENSE&trade; Configurator versions, all gestures
+*       are disabled.
+*     </b></i>
+*   </tr>
+*   <tr>
+*     <td>
+*         Optimized flash memory consumption of the gesture feature.
+*     </td>
+*     <td>
+*         Improved functionality.
+*     </td>
+*   </tr>
 *   <tr>
 *     <td>11.10.0</td>
 *     <td>

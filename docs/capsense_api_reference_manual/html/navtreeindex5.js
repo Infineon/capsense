@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"structcy__stc__capsense__wbx__profile__t.html#a053d7ead9f41636e0ebdc9e617916a7a":[10,2,0,14,5],
 "structcy__stc__capsense__wbx__profile__t.html#a356904ec3d27138c1140b946ce6f8cba":[10,2,0,14,2],
 "structcy__stc__capsense__wbx__profile__t.html#a36c33d4d9b144b757eb553790547548b":[10,2,0,14,1],
 "structcy__stc__capsense__wbx__profile__t.html#ab97330a73d02ceb48a167c8267819fb5":[10,2,0,14,4],

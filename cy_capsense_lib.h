@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_lib.h
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * The file contains application programming interface to the CAPSENSE&trade; library.

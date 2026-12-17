@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <meta name="generator" content="Doxygen 1.8.13"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>CAPSENSE™ Middleware Library 11.10.0: Low-level Functions</title>
+<title>CAPSENSE™ Middleware Library 11.20.0: Low-level Functions</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -30,7 +30,7 @@
  <tr style="height: 56px;">
   <td id="projectlogo"><a href="http://www.infineon.com/"><img alt="Logo" src="IFX.png"/></a></td>
   <td id="projectalign" style="padding-left: 0.5em;">
-   <div id="projectname">CAPSENSE™ Middleware Library 11.10.0</div>
+   <div id="projectname">CAPSENSE™ Middleware Library 11.20.0</div>
   </td>
  </tr>
  </tbody>
@@ -135,6 +135,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga1a42bc8b8c045d4c4fa3ea9b4411c247"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga1a42bc8b8c045d4c4fa3ea9b4411c247">Cy_CapSense_InitializeWidgetGestures</a> (uint32_t widgetId, const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga1a42bc8b8c045d4c4fa3ea9b4411c247"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs initialization of all gestures for the specified widget.  <a href="#ga1a42bc8b8c045d4c4fa3ea9b4411c247">More...</a><br /></td></tr>
 <tr class="separator:ga1a42bc8b8c045d4c4fa3ea9b4411c247"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga9af7cce7e179ea48c7d7f7609bb563e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga9af7cce7e179ea48c7d7f7609bb563e1">Cy_CapSense_Gesture_Decode</a> (uint32_t timestamp, uint32_t touchNumber, const <a class="el" href="structcy__stc__capsense__gesture__position__t.html">cy_stc_capsense_gesture_position_t</a> *position, const <a class="el" href="structcy__stc__capsense__gesture__config__t.html">cy_stc_capsense_gesture_config_t</a> *config, <a class="el" href="structcy__stc__capsense__gesture__context__t.html">cy_stc_capsense_gesture_context_t</a> *context)</td></tr>
+<tr class="memdesc:ga9af7cce7e179ea48c7d7f7609bb563e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodes all enabled gestures.  <a href="#ga9af7cce7e179ea48c7d7f7609bb563e1">More...</a><br /></td></tr>
+<tr class="separator:ga9af7cce7e179ea48c7d7f7609bb563e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga91d3ccdc21ed235f4e3b61a0a583c7a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__capsense__low__level.html#ga91d3ccdc21ed235f4e3b61a0a583c7a1">Cy_CapSense_InitializeAllStatuses</a> (const <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a> *context)</td></tr>
 <tr class="memdesc:ga91d3ccdc21ed235f4e3b61a0a583c7a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs initialization of all statuses and related modules including debounce counters and touch positions of all the widgets.  <a href="#ga91d3ccdc21ed235f4e3b61a0a583c7a1">More...</a><br /></td></tr>
 <tr class="separator:ga91d3ccdc21ed235f4e3b61a0a583c7a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -986,6 +989,65 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">widgetId</td><td>Specifies the ID number of the widget. A macro for the widget ID can be found in the cycfg_capsense.h file defined as CY_CAPSENSE_&lt;WIDGET_NAME&gt;_WDGT_ID.</td></tr>
     <tr><td class="paramname">context</td><td>The pointer to the CAPSENSE&trade; context structure <a class="el" href="structcy__stc__capsense__context__t.html">cy_stc_capsense_context_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga9af7cce7e179ea48c7d7f7609bb563e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga9af7cce7e179ea48c7d7f7609bb563e1">&#9670;&nbsp;</a></span>Cy_CapSense_Gesture_Decode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Cy_CapSense_Gesture_Decode </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>timestamp</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>touchNumber</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__gesture__position__t.html">cy_stc_capsense_gesture_position_t</a> *&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structcy__stc__capsense__gesture__config__t.html">cy_stc_capsense_gesture_config_t</a> *&#160;</td>
+          <td class="paramname"><em>config</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structcy__stc__capsense__gesture__context__t.html">cy_stc_capsense_gesture_context_t</a> *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Decodes all enabled gestures. </p>
+<p>This function is called each scanning cycle.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">timestamp</td><td>Current timestamp.</td></tr>
+    <tr><td class="paramname">touchNumber</td><td>The number of touches. Also this parameter defines the size of position array.</td></tr>
+    <tr><td class="paramname">position</td><td>The pointer to the array of positions <a class="el" href="structcy__stc__capsense__gesture__position__t.html">cy_stc_capsense_gesture_position_t</a>.</td></tr>
+    <tr><td class="paramname">config</td><td>The pointer to the gesture configuration structure <a class="el" href="structcy__stc__capsense__gesture__config__t.html">cy_stc_capsense_gesture_config_t</a>.</td></tr>
+    <tr><td class="paramname">context</td><td>The pointer to the gesture context structure <a class="el" href="structcy__stc__capsense__gesture__context__t.html">cy_stc_capsense_gesture_context_t</a>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -3299,7 +3361,7 @@ The International Conference on Dependable Systems and Networks, DSN-2004"</p>
 <div id="nav-path" class="navpath">
     <ul>
         <li class="footer">
-            Generated for <b>CAPSENSE™ Middleware Library 11.10.0</b> by <b>Infineon Technologies AG</b>.
+            Generated for <b>CAPSENSE™ Middleware Library 11.20.0</b> by <b>Infineon Technologies AG</b>.
             All rights reserved.
         </li>
     </ul>

@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_processing.c
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file provides the source code for the Data Processing module functions.
@@ -82,6 +82,9 @@
 #define CY_CAPSENSE_LO_LIMIT                    (20000)
 
 #define CY_CAPSENSE_ADV_TOUCHPAD_MIN_SNS_NUMBER (3u) 
+
+/* Number of touches at which gesture state machines are reset */
+#define CY_CAPSENSE_GESTURE_MULTIPLE_TOUCHES    (0x04U)
 
 /*******************************************************************************
 * Function Name: Cy_CapSense_InitializeAllStatuses
@@ -341,6 +344,14 @@ void Cy_CapSense_InitializeWidgetStatus(
 }
 
 #if (CY_CAPSENSE_DISABLE != CY_CAPSENSE_GESTURE_EN)
+
+/* Configurator older than 12.30 does not generate the gesture macros: update it and regenerate the code */
+#if !defined(CY_CAPSENSE_GESTURE_ONE_FNGR_SINGLE_CLICK_EN)
+    #pragma message("Warning: the gesture feature requires CAPSENSE Configurator 12.30 or newer. " \
+                    "Regenerate the configuration with the newer Configurator; otherwise all gestures are disabled.")
+#endif
+
+
 /*******************************************************************************
 * Function Name: Cy_CapSense_InitializeWidgetGestures
 ****************************************************************************//**
@@ -452,6 +463,174 @@ void Cy_CapSense_DecodeWidgetGestures(
             ptrWdCxt->gestureDirection = ptrWdCfg->ptrGestureContext->direction;
         }
     }
+}
+
+
+/*******************************************************************************
+* Function Name: Cy_CapSense_Gesture_Decode
+****************************************************************************//**
+*
+* Decodes all enabled gestures. This function is called each scanning cycle.
+*
+* \param timestamp
+* Current timestamp.
+*
+* \param touchNumber
+* The number of touches. Also this parameter defines the size of position array.
+*
+* \param position
+* The pointer to the array of positions \ref cy_stc_capsense_gesture_position_t.
+*
+* \param config
+* The pointer to the gesture configuration structure
+* \ref cy_stc_capsense_gesture_config_t.
+*
+* \param context
+* The pointer to the gesture context structure
+* \ref cy_stc_capsense_gesture_context_t.
+*
+*******************************************************************************/
+void Cy_CapSense_Gesture_Decode(
+                uint32_t timestamp,
+                uint32_t touchNumber,
+                const cy_stc_capsense_gesture_position_t * position,
+                const cy_stc_capsense_gesture_config_t * config,
+                cy_stc_capsense_gesture_context_t * context)
+{
+    uint32_t gestureMask = config->gestureEnableMask;
+
+    /* Reset report values */
+    context->direction = 0u;
+    context->detected = 0u;
+
+    if ((CY_CAPSENSE_GESTURE_MULTIPLE_TOUCHES <= context->numPosition) ||
+        (CY_CAPSENSE_GESTURE_MULTIPLE_TOUCHES <= context->numPositionLast))
+    {
+        /* Reset gesture state machines if multiple touches are detected */
+        Cy_CapSense_Gesture_ResetState(context);
+    }
+
+    /* Pre-processing */
+    context->timestamp = timestamp;
+    context->numPosition = (uint8_t)touchNumber;
+    context->position1 = * position;
+    context->position2 = *(position + 1u);
+
+    /* Gesture decoding */
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_SINGLE_CLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_SINGLE_CLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrSingleClick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_DOUBLE_CLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_DOUBLE_CLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrDoubleClick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_TRIPLE_CLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_TRIPLE_CLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrTripleClick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_CLICK_DRAG_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_CLICK_DRAG_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrClickDrag(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_SINGLE_CLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_SINGLE_CLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrSingleClick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_DOUBLE_CLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_DOUBLE_CLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrDoubleClick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_SCROLL_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_SCROLL_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrScroll(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_SCROLL_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_SCROLL_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrScroll(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_FLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_FLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrFlick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_FLICK_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_FLICK_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrFlick(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_EDGE_SWIPE_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_EDGE_SWIPE_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrEdgeSwipe(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_EDGE_SWIPE_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_EDGE_SWIPE_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrEdgeSwipe(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_ZOOM_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_ZOOM_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrZoom(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_ROTATE_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_ROTATE_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrRotate(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_ONE_FNGR_LONG_PRESS_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_ONE_FNGR_LONG_PRESS_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeOneFgrLongPress(config, context);
+    }
+#endif
+#if (CY_CAPSENSE_ENABLE == CY_CAPSENSE_GESTURE_TWO_FNGR_LONG_PRESS_EN)
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_TWO_FNGR_LONG_PRESS_MASK))
+    {
+        Cy_CapSense_Gesture_DecodeTwoFgrLongPress(config, context);
+    }
+#endif
+    if (context->numPositionLast < context->numPosition)
+    {
+        context->detected |= CY_CAPSENSE_GESTURE_TOUCHDOWN_MASK;
+    }
+    if (context->numPositionLast > context->numPosition)
+    {
+        context->detected |= CY_CAPSENSE_GESTURE_LIFTOFF_MASK;
+    }
+
+    if (0u != (gestureMask & CY_CAPSENSE_GESTURE_FILTERING_MASK))
+    {
+        Cy_CapSense_Gesture_Filtering(config, context);
+    }
+
+    /* Post processing */
+    context->numPositionLast = context->numPosition;
+    context->positionLast1 = context->position1;
+    context->positionLast2 = context->position2;
 }
 #endif /* (CY_CAPSENSE_DISABLE != CY_CAPSENSE_GESTURE_EN) */
 

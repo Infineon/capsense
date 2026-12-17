@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_generator_lp.c
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file contains the source of functions common for register map

@@ -1,6 +1,6 @@
 var NAVTREE =
 [
-  [ "CAPSENSE™ Middleware Library 11.10.0", "index.html", [
+  [ "CAPSENSE™ Middleware Library 11.20.0", "index.html", [
     [ "General Description", "index.html#section_capsense_general", [
       [ "Features", "index.html#subsection_capsense_features", null ]
     ] ],
@@ -30,11 +30,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "group__group__capsense__callbacks.html",
-"group__group__capsense__macros__gesture.html#ga1e23456181eb829ba8671162cb8c77cc",
-"group__group__capsense__macros__settings.html#gac6d8a1cc48eb317ca41cfc981c232276",
-"structcy__stc__capsense__bist__context__t.html#aa8ba6858f7d0f4b24360398e483a1042",
-"structcy__stc__capsense__gesture__context__t.html#aa9ca0fa15854876acb6836093813d18f",
-"structcy__stc__capsense__wbx__profile__t.html#a356904ec3d27138c1140b946ce6f8cba"
+"group__group__capsense__macros__gesture.html#ga1a460a874faa29b6d45eecbcff5a6555",
+"group__group__capsense__macros__settings.html#gac4d57717a81b64c46682900eb6157628",
+"structcy__stc__capsense__bist__context__t.html#aa7905e472e1b8aa89e92b44b24e5306d",
+"structcy__stc__capsense__gesture__context__t.html#a860acd86b33f62f042b9a16c38aa0829",
+"structcy__stc__capsense__wbx__profile__t.html#a053d7ead9f41636e0ebdc9e617916a7a"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

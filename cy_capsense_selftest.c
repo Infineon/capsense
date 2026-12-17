@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_selftest.c
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file provides the source code to the Built-in Self-test (BIST)

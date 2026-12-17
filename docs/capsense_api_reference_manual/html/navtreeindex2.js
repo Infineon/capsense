@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"group__group__capsense__macros__settings.html#gac4d57717a81b64c46682900eb6157628":[10,4,3,87],
 "group__group__capsense__macros__settings.html#gac6d8a1cc48eb317ca41cfc981c232276":[10,4,3,30],
 "group__group__capsense__macros__settings.html#gac7a63dafd01bec9532ecb51396cdc534":[10,4,3,116],
 "group__group__capsense__macros__settings.html#gad350cf05ada3dec1cf92390d6441a88e":[10,4,3,139],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "structcy__stc__capsense__bist__context__t.html#a9433cb008fb99dca3add9a67b2019920":[10,2,0,25,79],
 "structcy__stc__capsense__bist__context__t.html#a9bbdef6eb05a232f7086011dbea72715":[10,2,0,25,0],
 "structcy__stc__capsense__bist__context__t.html#aa06208613dd9f24d6e61d762b57b7d5a":[10,2,0,25,59],
-"structcy__stc__capsense__bist__context__t.html#aa4ca425d2df888cd993350dad4508068":[10,2,0,25,69],
-"structcy__stc__capsense__bist__context__t.html#aa7905e472e1b8aa89e92b44b24e5306d":[10,2,0,25,17]
+"structcy__stc__capsense__bist__context__t.html#aa4ca425d2df888cd993350dad4508068":[10,2,0,25,69]
 };

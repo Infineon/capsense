@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"group__group__capsense__macros__gesture.html#ga1a460a874faa29b6d45eecbcff5a6555":[10,4,10,36],
 "group__group__capsense__macros__gesture.html#ga1e23456181eb829ba8671162cb8c77cc":[10,4,10,31],
 "group__group__capsense__macros__gesture.html#ga25a1650acff25b8832adc4cc1f1ac83c":[10,4,10,18],
 "group__group__capsense__macros__gesture.html#ga27d0457e0715a7e74d4224a058897431":[10,4,10,39],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "group__group__capsense__macros__settings.html#gabe85f0f14bf73d8baa6d013dac6a9608":[10,4,3,119],
 "group__group__capsense__macros__settings.html#gabf74f3e1c4d068696a185543862ce2e2":[10,4,3,100],
 "group__group__capsense__macros__settings.html#gac0e017b84a7ffa622284b52227b552dd":[10,4,3,98],
-"group__group__capsense__macros__settings.html#gac0e5ac299c482dccf2a13deeb711418b":[10,4,3,70],
-"group__group__capsense__macros__settings.html#gac4d57717a81b64c46682900eb6157628":[10,4,3,87]
+"group__group__capsense__macros__settings.html#gac0e5ac299c482dccf2a13deeb711418b":[10,4,3,70]
 };

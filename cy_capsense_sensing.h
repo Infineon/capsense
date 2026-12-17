@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_sensing.h
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file provides the common function prototypes for different supported

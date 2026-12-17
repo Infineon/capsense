@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_capsense_processing.h
-* \version 11.10.0
+* \version 11.20.0
 *
 * \brief
 * This file provides the function prototypes for the Data Processing module.
@@ -78,6 +78,12 @@ extern "C" {
     void Cy_CapSense_InitializeWidgetGestures(
                 uint32_t widgetId,
                 const cy_stc_capsense_context_t * context);
+    void Cy_CapSense_Gesture_Decode(
+                uint32_t timestamp,
+                uint32_t touchNumber,
+                const cy_stc_capsense_gesture_position_t * position,
+                const cy_stc_capsense_gesture_config_t * config,
+                cy_stc_capsense_gesture_context_t * context);
 #endif
 
 void Cy_CapSense_InitializeAllStatuses(const cy_stc_capsense_context_t * context);

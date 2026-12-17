@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"structcy__stc__capsense__gesture__context__t.html#a860acd86b33f62f042b9a16c38aa0829":[10,2,1,18,14],
 "structcy__stc__capsense__gesture__context__t.html#aa9ca0fa15854876acb6836093813d18f":[10,2,1,18,1],
 "structcy__stc__capsense__gesture__context__t.html#ab82490f825063125e568676ec4a6fb54":[10,2,1,18,12],
 "structcy__stc__capsense__gesture__context__t.html#ab916aaccb1b24a8dc5eee9385d0d2041":[10,2,1,18,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "structcy__stc__capsense__touch__t.html":[10,2,0,3],
 "structcy__stc__capsense__touch__t.html#a06915bc608b7177c425659ab61d38513":[10,2,0,3,1],
 "structcy__stc__capsense__touch__t.html#a41f4181caf21c8cc60825a4c88a952c6":[10,2,0,3,0],
-"structcy__stc__capsense__wbx__profile__t.html":[10,2,0,14],
-"structcy__stc__capsense__wbx__profile__t.html#a053d7ead9f41636e0ebdc9e617916a7a":[10,2,0,14,5]
+"structcy__stc__capsense__wbx__profile__t.html":[10,2,0,14]
 };

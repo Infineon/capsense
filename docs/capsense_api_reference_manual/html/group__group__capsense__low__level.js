@@ -14,6 +14,7 @@ var group__group__capsense__low__level =
     [ "Cy_CapSense_UpdateWidgetBaseline", "group__group__capsense__low__level.html#ga53420b198a6de128b82b3edb31f250c6", null ],
     [ "Cy_CapSense_UpdateSensorBaseline", "group__group__capsense__low__level.html#ga4d2ceb23fa0e3731878ad777f39474d2", null ],
     [ "Cy_CapSense_InitializeWidgetGestures", "group__group__capsense__low__level.html#ga1a42bc8b8c045d4c4fa3ea9b4411c247", null ],
+    [ "Cy_CapSense_Gesture_Decode", "group__group__capsense__low__level.html#ga9af7cce7e179ea48c7d7f7609bb563e1", null ],
     [ "Cy_CapSense_InitializeAllStatuses", "group__group__capsense__low__level.html#ga91d3ccdc21ed235f4e3b61a0a583c7a1", null ],
     [ "Cy_CapSense_InitializeWidgetStatus", "group__group__capsense__low__level.html#ga0cd8087cced318d7a2ddd0aabe5d0b65", null ],
     [ "Cy_CapSense_ProcessWidgetMpDeconvolution", "group__group__capsense__low__level.html#ga1460eefc048d987a811dbb7deba56e0f", null ],
